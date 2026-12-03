@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+WARNING: The local function parameter "name" is shadowing an already-declared property in the base class "Node".
+   at: GDScript::reload (res://scripts/settings/graphics_settings.gd:62)
+FACADE_COLLIDER SecondShiftStorefront face=(-9.365, 1.28, -1.0) apron=(-9.19, 0.0, -1.0)
+FACADE_COLLIDER NoTrashIntakeAnnex face=(9.330001, 1.28, -1.0) apron=(9.19, 0.0, -1.0)
+FACADE_ROUTE PASS two 20 m sidewalk sweeps, 12.4 m crossing, RECLAIM-01 ray
+FACADE_RUN {"cpu":"12th Gen Intel(R) Core(TM) i5-1235U","device":"Intel(R) Iris(R) Xe Graphics","driver":"d3d12","mode":"overlay","sha":"c0d552196066f859ef96bf82b9938e8df34a7dde","subject":"after","viewport":"(1920, 1080)"}
+FACADE_CAPTURE after collision-second-shift eye=(-3.0, 1.68, 1.25) lod={ &"SecondShiftStorefront": { "distance": false, "close": true }, &"NoTrashIntakeAnnex": { "distance": false, "close": true } }
+FACADE_CAPTURE after collision-intake-annex eye=(3.0, 1.68, -1.25) lod={ &"SecondShiftStorefront": { "distance": false, "close": true }, &"NoTrashIntakeAnnex": { "distance": false, "close": true } }
+FACADE_CAPTURE after collision-recycler eye=(-5.675, 1.68, -29.0) lod={ &"SecondShiftStorefront": { "distance": true, "close": false }, &"NoTrashIntakeAnnex": { "distance": true, "close": false } }
+FACADE_REVIEW_OK
