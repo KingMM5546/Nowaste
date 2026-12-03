@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Unit test allowed and forbidden PR routes
         run: python3 tools/promotion_policy.py --self-test
       - name: Verify PR origin
