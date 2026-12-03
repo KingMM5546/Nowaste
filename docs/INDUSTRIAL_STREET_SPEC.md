@@ -12,7 +12,7 @@ Prove a coherent authored street at player height before creating more models or
 - Crosswalk center: z=0, length≈3.5 m along Z.
 - Buildings are set back behind |x|≈9.8, with three fixed storefront footprints on each side.
 - Spawn: x=-6.2,z=+36, facing downhill along -Z.
-- Recycler: west rear-edge furniture/station zone near x=-8.55,z=-28. Far enough off the route to preserve clearance.
+- Recycler: RECLAIM-01 sits at the existing cabinet center x=-8.35,z=-29. Its +Z intake turns toward +X and the west sidewalk. The street instance fits the original 1.35 × 2.70 × 2.45 m cabinet box (world X/Y/Z) with a visual-only scale of 0.96 × 1.00 × 0.72 (asset local X/Y/Z). The street cabinet box remains the active collider. The approach and walking lane at x≈-6.2 stay clear.
 - Furniture/trunks/lamps are nearer x≈±8.15, leaving walking corridors near x≈±6.2.
 - Gate wings at z≈±43.6 extend the existing road gates across both sidewalk ends and connect to the rear yard walls at x≈±21.7. Brass strips mark pedestrian ends and the walls behind the service alleys. The wings sit beyond the walking-lane test segment, and the yard walls sit behind the storefronts.
 

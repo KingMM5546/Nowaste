@@ -61,6 +61,11 @@ func _run() -> void:
             _fail("Missing solid collider: " + body_path)
             return
 
+    var recycler_failure := _check_recycler(stage, player, physics)
+    if not recycler_failure.is_empty():
+        _fail(recycler_failure)
+        return
+
     var energy_before: float = (stage.get_node("Atmosphere/Sun") as DirectionalLight3D).light_energy
     stage.call("toggle_review_lighting")
     if not bool(stage.get("night_mode")):
@@ -78,6 +83,47 @@ func _run() -> void:
     print("NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained")
     main.queue_free()
     quit(0)
+
+func _check_recycler(stage: Node3D, player: CharacterBody3D, physics: PhysicsDirectSpaceState3D) -> String:
+    var cabinet := stage.get_node("Recycler/IntakeCabinet") as StaticBody3D
+    var collider := cabinet.get_node("Collider") as CollisionShape3D
+    var shape := collider.shape as BoxShape3D
+    var original_center := Vector3(-8.35, 1.35, -29.0)
+    var original_size := Vector3(1.35, 2.7, 2.45)
+    if (shape == null or collider.disabled or not shape.size.is_equal_approx(original_size)
+            or not collider.global_position.is_equal_approx(original_center)
+            or not collider.global_basis.is_equal_approx(Basis.IDENTITY)):
+        return "Recycler changed the street cabinet collision envelope"
+
+    var model := stage.get_node_or_null("Recycler/Reclaim01Terminal/Model") as Node3D
+    var prop_collider := stage.get_node_or_null("Recycler/Reclaim01Terminal/Chassis/Collider") as CollisionShape3D
+    var intake := stage.get_node_or_null("Recycler/Reclaim01Terminal/IntakeThreshold") as Marker3D
+    if model == null or intake == null or prop_collider == null or not prop_collider.disabled:
+        return "Street recycler requires the art instance and only the existing cabinet collider"
+    var front_x: float = original_center.x + original_size.x * 0.5
+    if (-intake.global_basis.z).dot(Vector3.RIGHT) < 0.99 or absf(intake.global_position.x - front_x) > 0.05:
+        return "Recycler intake no longer faces the west sidewalk from the cabinet front"
+
+    var envelope := AABB(original_center - original_size * 0.5, original_size).grow(0.01)
+    var mesh_count: int = 0
+    for child in model.find_children("*", "MeshInstance3D", true, false):
+        var mesh := child as MeshInstance3D
+        if mesh.mesh == null or not mesh.is_visible_in_tree():
+            continue
+        mesh_count += 1
+        if not envelope.encloses(mesh.global_transform * mesh.get_aabb()):
+            return "Recycler mesh exceeds the walking-safe cabinet envelope: " + String(mesh.name)
+    if mesh_count == 0:
+        return "Recycler art has no visible meshes"
+
+    var ray := PhysicsRayQueryParameters3D.create(Vector3(-6.2, 1.25, -29.0), Vector3(-8.35, 1.25, -29.0))
+    ray.exclude = [player.get_rid()]
+    var hit := physics.intersect_ray(ray)
+    if hit.is_empty() or hit["collider"] != cabinet:
+        return "Recycler front approach no longer makes first contact with the street cabinet"
+
+    print("NOWASTE_RECLAIM_OK: ", mesh_count, " visible meshes fit the street envelope; intake faces +X; approach hits at ", hit["position"])
+    return ""
 
 func _verify_perimeter(player: CharacterBody3D) -> PackedStringArray:
     # Start on the same walking lines as issue #13. Keep the production

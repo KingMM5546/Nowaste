@@ -1,0 +1,112 @@
+Validating NoWaste at <task-folder>\work\reclaim-integration
+Godot executable: <godot-console>
+Godot version: 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (10 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (13 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | reclaim_01_terminal.glb[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | C1-bench-collider.png[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | C2-tree-collider.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | C3-recycler-collider.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | C4-south-gate-collider.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | C5-north-platform-edge.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | D1-spawn-day.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | D2-crossing-day.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | D3-recycler-day.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | D4-east-furniture-day.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | N1-spawn-night.png[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | N2-recycler-night.png[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | icon.svg[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (13 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   7% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started Preparing scenes for reload (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Analyzing scene [empty][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | Preparation done.[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | C1-bench-collider.png[39m[0m
+[   0% ] [90m[1mreimport[22m | C1-bench-collider.png[39m[0m
+[   0% ] [90m[1mreimport[22m | C1-bench-collider.png[39m[0m
+[   0% ] [90m[1mreimport[22m | C1-bench-collider.png[39m[0m
+[   7% ] [90m[1mreimport[22m | C2-tree-collider.png[39m[0m
+[  14% ] [90m[1mreimport[22m | C3-recycler-collider.png[39m[0m
+[  21% ] [90m[1mreimport[22m | C4-south-gate-collider.png[39m[0m
+[  28% ] [90m[1mreimport[22m | C5-north-platform-edge.png[39m[0m
+[  28% ] [90m[1mreimport[22m | C5-north-platform-edge.png[39m[0m
+[  35% ] [90m[1mreimport[22m | D1-spawn-day.png[39m[0m
+[  42% ] [90m[1mreimport[22m | D2-crossing-day.png[39m[0m
+[  50% ] [90m[1mreimport[22m | D3-recycler-day.png[39m[0m
+[  57% ] [90m[1mreimport[22m | D4-east-furniture-day.png[39m[0m
+[  64% ] [90m[1mreimport[22m | N1-spawn-night.png[39m[0m
+[  71% ] [90m[1mreimport[22m | N2-recycler-night.png[39m[0m
+[  78% ] [90m[1mreimport[22m | icon.svg[39m[0m
+[  85% ] [90m[1mreimport[22m | reclaim_01_terminal.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  92% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (13 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NOWASTE_SMOKE_OK: main scene loaded and entered the tree
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12563, -0.119618, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+PASS: Fresh import, main-scene smoke test, blockout routes and graphics settings.
