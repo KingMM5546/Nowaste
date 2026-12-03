@@ -35,8 +35,8 @@ func _initialize() -> void:
 
 func _run() -> void:
     var args := OS.get_cmdline_user_args()
-    if args.size() != 4 or args[0] not in ["before", "after"] or args[2] not in ["review", "overlay", "verify", "metrics"]:
-        push_error("Use -- before|after ABSOLUTE_OUTPUT review|overlay|verify|metrics EXACT_SHA")
+    if args.size() != 4 or args[0] not in ["before", "after"] or args[2] not in ["review", "overlay", "verify", "metrics", "performance-night"]:
+        push_error("Use -- before|after ABSOLUTE_OUTPUT review|overlay|verify|metrics|performance-night EXACT_SHA")
         quit(2)
         return
     subject = args[0]
@@ -80,7 +80,7 @@ func _run() -> void:
         return
 
     graphics = root.get_node("GraphicsSettings")
-    graphics.call("select_preset", "High", false)
+    graphics.call("select_preset", "Performance" if mode == "performance-night" else "High", false)
     DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
     Engine.max_fps = 0
     RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
@@ -93,6 +93,8 @@ func _run() -> void:
         await _capture_views()
         await _check_lod()
         await _measure()
+    elif mode == "performance-night":
+        await _measure(["Performance"], [true])
     else:
         await _measure()
     _finish()
@@ -214,10 +216,10 @@ func _check_lod() -> void:
         }))
 
 
-func _measure() -> void:
-    for preset: String in ["High","Performance"]:
+func _measure(presets: Array = ["High", "Performance"], night_modes: Array = [false, true]) -> void:
+    for preset: String in presets:
         graphics.call("select_preset", preset, false)
-        for night: bool in [false,true]:
+        for night: bool in night_modes:
             _night(night)
             for view: String in SAMPLED:
                 _pose(view)
