@@ -66,6 +66,11 @@ func _run() -> void:
         _fail(recycler_failure)
         return
 
+    var curb_failure: String = await _verify_recycler_round_trip(player)
+    if not curb_failure.is_empty():
+        _fail(curb_failure)
+        return
+
     var energy_before: float = (stage.get_node("Atmosphere/Sun") as DirectionalLight3D).light_energy
     stage.call("toggle_review_lighting")
     if not bool(stage.get("night_mode")):
@@ -123,6 +128,56 @@ func _check_recycler(stage: Node3D, player: CharacterBody3D, physics: PhysicsDir
         return "Recycler front approach no longer makes first contact with the street cabinet"
 
     print("NOWASTE_RECLAIM_OK: ", mesh_count, " visible meshes fit the street envelope; intake faces +X; approach hits at ", hit["position"])
+    return ""
+
+func _verify_recycler_round_trip(player: CharacterBody3D) -> String:
+    var start := Vector3(-6.2, 0.03, -31.6)
+    player.global_position = start
+    player.rotation.y = 0.0
+    player.velocity = Vector3.ZERO
+    for tick in range(SETTLE_TICKS):
+        await physics_frame
+
+    # Walk down from the sidewalk at the north end. Return across the
+    # same curb south of the cabinet, then cross that grade in reverse.
+    var legs: Array[Dictionary] = [
+        {"label": "north entry", "target": Vector3(-9.40, -0.12, -31.6), "key": KEY_A, "direction": Vector3.LEFT},
+        {"label": "behind cabinet", "target": Vector3(-9.40, -0.095, -24.4), "key": KEY_S, "direction": Vector3.BACK},
+        {"label": "south curb return", "target": Vector3(-6.2, -0.02, -24.4), "key": KEY_D, "direction": Vector3.RIGHT},
+        {"label": "reverse down curb", "target": Vector3(-9.40, -0.08, -24.4), "key": KEY_A, "direction": Vector3.LEFT},
+        {"label": "repeat curb return", "target": Vector3(-6.2, -0.02, -24.4), "key": KEY_D, "direction": Vector3.RIGHT},
+        {"label": "sidewalk loop closed", "target": Vector3(-6.2, -0.02, -31.6), "key": KEY_W, "direction": Vector3.FORWARD},
+    ]
+    for leg in legs:
+        var movement_key: Key = leg["key"]
+        var target: Vector3 = leg["target"]
+        var direction: Vector3 = leg["direction"]
+        var lowest_y := player.global_position.y
+        var wall_names := {}
+        _send_key(movement_key, true)
+        for tick in range(150):
+            await physics_frame
+            lowest_y = minf(lowest_y, player.global_position.y)
+            for index in range(player.get_slide_collision_count()):
+                var contact := player.get_slide_collision(index)
+                var wall := contact.get_collider() as StaticBody3D
+                if wall != null and contact.get_normal().dot(-direction) > 0.20:
+                    wall_names[wall.name] = true
+            if (target - player.global_position).dot(direction) <= 0.015:
+                break
+        _send_key(movement_key, false)
+        for tick in range(SETTLE_TICKS):
+            await physics_frame
+
+        var stop := player.global_position
+        var on_target := Vector2(stop.x, stop.z).distance_to(Vector2(target.x, target.z)) <= 0.17
+        var passed := on_target and absf(stop.y - target.y) <= 0.05 and lowest_y >= -0.14 and player.is_on_floor()
+        print("NOWASTE_CURB %s: %s stop=%s lowest_y=%.3f grounded=%s wall_contacts=%s" % [
+            leg["label"], "PASS" if passed else "FAIL", stop, lowest_y, player.is_on_floor(), wall_names.keys()
+        ])
+        if not passed:
+            return "Recycler round trip stalled or left the walking route at " + leg["label"]
+    print("NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD")
     return ""
 
 func _verify_perimeter(player: CharacterBody3D) -> PackedStringArray:
