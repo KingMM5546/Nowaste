@@ -35,8 +35,8 @@ func _initialize() -> void:
 
 func _run() -> void:
     var args := OS.get_cmdline_user_args()
-    if args.size() != 4 or args[0] not in ["before", "after"] or args[2] not in ["review", "overlay", "verify", "metrics", "performance-night"]:
-        push_error("Use -- before|after ABSOLUTE_OUTPUT review|overlay|verify|metrics|performance-night EXACT_SHA")
+    if args.size() != 4 or args[0] not in ["before", "after"] or args[2] not in ["review", "overlay", "verify", "metrics", "performance-night", "geometry-control"]:
+        push_error("Use -- before|after ABSOLUTE_OUTPUT review|overlay|verify|metrics|performance-night|geometry-control EXACT_SHA")
         quit(2)
         return
     subject = args[0]
@@ -80,7 +80,7 @@ func _run() -> void:
         return
 
     graphics = root.get_node("GraphicsSettings")
-    graphics.call("select_preset", "Performance" if mode == "performance-night" else "High", false)
+    graphics.call("select_preset", "Performance" if mode in ["performance-night", "geometry-control"] else "High", false)
     DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
     Engine.max_fps = 0
     RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
@@ -95,6 +95,8 @@ func _run() -> void:
         await _measure()
     elif mode == "performance-night":
         await _measure(["Performance"], [true])
+    elif mode == "geometry-control":
+        await _measure_visibility()
     else:
         await _measure()
     _finish()
@@ -233,6 +235,23 @@ func _measure(presets: Array = ["High", "Performance"], night_modes: Array = [fa
                     "view": view, "render_scale": root.scaling_3d_scale, "mesh_lod": root.mesh_lod_threshold,
                     "sample_s": SAMPLE_US/1000000.0, "runs": runs, "median": runs[1], "lod": _states(),
                 }))
+
+
+func _measure_visibility() -> void:
+    _check(variant_nodes.size() == 2, "the geometry control requires both facade instances")
+    _night(true)
+    for view: String in ["second-shift", "intake-annex", "recycler"]:
+        _pose(view)
+        # Retain the installed aprons, colliders, camera and render resources in both states.
+        for enabled: bool in [true, false, false, true]:
+            for facade: Node3D in variant_nodes:
+                facade.visible = enabled
+            await _warm()
+            print("FACADE_GEOMETRY_CONTROL ", JSON.stringify({
+                "view": view, "facades_visible": enabled, "sample": await _sample(),
+            }))
+    for facade: Node3D in variant_nodes:
+        facade.show()
 
 
 func _sample() -> Dictionary:
