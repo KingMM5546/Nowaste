@@ -24,3 +24,10 @@ Replace the executable path with the location of your actual installation.
 
 ## Scope
 The first milestone is one visually cohesive street with enjoyable trash collection and a clear upgrade. No old NoWaste alpha source should be silently copied here. **No engine test or playable release is implied by the presence of this repository.**
+
+## Studio operations
+- See docs/STUDIO_PLAYBOOK.md for Codex worktrees, AI specialist roles and merge controls.
+- See docs/ASSET_PIPELINE.md and docs/ASSET_BRIEFS/RECLAIM_01.md for the Blender-to-Godot first hero asset.
+- See docs/QA_CAPTURE.md: in the running Godot prototype press F12 to capture a **real, unedited viewport**; the saved path appears in Output.
+- Run python3 tools/asset_audit.py for provenance validation (CI runs this automatically).
+- Gameplay and final art are NOT complete. A procedurally described Blender prop is not a shipped/approved model.

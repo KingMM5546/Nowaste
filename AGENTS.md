@@ -39,3 +39,10 @@ Use `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`, and `docs/` as the pro
 
 ## Safety
 Never commit API keys, credentials, private data, export signing secrets, editor caches, or local machine paths. Keep `.godot/` out of Git. Do not change GitHub repository settings or merge/force-push without authorization.
+
+## Studio specialization (read before delegation)
+- Read docs/STUDIO_PLAYBOOK.md for track boundaries; use docs/ASSET_PIPELINE.md for all model work and docs/QA_CAPTURE.md for all visual claims.
+- Use at most two independent worktrees (Art and QA) until reviewed integration. Do not assign multiple agents to the same scene or asset.
+- Every model requires a license/origin record in assets/asset_manifest.json. Generator code is not a model; an unexecuted generator is not an approved 3D asset.
+- Initial asset priority is RECLAIM-01; never silently import code or art from the previous failed NoWaste project.
+- CI asset syntax/audit is not proof Blender exported a successful GLB or that the model looks good in Godot.

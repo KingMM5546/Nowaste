@@ -1,21 +1,29 @@
-## Goal / player-facing behavior
+## Deliverable / GitHub issue
 
-## Changed files / systems
+## Responsible production track
+- [ ] Art / Blender
+- [ ] World / Godot
+- [ ] QA / Validation
+- [ ] Producer / Documentation
 
-## How to test (exact steps)
+## Changed files, scope exclusions, and risk
 
-## Automated verification
-- [ ] Fresh Godot 4.7.2 import
-- [ ] `tests/smoke.gd` run
-- [ ] GitHub `Godot Validation` action passed
-- [ ] No blocking parser/runtime errors
+## Commands run and actual results
+- [ ] Godot 4.7.2 fresh import
+- [ ] Main scene and relevant tests
+- [ ] GitHub Actions passed (link and exact commit)
+- [ ] Asset manifest passes, if asset work
+- [ ] Blender export actually executed, if new art (not merely syntax-checked)
 
-## Visual / physical QA (if relevant)
-- [ ] Real Godot screenshots or video attached
-- [ ] Collision and accessible routes tested
-- [ ] HUD and controls checked from first-person view
-- [ ] Current quality gate met
+## Real rendered evidence if visual
+- [ ] Unedited Godot screenshots linked
+- [ ] Night and day checked
+- [ ] Physical collision / player path walkthrough
+- [ ] Scale, frame rate, and authoring platform recorded
 
-## Risks, limitations, and known issues
+## Remaining defects / what was not tested
 
-## Creative-director review requested
+## Quality gate and owner signoff
+- [ ] Does NOT expand scope before current gate
+- [ ] Creative director approval requested
+- [ ] Do not merge without approval
