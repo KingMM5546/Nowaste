@@ -39,3 +39,9 @@ The first milestone is one visually cohesive street with enjoyable trash collect
 - See docs/QA_CAPTURE.md: in the running Godot prototype press F12 to capture a **real, unedited viewport**; the saved path appears in Output.
 - Run python3 tools/asset_audit.py for provenance validation (CI runs this automatically).
 - Gameplay and final art are NOT complete. A procedurally described Blender prop is not a shipped/approved model.
+
+## High-fidelity graphics roadmap
+No Waste II's source art is **not limited by a fixed triangle budget**. Runtime optimization is based on measured performance, automatic/authored mesh levels of detail, and adjustable graphics quality. See [Uncapped art and Graphics settings specification](docs/GRAPHICS_SCALING.md) (the settings UI is a future implementation tracked in issue #16).
+
+## Production roadmap and assignments
+Track the current phase, GitHub epics, issue-level agent assignments, PR dependencies, and owner approval gates in [No Waste II — Production Roadmap](docs/ROADMAP.md). GitHub Projects board setup is tracked in issue #62; no agent starts a blocked gate without explicit owner approval.

@@ -6,7 +6,7 @@
       "id": "reclaim_01_terminal",
       "display_name": "RECLAIM-01 recycling terminal",
       "kind": "prop_machine",
-      "status": "generator_ready",
+      "status": "in_review",
       "origin": "original",
       "generator": "tools/blender/build_reclaim01.py",
       "source_blend": "assets/source/reclaim_01_terminal.blend",
@@ -17,9 +17,9 @@
         1.85,
         2.6
       ],
-      "triangle_budget": 12000,
       "brief": "docs/ASSET_BRIEFS/RECLAIM_01.md",
-      "notes": "Procedural prototype script only. No Blender source, exported GLB, Godot wrapper, or in-engine images are present until produced/reviewed."
+      "notes": "Original NoWaste model. Blender and Godot verified 2.55 x 1.862 x 2.60 m (W x D x H), 10,181 triangles (observed; not a limit), 10 PBR materials, and Godot +Z front. GitHub LFS source and export verified. See docs/ASSET_REVIEWS/RECLAIM_01/README.md for evidence. Creative approval and street integration are pending.",
+      "triangle_count": 10181
     }
   ]
 }

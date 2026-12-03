@@ -57,3 +57,6 @@ Moody ≠ dark: foreground affordances and distant destinations must remain visi
 Real Godot 4.7.2 captures from spawn, street crossing, recycling station, left and right pavements, and the night preset; a collision route test; and an actual observed framerate. Promotional concept images do not count.
 
 **Approval gates:** Gate 0 CI and local import first; Gate 1 architectural world and visuals approved by the owner; Gate 2 pickup and hand rig after Gate 1. No district expansions until those gates pass.
+
+### Master-detail-first art policy
+The Creative Director has retired numeric polygon/triangle ceilings. Model high-quality original machines, characters, hands, storefronts and environmental props first; preserve detailed editable masters. Lower runtime settings will select tested LOD meshes, visibility, materials and rendering quality instead of forcing all source assets to be low-poly. A detailed close-up must not lose its intended silhouette merely to satisfy a legacy triangle target. Keep physics colliders simple and profile integrated performance on real hardware. See `docs/GRAPHICS_SCALING.md`.

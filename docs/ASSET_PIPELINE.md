@@ -9,7 +9,7 @@
 3. in_review — actual Blender .blend and GLB have been exported and pushed to Git LFS; their exact scene/scale reviewed.
 4. approved — an authored Godot wrapper scene with appropriate collider, observed in-engine images, and creative-director signoff.
 
-Record every asset in assets/asset_manifest.json, including origin/license, generator (if relevant), source, GLB, intended Godot wrapper, bounds and triangle target. Reject unknown sources, unapproved third-party IP, missing manifests or unverified visual claims.
+Record every asset in assets/asset_manifest.json, including origin/license, generator (if relevant), source, GLB, intended Godot wrapper, bounds and measured triangle count (when available), plus a plan for LOD and quality benchmarking; **never enforce a fixed triangle ceiling**. Reject unknown sources, unapproved third-party IP, missing manifests or unverified visual claims.
 
 ## First pilot: RECLAIM-01 recycler
 
@@ -41,3 +41,13 @@ Adjust the Blender executable path if yours differs. The script must print an ex
 - CI runs a Python syntax check for the Blender generator; that is **not** Blender execution.
 - The 3D asset only becomes "in_review" when source/export binaries actually exist in the **remote GitHub checkout**.
 - Record triangle counts, origin, forward-facing direction, scale and any errors in the PR.
+
+## Uncapped source detail and scalable runtime quality
+
+- **No per-asset or global maximum triangle count.** Design, skin and detail the highest-quality source first. A previously listed `triangle_budget` of 12,000 for RECLAIM-01 was only a provisional target and is retired.
+- The manifest must not contain `triangle_budget`. An optional `triangle_count` records the observed exported geometry without imposing a ceiling. Include true geometry count, material count, memory/VRAM if measurable, and the test hardware in review notes.
+- Preserve the original high-detail `.blend` source. Export `.glb` with LOD generation enabled when suitable, and verify LOD geometry and silhouettes in actual Godot. Godot can generate mesh LODs on import for eligible scene meshes; quality settings only influence meshes with LOD data.
+- For deforming characters, delicate silhouettes or meshes where automatic decimation breaks details, author separate lower-detail variants and use tested HLOD/visibility rules. High-level textures and materials can require separate optimized variants; reducing mesh triangles does not automatically lower texture memory.
+- Use simplified gameplay collision, irrespective of high-fidelity render mesh density; never derive physical colliders from all visual triangles by default.
+- Performance acceptance uses **real-world profiling and visual QA**, not polygon-count rejection. Record frame time/FPS, draw calls, rendered primitives, memory, shadows and day/night readability in an integrated scene at all supported settings. Fix measurable bottlenecks and prevent runaway resource usage.
+- User-selectable Ultra, High, Balanced, Performance, and Custom graphics settings are specified in `docs/GRAPHICS_SCALING.md` and tracked by issue #16; the menu is **not yet implemented**.
