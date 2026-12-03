@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PERIMETER_RENDERER display=Windows renderer=forward_plus driver=d3d12 viewport=(1920, 1080)
+PERIMETER_WALK north sidewalk from spawn from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.019129, -43.04918) advance=79.0491790771484 lowest_y=-0.01947916857898 grounded=true contacts=["NorthWestGateWing"]
+PERIMETER_WALK step back from north boundary from=(-6.2, -0.019129, -43.04918) to=(-6.2, -0.019129, -38.71591) advance=4.33327102661133 lowest_y=-0.0191289614886 grounded=true contacts=[]
+PERIMETER_SHOT north-collision at=(-6.2, -0.019129, -38.71591) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_22981.png
+PERIMETER_WALK reach east sidewalk from spawn from=(-6.2, -0.019479, 36.0) to=(6.216602, -0.019129, 36.0) advance=12.4166011810303 lowest_y=-0.01947916857898 grounded=true contacts=[]
+PERIMETER_WALK south sidewalk gate bypass from=(6.216602, -0.019129, 36.0) to=(6.216602, -0.019718, 43.04684) advance=7.04683685302734 lowest_y=-0.02252964861691 grounded=true contacts=["SouthEastGateWing"]
+PERIMETER_WALK step back from south boundary from=(6.216602, -0.019718, 43.04684) to=(6.216602, -0.019129, 38.96357) advance=4.08327102661133 lowest_y=-0.01971775852144 grounded=true contacts=[]
+PERIMETER_SHOT south-collision at=(6.216602, -0.019129, 38.96357) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_32193.png
+PERIMETER_WALK reach east alley alignment from spawn from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.019129, 13.49995) advance=22.5000514984131 lowest_y=-0.01947916857898 grounded=true contacts=[]
+PERIMETER_WALK strafe from west sidewalk through east service alley from=(-6.2, -0.019129, 13.49995) to=(21.12836, -0.119697, 13.49995) advance=27.3283576965332 lowest_y=-0.1224355250597 grounded=true contacts=["EastYardWall"]
+PERIMETER_WALK step back from east service-alley boundary from=(21.12836, -0.119697, 13.49995) to=(17.62833, -0.119129, 13.49995) advance=3.50002670288086 lowest_y=-0.11969741433859 grounded=true contacts=[]
+PERIMETER_SHOT east-alley-collision at=(17.62833, -0.119129, 13.49995) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_47516.png
+PERIMETER_WALK night west sidewalk to crossing from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.019129, -0.000036) advance=36.0000343322754 lowest_y=-0.01947916857898 grounded=true contacts=[]
+PERIMETER_WALK night full crossing west to east from=(-6.2, -0.019129, -0.000036) to=(6.216602, -0.019129, -0.000036) advance=12.4166011810303 lowest_y=-0.0191293489188 grounded=true contacts=[]
+PERIMETER_WALK night east sidewalk north from=(6.216602, -0.019129, -0.000036) to=(6.216602, -0.019129, -30.00012) advance=30.0000801086426 lowest_y=-0.0191549770534 grounded=true contacts=[]
+PERIMETER_WALK night west-side recycler approach at x=-6.2 from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.019129, -29.00011) advance=65.0001068115234 lowest_y=-0.01947916857898 grounded=true contacts=[]
+PERIMETER_WALKTHROUGH PASS
