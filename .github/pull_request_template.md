@@ -19,3 +19,16 @@
 ## Risks, limitations, and known issues
 
 ## Creative-director review requested
+
+## Branch and environment
+- [ ] Feature/art/QA PR into dev (normal)
+- [ ] dev → staging (release-candidate review)
+- [ ] staging → main (production release, explicit owner approval)
+- [ ] Head/base follows the promotion policy; Promotion Policy check passes
+
+## Environment promotion only
+Release candidate SHA:
+Godot engine / Windows build evidence:
+Exact CI links and check outcomes:
+Known blockers / accepted defects:
+Creative Director: APPROVE / REJECT

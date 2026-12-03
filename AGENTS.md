@@ -39,3 +39,11 @@ Use `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`, and `docs/` as the pro
 
 ## Safety
 Never commit API keys, credentials, private data, export signing secrets, editor caches, or local machine paths. Keep `.godot/` out of Git. Do not change GitHub repository settings or merge/force-push without authorization.
+
+## Three-environment branching (mandatory)
+- `dev`: all art/QA/feature PRs target dev; no agent may merge to another environment directly.
+- `staging`: only a release candidate PR from dev after independent QA and owner approval.
+- `main`: production only; only accepts a PR from staging with the owner's explicit production release decision.
+- Never create a PR directly into main from a feature branch, do not push/force-push to main, and do not merge/promote autonomously.
+- The promotion path is checked by GitHub Actions; **server branch rules are still required** to physically prevent direct pushes.
+- Read `docs/ENVIRONMENTS.md`, `docs/BRANCH_PROTECTION.md`, and `docs/REVIEW_OWNERSHIP.md`.
