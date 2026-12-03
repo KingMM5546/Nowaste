@@ -1,6 +1,6 @@
 # RECLAIM-01 · Industrial recycling terminal
 
-**Assignment:** Art/Blender pilot for Direction C. Owner signoff required before Godot replacement.
+**Assignment:** Original Blender/GLB pilot for Direction C, source delivered by PR #15. Agents may integrate into the Dev street after technical CI/QA. The Creative Director approves its in-world appearance as part of the full Dev build Gate 1 review **before Staging**, not before every Dev model placement.
 
 ## Narrative design purpose
 The first real piece of machinery should explain why the player bothers to collect trash. Make it visibly mechanical, slightly over-engineered, and absurdly corporate; the city needs this system, but NoTrash wants to own it.
@@ -25,5 +25,5 @@ The first real piece of machinery should explain why the player bothers to colle
 - Blender automation runs locally without exceptions, reports bounds and triangle counts.
 - Godot import does not yield missing materials or resources; wrapper scene references GLB and includes separate collision.
 - Real eye-level screenshots from 2m, 6m, night, and rear/side inspection show credible silhouettes.
-- Art direction C used consistently. Owner approves actual in-engine appearance.
+- Art direction C used consistently. Validate actual in-street appearance via [Dev]/[QA]; Creative Director judges full Dev street Gate 1 visuals before Staging promotion.
 - No claim that script-alone output is a reviewed, finished art asset.

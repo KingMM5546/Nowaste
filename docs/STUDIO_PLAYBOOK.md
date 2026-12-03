@@ -23,7 +23,7 @@ No tool replaces creative-director judgment or the Godot renderer. Additional to
 - Industrial street PR #3: CI passed; user reports basics work. **Architectural blockout accepted as basis for art production**, NOT the final 8/10 visual-quality signoff.
 - Direction C (Industrial Satire) is approved. See ART_BIBLE.md.
 - Active objective: One compelling first street, not another district or full campaign.
-- The first production art pilot is **RECLAIM-01**, replacing the primitive recycler visually only after its GLB, materials, import, collision and screenshots pass review.
+- RECLAIM-01's original Blender/GLB asset is delivered in dev via PR #15. The next integration is #7: the agent may place the model in the repaired Dev street after technical checks without individual owner art signoff. The Creative Director judges the full integrated Dev scene at Gate 1 #29 before Staging.
 
 ## Concurrency and ownership
 
@@ -50,10 +50,10 @@ Never have two agents editing the same scene or AGENTS.md concurrently. Build se
 
 Open C:\NoWaste in Codex. For each issue, assign **one narrow task** and give its GitHub issue URL. Ask Codex to read AGENTS.md, ART_BIBLE.md, the issue, and applicable asset/QA instructions. Have it work on a fresh branch/worktree and deliver a PR with validation results. No "build the whole game" prompts.
 
-Suggested first prompts:
-- **Art:** "Take the RECLAIM-01 issue. Generate one Blender 5.2 LTS model using tools/blender/build_reclaim01.py, commit .blend + .glb through Git LFS, update the asset manifest to in_review, and document triangle count, material nodes, world scale, and import tests. Do not touch street layout or gameplay."
-- **QA:** "Take the visual evidence issue. Verify F12 captures an unedited Godot viewport image from the specified branch; collect day/night first-person screenshots and report layout, collisions, and approximate FPS. Do not modify approved visuals."
-- **Integrator (only after approvals):** "Replace the recycler's placeholder visuals using an instanced imported GLB while preserving the world-space collision footprint, navigation clearance, and existing tests. Send a draft PR with before/after in-engine screenshots."
+Suggested current prompts:
+- **[Dev] #7 (integration):** "Instance the existing RECLAIM-01 wrapper into the current dev street, preserving the x≈−6.2 sidewalk clearance and perimeter repair, with actual Godot Windows before/after captures and tests. Open a PR into dev, verify the three exact-head CI checks and self-merge through the guard. Do not touch staging/main or gameplay economics."
+- **[Art] #26 (independent detail pack):** "Create two or three original Industrial Satire storefront facade/signage/finish assets with editable Blender sources, GLBs, provenance and true Godot review captures. Do not edit scenes/blocks/industrial_street.tscn while #7 integrates the recycler; merge your scoped asset PR into dev after checks."
+- **[QA] #28 (after integration):** "Measure actual RECLAIM-01 GLB LOD behavior and visible FPS/primitive changes on integrated Dev at Ultra/High/Balanced/Performance, distinguishing render resolution from mesh detail. Log findings as independent issues and block Staging readiness for serious problems."
 
 Keep all tests and captures attached to their originating PR. Codex may act on local worktrees, but ChatGPT's GitHub connector does not access files on your Windows disk unless you commit/push them.
 
