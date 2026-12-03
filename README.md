@@ -1,0 +1,2 @@
+# Nowaste
+AI Driven Project
