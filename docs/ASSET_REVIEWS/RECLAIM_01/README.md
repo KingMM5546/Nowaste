@@ -35,6 +35,8 @@ Use a fresh checkout or empty Godot project cache for a clean import. Blender 5.
 - The asset audit and its self-test passed. Fresh import, `NOWASTE_SMOKE_OK`, and `NOWASTE_BLOCKOUT_OK` passed. The main project also launched in Forward+ and exited after 45 frames.
 - The sandboxed baseline run logged a Blender thumbnail-write error and a Blender deprecation warning. The sandboxed Godot run logged a Windows certificate-store error and attempted to treat the authoring `.blend` as an engine asset. The final Blender and Godot reruns used the installed tools under the Windows user account. The source folder's `.gdignore` lets Godot import the GLB independently of Blender.
 
+- The two Git LFS objects were retrieved from GitHub into an empty LFS store before marking the asset in_review. SHA-256 matched both local payloads. The source is 177,526 bytes and the export is 425,808 bytes.
+
 ## Engine frames
 
 All four 1920 × 1080 images are direct Godot viewport readbacks of the standalone wrapper, at a 1.68 m eye height. Camera distances are horizontal from the near face. The 2 m and night views use a wider field of view to show the whole silhouette at their measured distances.
