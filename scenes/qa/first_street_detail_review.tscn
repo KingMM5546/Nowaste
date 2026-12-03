@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/qa/first_street_detail_review.gd" id="1_review"]
+[ext_resource type="PackedScene" path="res://scenes/props/first_street/second_shift_storefront.tscn" id="2_second"]
+[ext_resource type="PackedScene" path="res://scenes/props/first_street/notrash_intake_annex.tscn" id="3_intake"]
+
+[node name="FirstStreetDetailReview" type="Node3D"]
+script = ExtResource("1_review")
+
+[node name="Bay" type="Node3D" parent="."]
+
+[node name="SecondShift" parent="Bay" instance=ExtResource("2_second")]
+position = Vector3(-4.35, 0, 0.15)
+
+[node name="NoTrashIntake" parent="Bay" instance=ExtResource("3_intake")]
+position = Vector3(4.18, 0, -0.05)
