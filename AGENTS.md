@@ -6,7 +6,7 @@ Build a beautiful, readable, genuinely fun first-person environmental-cleanup in
 ## Source of truth
 - The Git repository is canonical. Never rebuild from an old ZIP or silently import a previous NoWaste implementation.
 - Read `GAME_VISION.md`, `ART_BIBLE.md`, and `docs/QUALITY_GATES.md` before starting work.
-- Before starting a task, check `docs/ROADMAP.md`, its Gate and dependencies, and the current GitHub Issue/PR status. The roadmap lists future backlog; it is not authorization to code a blocked gate. Follow at most two active worktrees and the user's personal `*` approvals.
+- Before starting a task, check `docs/ROADMAP.md`, its Gate and dependencies, and the current GitHub Issue/PR status. The roadmap lists future backlog; it is not authorization to code a blocked gate. Follow at most two active worktrees. The user's personal `*` decisions control stage/production and milestone acceptance, not ordinary dev merging.
 - Preserve approved art, scene layouts, interactions, and design decisions. Propose a change in a PR before replacing any approved work.
 - Use Godot 4.7.2 Standard, GDScript, and Forward+ unless the project owner approves a different version or renderer.
 - Keep changes focused and reviewable. Each PR must have one objective and explicit acceptance criteria.
@@ -17,7 +17,7 @@ Build a beautiful, readable, genuinely fun first-person environmental-cleanup in
 3. Implement the smallest complete change on a dedicated branch or worktree. Do not edit other agents' worktrees.
 4. Run a fresh project import, script/test checks, and the automated smoke test. Record the exact commands and results.
 5. If the change affects appearance, controls, collision, navigation, or pacing, run the project in the actual Godot renderer and attach genuine in-engine screenshots or video.
-6. Include a manual acceptance checklist and any unresolved defects. Request review; do not merge unapproved milestones.
+6. Include a manual acceptance checklist and unresolved defects. For scoped feature PRs into `dev`, the responsible agent **is authorized to merge after exact-head required CI is green** and the [Dev merge guard](docs/DEV_AUTOMERGE.md) passes. Creative Director visual/feel quality gates apply to **staging promotion**, not routine Dev integration.
 
 ## Non-negotiable quality rules
 - Never claim 'tested,' 'playable,' or 'zero errors' unless the exact submitted revision was actually executed in Godot. Static reference checks are not engine tests.
@@ -39,15 +39,15 @@ Each PR must state: intent; files changed; how to reproduce; validation commands
 Use `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`, and `docs/` as the project grows. Keep reusable systems separate from visual scenes. Avoid giant all-purpose scripts.
 
 ## Safety
-Never commit API keys, credentials, private data, export signing secrets, editor caches, or local machine paths. Keep `.godot/` out of Git. Do not change GitHub repository settings or merge/force-push without authorization.
+Never commit API keys, credentials, private data, export signing secrets, editor caches, or local machine paths. Keep `.godot/` out of Git. Agent self-merges are authorized **only for guarded PRs into `dev`**; no direct branch pushes, no force pushes, no autonomous governance/security PR merges, and no staging/main promotions.
 
 ## Three-environment branching (mandatory)
-- `dev`: all art/QA/feature PRs target dev; no agent may merge to another environment directly.
-- `staging`: only a release candidate PR from dev after independent QA and owner approval.
-- `main`: production only; only accepts a PR from staging with the owner's explicit production release decision.
-- Never create a PR directly into main from a feature branch, do not push/force-push to main, and do not merge/promote autonomously.
-- The promotion path is checked by GitHub Actions; **server branch rules are still required** to physically prevent direct pushes.
-- Read `docs/ENVIRONMENTS.md`, `docs/BRANCH_PROTECTION.md`, and `docs/REVIEW_OWNERSHIP.md`.
+- `dev`: the agent owning a scoped art/QA/feature PR may self-merge it **after three exact-head green CI workflows, up-to-date base, safe diff and guard check**. No direct pushes; follow `docs/DEV_AUTOMERGE.md`.
+- `staging`: only an owner-authorized candidate PR from dev after the Creative Director's full Dev build playtest.
+- `main`: production only; only accepts a PR from staging with the Creative Director's explicit final release decision.
+- Never target main or staging from a feature branch. **AI agents may merge ONLY into dev** via checked PRs; staging/main are strictly owner-controlled.
+- Promotion checks exist in GitHub Actions; **server branch rules are still required** to physically prevent bypass/direct pushes. GitHub's native auto-merge is not enabled here; agents perform the authorized merge themselves after verification.
+- Read `docs/ENVIRONMENTS.md`, `docs/BRANCH_PROTECTION.md`, `docs/REVIEW_OWNERSHIP.md`, `docs/DEV_AUTOMERGE.md`, and `docs/DEV_ROLLBACK.md`.
 
 
 ## Attribution: identify the origin of each submission
@@ -67,5 +67,5 @@ Never commit API keys, credentials, private data, export signing secrets, editor
 - **Do not impose a fixed polygon/triangle budget** on original artwork. Retire legacy `triangle_budget` checks and fields. Record measured `triangle_count` optionally for diagnostics only.
 - Produce and preserve the best high-resolution, editable source model; use tested automatic mesh LOD or authored variants/HLOD to improve runtime performance. Keep separate simple collision shapes.
 - Judge acceptance by in-game readability, artistic quality, real FPS/frame-time/memory measurements and functional integration, not by a fixed geometry count.
-- Read `docs/GRAPHICS_SCALING.md` for user-selectable quality tiers; the graphics menu is tracked in issue #16 and must not be claimed as implemented until real Godot execution and QA.
+- Read `docs/GRAPHICS_SCALING.md` for user-selectable quality tiers; PR #19 implemented the settings UI in dev. Actual production-asset LOD still needs QA under issue #28.
 - Do not change model authoring solely to pass an obsolete triangle-count gate; optimize with evidence and preserve full-detail sources.

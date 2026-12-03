@@ -19,7 +19,7 @@ No tool replaces creative-director judgment or the Godot renderer. Additional to
 
 ## Current state: Gate 0 and Gate 1
 
-- Foundation PR #1: CI passed; user reports foundation works. It remains draft until explicit merge authorization.
+- Foundation PR #1 and subsequent studio/asset infrastructure are merged into their intended environment; use live GitHub PR status rather than old pre-merge snapshots.
 - Industrial street PR #3: CI passed; user reports basics work. **Architectural blockout accepted as basis for art production**, NOT the final 8/10 visual-quality signoff.
 - Direction C (Industrial Satire) is approved. See ART_BIBLE.md.
 - Active objective: One compelling first street, not another district or full campaign.
@@ -35,7 +35,7 @@ No tool replaces creative-director judgment or the Godot renderer. Additional to
 | QA / presentation | qa/ | tests/, tools/, evidence capture, docs/QA_* | art source, major layout |
 | Integration (serial) | feat/ | scenes/blocks/, scenes/props/, player script (approved changes only) | unrelated branches/worktrees |
 
-Never have two agents editing the same scene or AGENTS.md concurrently. Build separate pull requests; integrate in order **QA tools → first model source → visual scene swap**. The interactive machine and hand rig are separate future work.
+Never have two agents editing the same scene or AGENTS.md concurrently. Build separate pull requests; agents may merge green PRs into dev in dependency order, using [DEV_AUTOMERGE.md](DEV_AUTOMERGE.md). A broken Dev merge triggers [DEV_ROLLBACK.md](DEV_ROLLBACK.md). The interactive machine and hand rig are separate future work.
 
 ## Definition of Done for every deliverable
 
@@ -44,7 +44,7 @@ Never have two agents editing the same scene or AGENTS.md concurrently. Build se
 3. CI Godot 4.7.2 import/smoke/route checks green; asset work passes provenance validation.
 4. New visual changes include **real** Godot images from the actual branch, never concept image substitutes.
 5. Show open defects and what was **not** tested. Do not claim an export or playable game without running it.
-6. Creative director approves the PR's actual look/feel. Then (and only then) request merging.
+6. Responsible agent verifies the exact-head CI gate and may **merge scoped PRs into dev autonomously**. The Creative Director later approves the integrated Dev build's look/feel and personally controls staging/main release promotions. Governance/security changes are owner-reviewed.
 
 ## How to delegate in Codex
 
@@ -59,4 +59,4 @@ Keep all tests and captures attached to their originating PR. Codex may act on l
 
 ## Next quality gate
 
-The owner's **visual** signoff requires genuine 1080p Godot captures of spawn, crossings, recycler and night; sustained tested performance on Windows; no obvious glitches; and an explicit 8/10 or higher appearance rating. Only then may we start first-person trash interaction and a real economic loop.
+The owner's **Staging-readiness visual** signoff requires genuine 1080p Godot captures of spawn, crossings, recycler and night; real Windows performance tests; no obvious glitches; and a personal 8/10 or higher appearance rating. This quality gate controls **release-candidate readiness and authorizing new blocked milestone scope**, not every feature merge to dev.
