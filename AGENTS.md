@@ -6,6 +6,7 @@ Build a beautiful, readable, genuinely fun first-person environmental-cleanup in
 ## Source of truth
 - The Git repository is canonical. Never rebuild from an old ZIP or silently import a previous NoWaste implementation.
 - Read `GAME_VISION.md`, `ART_BIBLE.md`, and `docs/QUALITY_GATES.md` before starting work.
+- Before starting a task, check `docs/ROADMAP.md`, its Gate and dependencies, and the current GitHub Issue/PR status. The roadmap lists future backlog; it is not authorization to code a blocked gate. Follow at most two active worktrees and the user's personal `*` approvals.
 - Preserve approved art, scene layouts, interactions, and design decisions. Propose a change in a PR before replacing any approved work.
 - Use Godot 4.7.2 Standard, GDScript, and Forward+ unless the project owner approves a different version or renderer.
 - Keep changes focused and reviewable. Each PR must have one objective and explicit acceptance criteria.
