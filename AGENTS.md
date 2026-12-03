@@ -47,3 +47,10 @@ Never commit API keys, credentials, private data, export signing secrets, editor
 - Never create a PR directly into main from a feature branch, do not push/force-push to main, and do not merge/promote autonomously.
 - The promotion path is checked by GitHub Actions; **server branch rules are still required** to physically prevent direct pushes.
 - Read `docs/ENVIRONMENTS.md`, `docs/BRANCH_PROTECTION.md`, and `docs/REVIEW_OWNERSHIP.md`.
+
+
+## Attribution: identify the origin of each submission
+- Read docs/ATTRIBUTION_POLICY.md before posting. Every AI-authored PR title, issue title, commit subject, comment, review summary, or status entry begins with its functional role, such as [Art], [Dev], [QA], [Design], [Producer], [Research], [Audio], [Cinematic], [Release], or [Security].
+- Only actions personally taken by the Creative Director begin with a literal asterisk (*). Never post the human marker for an AI action or invent personal approval. AI implementation of a user request is still [Dev], [Art], etc.
+- AI assistants may authenticate through the owner's GitHub account; provenance comes from the prefix, not the shared GitHub username.
+- The Attribution Policy CI checks new PR titles. Other submission surfaces must also follow the convention even when not CI-enforced.

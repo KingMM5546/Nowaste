@@ -24,3 +24,7 @@ Blocking defects (must be zero):
 Known acceptable defects:
 Creative director decision: APPROVE / REJECT
 ~~~
+
+
+## AI contribution vs Creative Director action
+All new AI-generated contributions start with the responsible role, e.g. [Dev] Implemented route repair or [Art] Submitted recycler model. Direct personal approval, guidance and decisions start with a literal asterisk, e.g. * Approved for staging. An agent must not write an asterisk to impersonate the owner. See docs/ATTRIBUTION_POLICY.md.

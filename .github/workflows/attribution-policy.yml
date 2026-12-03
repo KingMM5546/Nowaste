@@ -1,0 +1,32 @@
+name: Attribution Policy
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify_role:
+    name: verify_role
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Test attribution rules
+        run: python3 tools/check_attribution.py --self-test
+      - name: Verify pull request title
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then
+            python3 tools/check_attribution.py --title "$PR_TITLE"
+          else
+            echo "No PR title to inspect"
+          fi
