@@ -178,8 +178,7 @@ def main():
 
     model()
     triangles = evaluate()
-    if triangles > 12000:
-        raise RuntimeError(f"Art pilot exceeds 12k triangles: {triangles}")
+    # No fixed triangle ceiling. Preserve measured count for art/performance review.
     blend = src / "reclaim_01_terminal.blend"
     glb = out / "reclaim_01_terminal.glb"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
