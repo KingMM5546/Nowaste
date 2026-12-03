@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+PERIMETER_RENDERER display=Windows renderer=forward_plus driver=d3d12 viewport=(1920, 1080)
+PERIMETER_SHOT north-day at=(-6.2, -0.019479, -38.6) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_2999.png
+PERIMETER_SHOT east-alley-day at=(17.65, -0.119947, 13.5) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_4282.png
+PERIMETER_SHOT east-alley-night at=(17.65, -0.119947, 13.5) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_5814.png
+PERIMETER_SHOT south-night at=(6.2, -0.019479, 38.75) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/perimeter-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_7095.png

@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=3]
+[gd_scene load_steps=81 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
@@ -311,6 +311,36 @@ size = Vector3(0.58, 4.5, 0.65)
 [sub_resource type="BoxMesh" id="mesh_box_50"]
 size = Vector3(9.6, 0.42, 0.65)
 material = SubResource("mat_frame")
+
+[sub_resource type="BoxShape3D" id="shape_perimeter_wing"]
+size = Vector3(17.08, 1.48, 0.46)
+
+[sub_resource type="BoxMesh" id="mesh_perimeter_wing_panel"]
+size = Vector3(17.08, 1.32, 0.44)
+material = SubResource("mat_gate")
+
+[sub_resource type="BoxMesh" id="mesh_perimeter_wing_cap"]
+size = Vector3(17.08, 0.16, 0.46)
+material = SubResource("mat_frame")
+
+[sub_resource type="BoxMesh" id="mesh_perimeter_wing_marker"]
+size = Vector3(3.2, 0.16, 0.018)
+material = SubResource("mat_brass")
+
+[sub_resource type="BoxShape3D" id="shape_yard_wall"]
+size = Vector3(0.46, 1.58, 87.28)
+
+[sub_resource type="BoxMesh" id="mesh_yard_wall_panel"]
+size = Vector3(0.44, 1.42, 87.28)
+material = SubResource("mat_frame")
+
+[sub_resource type="BoxMesh" id="mesh_yard_wall_cap"]
+size = Vector3(0.46, 0.16, 87.28)
+material = SubResource("mat_metal")
+
+[sub_resource type="BoxMesh" id="mesh_yard_wall_marker"]
+size = Vector3(0.018, 0.16, 3.2)
+material = SubResource("mat_brass")
 
 [node name="FirstStreet" type="Node3D"]
 script = ExtResource("1_stage")
@@ -1578,6 +1608,124 @@ pixel_size = 0.010
 modulate = Color(0.98, 0.81, 0.55, 1)
 outline_modulate = Color(0.02, 0.06, 0.08, 1)
 outline_size = 10
+
+[node name="PerimeterExtensions" type="Node3D" parent="Architecture"]
+
+[node name="NorthWestGateWing" type="StaticBody3D" parent="Architecture/PerimeterExtensions"]
+position = Vector3(-13.16, 0.6, -43.6)
+
+[node name="Collider" type="CollisionShape3D" parent="Architecture/PerimeterExtensions/NorthWestGateWing"]
+shape = SubResource("shape_perimeter_wing")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/NorthWestGateWing"]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("mesh_perimeter_wing_panel")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/NorthWestGateWing"]
+position = Vector3(0, 0.66, 0)
+mesh = SubResource("mesh_perimeter_wing_cap")
+
+[node name="SidewalkMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/NorthWestGateWing"]
+position = Vector3(6.36, 0.43, 0.224)
+mesh = SubResource("mesh_perimeter_wing_marker")
+
+[node name="NorthEastGateWing" type="StaticBody3D" parent="Architecture/PerimeterExtensions"]
+position = Vector3(13.16, 0.6, -43.6)
+
+[node name="Collider" type="CollisionShape3D" parent="Architecture/PerimeterExtensions/NorthEastGateWing"]
+shape = SubResource("shape_perimeter_wing")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/NorthEastGateWing"]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("mesh_perimeter_wing_panel")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/NorthEastGateWing"]
+position = Vector3(0, 0.66, 0)
+mesh = SubResource("mesh_perimeter_wing_cap")
+
+[node name="SidewalkMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/NorthEastGateWing"]
+position = Vector3(-6.36, 0.43, 0.224)
+mesh = SubResource("mesh_perimeter_wing_marker")
+
+[node name="SouthWestGateWing" type="StaticBody3D" parent="Architecture/PerimeterExtensions"]
+position = Vector3(-13.16, 0.6, 43.6)
+
+[node name="Collider" type="CollisionShape3D" parent="Architecture/PerimeterExtensions/SouthWestGateWing"]
+shape = SubResource("shape_perimeter_wing")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/SouthWestGateWing"]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("mesh_perimeter_wing_panel")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/SouthWestGateWing"]
+position = Vector3(0, 0.66, 0)
+mesh = SubResource("mesh_perimeter_wing_cap")
+
+[node name="SidewalkMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/SouthWestGateWing"]
+position = Vector3(6.36, 0.43, -0.224)
+mesh = SubResource("mesh_perimeter_wing_marker")
+
+[node name="SouthEastGateWing" type="StaticBody3D" parent="Architecture/PerimeterExtensions"]
+position = Vector3(13.16, 0.6, 43.6)
+
+[node name="Collider" type="CollisionShape3D" parent="Architecture/PerimeterExtensions/SouthEastGateWing"]
+shape = SubResource("shape_perimeter_wing")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/SouthEastGateWing"]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("mesh_perimeter_wing_panel")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/SouthEastGateWing"]
+position = Vector3(0, 0.66, 0)
+mesh = SubResource("mesh_perimeter_wing_cap")
+
+[node name="SidewalkMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/SouthEastGateWing"]
+position = Vector3(-6.36, 0.43, -0.224)
+mesh = SubResource("mesh_perimeter_wing_marker")
+
+[node name="WestYardWall" type="StaticBody3D" parent="Architecture/PerimeterExtensions"]
+position = Vector3(-21.68, 0.65, 0)
+
+[node name="Collider" type="CollisionShape3D" parent="Architecture/PerimeterExtensions/WestYardWall"]
+shape = SubResource("shape_yard_wall")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/WestYardWall"]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("mesh_yard_wall_panel")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/WestYardWall"]
+position = Vector3(0, 0.71, 0)
+mesh = SubResource("mesh_yard_wall_cap")
+
+[node name="NorthAlleyMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/WestYardWall"]
+position = Vector3(0.224, 0.43, -14)
+mesh = SubResource("mesh_yard_wall_marker")
+
+[node name="SouthAlleyMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/WestYardWall"]
+position = Vector3(0.224, 0.43, 14)
+mesh = SubResource("mesh_yard_wall_marker")
+
+[node name="EastYardWall" type="StaticBody3D" parent="Architecture/PerimeterExtensions"]
+position = Vector3(21.68, 0.65, 0)
+
+[node name="Collider" type="CollisionShape3D" parent="Architecture/PerimeterExtensions/EastYardWall"]
+shape = SubResource("shape_yard_wall")
+
+[node name="Panel" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/EastYardWall"]
+position = Vector3(0, -0.08, 0)
+mesh = SubResource("mesh_yard_wall_panel")
+
+[node name="Cap" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/EastYardWall"]
+position = Vector3(0, 0.71, 0)
+mesh = SubResource("mesh_yard_wall_cap")
+
+[node name="NorthAlleyMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/EastYardWall"]
+position = Vector3(-0.224, 0.43, -14)
+mesh = SubResource("mesh_yard_wall_marker")
+
+[node name="SouthAlleyMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/EastYardWall"]
+position = Vector3(-0.224, 0.43, 14)
+mesh = SubResource("mesh_yard_wall_marker")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Atmosphere"]
 environment = SubResource("env_factory")
