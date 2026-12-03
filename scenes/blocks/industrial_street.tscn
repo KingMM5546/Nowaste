@@ -1,8 +1,11 @@
-[gd_scene load_steps=77 format=3]
+[gd_scene load_steps=83 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/reclaim_01_terminal.tscn" id="3_reclaim"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/first_street/second_shift_storefront.tscn" id="4_second_shift"]
+[ext_resource type="PackedScene" path="res://scenes/props/first_street/notrash_intake_annex.tscn" id="5_intake_annex"]
 
 [sub_resource type="StandardMaterial3D" id="mat_road"]
 albedo_color = Color(0.14902, 0.18824, 0.22353, 1)
@@ -323,6 +326,19 @@ material = SubResource("mat_metal")
 size = Vector3(0.018, 0.16, 3.2)
 material = SubResource("mat_brass")
 
+[sub_resource type="BoxMesh" id="Mesh_storefront_apron"]
+size = Vector3(0.7, 0.1, 9)
+material = SubResource("mat_sidewalk")
+
+[sub_resource type="BoxShape3D" id="Shape_storefront_apron"]
+size = Vector3(0.7, 0.1, 9)
+
+[sub_resource type="BoxShape3D" id="Shape_second_shift_frontage"]
+size = Vector3(7.56, 3, 0.44)
+
+[sub_resource type="BoxShape3D" id="Shape_intake_annex_frontage"]
+size = Vector3(8.17, 3.42, 0.47)
+
 [node name="FirstStreet" type="Node3D"]
 script = ExtResource("1_stage")
 
@@ -373,6 +389,24 @@ mesh = SubResource("mesh_box_5")
 
 [node name="Collider" type="CollisionShape3D" parent="Ground/EastSidewalk"]
 shape = SubResource("shape_box_6")
+
+[node name="WestStorefrontApron" type="StaticBody3D" parent="Ground"]
+position = Vector3(-9.45, -0.05, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/WestStorefrontApron"]
+mesh = SubResource("Mesh_storefront_apron")
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/WestStorefrontApron"]
+shape = SubResource("Shape_storefront_apron")
+
+[node name="EastStorefrontApron" type="StaticBody3D" parent="Ground"]
+position = Vector3(9.45, -0.05, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/EastStorefrontApron"]
+mesh = SubResource("Mesh_storefront_apron")
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/EastStorefrontApron"]
+shape = SubResource("Shape_storefront_apron")
 
 [node name="WestEdge" type="MeshInstance3D" parent="Markings"]
 position = Vector3(-4.43, 0.014, 0)
@@ -622,28 +656,6 @@ shape = SubResource("shape_box_22")
 position = Vector3(-15, 13.99, 0)
 mesh = SubResource("mesh_box_13")
 
-[node name="WestFactory_2_DoorPanel" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.69, 1.57, 3.2)
-mesh = SubResource("mesh_box_14")
-
-[node name="WestFactory_2_DoorRim" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.61, 3.15, 3.2)
-mesh = SubResource("mesh_box_15")
-
-[node name="WestFactory_2_SignBar" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.69, 4.35, 0)
-mesh = SubResource("mesh_box_16")
-
-[node name="WestFactory_2_SignText" type="Label3D" parent="Architecture"]
-position = Vector3(-9.52, 4.37, 0)
-rotation = Vector3(0, 1.5708, 0)
-text = "Copper Yard"
-font_size = 40
-pixel_size = 0.010
-modulate = Color(0.98, 0.81, 0.55, 1)
-outline_modulate = Color(0.02, 0.06, 0.08, 1)
-outline_size = 10
-
 [node name="WestFactory_2_Window_0_0" type="MeshInstance3D" parent="Architecture"]
 position = Vector3(-9.69, 6.45, -7.2)
 mesh = SubResource("mesh_box_17")
@@ -712,9 +724,13 @@ mesh = SubResource("mesh_box_18")
 position = Vector3(-17.4, 14.65, -6.5)
 mesh = SubResource("mesh_cylinder_19")
 
-[node name="WestFactory_2_AccentFrame" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.69, 0.25, 0)
-mesh = SubResource("mesh_box_20")
+[node name="SecondShiftStorefront" parent="Architecture" instance=ExtResource("4_second_shift")]
+position = Vector3(-9.68, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Collider" parent="Architecture/SecondShiftStorefront/Wall" index="0"]
+position = Vector3(0, 1.5, 0.095)
+shape = SubResource("Shape_second_shift_frontage")
 
 [node name="WestFactory_3" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-15, 5.9, 28)
@@ -943,58 +959,36 @@ shape = SubResource("shape_box_24")
 position = Vector3(15, 11.99, 0)
 mesh = SubResource("mesh_box_13")
 
-[node name="EastFactory_2_DoorPanel" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 1.57, 3.2)
-mesh = SubResource("mesh_box_14")
-
-[node name="EastFactory_2_DoorRim" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.61, 3.15, 3.2)
-mesh = SubResource("mesh_box_15")
-
-[node name="EastFactory_2_SignBar" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 4.35, 0)
-mesh = SubResource("mesh_box_16")
-
-[node name="EastFactory_2_SignText" type="Label3D" parent="Architecture"]
-position = Vector3(9.52, 4.37, 0)
-rotation = Vector3(0, -1.5708, 0)
-text = "Freight & Sort"
-font_size = 40
-pixel_size = 0.010
-modulate = Color(0.98, 0.81, 0.55, 1)
-outline_modulate = Color(0.02, 0.06, 0.08, 1)
-outline_size = 10
-
 [node name="EastFactory_2_Window_0_0" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 6.45, -7.2)
+position = Vector3(9.69, 6.68, -7.2)
 mesh = SubResource("mesh_box_17")
 
 [node name="EastFactory_2_WindowSill_0_0" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.665, 5.42, -7.2)
+position = Vector3(9.665, 5.65, -7.2)
 mesh = SubResource("mesh_box_18")
 
 [node name="EastFactory_2_Window_0_1" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 6.45, -2.5)
+position = Vector3(9.69, 6.68, -2.5)
 mesh = SubResource("mesh_box_17")
 
 [node name="EastFactory_2_WindowSill_0_1" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.665, 5.42, -2.5)
+position = Vector3(9.665, 5.65, -2.5)
 mesh = SubResource("mesh_box_18")
 
 [node name="EastFactory_2_Window_0_2" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 6.45, 2.5)
+position = Vector3(9.69, 6.68, 2.5)
 mesh = SubResource("mesh_box_17")
 
 [node name="EastFactory_2_WindowSill_0_2" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.665, 5.42, 2.5)
+position = Vector3(9.665, 5.65, 2.5)
 mesh = SubResource("mesh_box_18")
 
 [node name="EastFactory_2_Window_0_3" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 6.45, 7.2)
+position = Vector3(9.69, 6.68, 7.2)
 mesh = SubResource("mesh_box_17")
 
 [node name="EastFactory_2_WindowSill_0_3" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.665, 5.42, 7.2)
+position = Vector3(9.665, 5.65, 7.2)
 mesh = SubResource("mesh_box_18")
 
 [node name="EastFactory_2_Window_1_0" type="MeshInstance3D" parent="Architecture"]
@@ -1033,9 +1027,13 @@ mesh = SubResource("mesh_box_18")
 position = Vector3(17.4, 12.65, -6.5)
 mesh = SubResource("mesh_cylinder_19")
 
-[node name="EastFactory_2_AccentFrame" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(9.69, 0.25, 0)
-mesh = SubResource("mesh_box_20")
+[node name="NoTrashIntakeAnnex" parent="Architecture" instance=ExtResource("5_intake_annex")]
+position = Vector3(9.68, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Collider" parent="Architecture/NoTrashIntakeAnnex/Wall" index="0"]
+position = Vector3(0, 1.71, 0.115)
+shape = SubResource("Shape_intake_annex_frontage")
 
 [node name="EastFactory_3" type="StaticBody3D" parent="Architecture"]
 position = Vector3(15, 6, 28)
@@ -1740,3 +1738,5 @@ modulate = Color(0.91, 0.91, 0.85, 0.92)
 theme_override_font_sizes/font_size = 16
 
 [editable path="Recycler/Reclaim01Terminal"]
+[editable path="Architecture/SecondShiftStorefront"]
+[editable path="Architecture/NoTrashIntakeAnnex"]

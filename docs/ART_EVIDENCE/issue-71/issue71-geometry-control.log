@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+FACADE_COLLIDER SecondShiftStorefront face=(-9.365, 1.28, -1.0) apron=(-9.19, 0.0, -1.0)
+FACADE_COLLIDER NoTrashIntakeAnnex face=(9.330001, 1.28, -1.0) apron=(9.19, 0.0, -1.0)
+FACADE_ROUTE PASS two 20 m sidewalk sweeps, 12.4 m crossing, RECLAIM-01 ray
+FACADE_RUN {"cpu":"12th Gen Intel(R) Core(TM) i5-1235U","device":"Intel(R) Iris(R) Xe Graphics","driver":"d3d12","mode":"geometry-control","sha":"72e042c34e9eef41a8afa6522630580ef6cfa8bc","subject":"after","viewport":"(1920, 1080)"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":true,"sample":{"cpu_render_ms":0.63,"draws":42,"fps":163.5,"gpu_render_ms":4.39,"primitives":30982,"shadow_draws":65,"wall_ms":6.12},"view":"second-shift"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":false,"sample":{"cpu_render_ms":0.49,"draws":30,"fps":174.29,"gpu_render_ms":4.03,"primitives":15396,"shadow_draws":53,"wall_ms":5.74},"view":"second-shift"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":false,"sample":{"cpu_render_ms":0.63,"draws":30,"fps":161.58,"gpu_render_ms":4.15,"primitives":15396,"shadow_draws":53,"wall_ms":6.19},"view":"second-shift"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":true,"sample":{"cpu_render_ms":0.65,"draws":42,"fps":137.86,"gpu_render_ms":5.53,"primitives":30982,"shadow_draws":65,"wall_ms":7.25},"view":"second-shift"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":true,"sample":{"cpu_render_ms":0.89,"draws":35,"fps":123.44,"gpu_render_ms":6.31,"primitives":20116,"shadow_draws":127,"wall_ms":8.1},"view":"intake-annex"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":false,"sample":{"cpu_render_ms":0.65,"draws":23,"fps":151.09,"gpu_render_ms":4.93,"primitives":2688,"shadow_draws":103,"wall_ms":6.62},"view":"intake-annex"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":false,"sample":{"cpu_render_ms":0.65,"draws":23,"fps":146.57,"gpu_render_ms":5.11,"primitives":2688,"shadow_draws":103,"wall_ms":6.82},"view":"intake-annex"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":true,"sample":{"cpu_render_ms":0.68,"draws":35,"fps":142.92,"gpu_render_ms":5.29,"primitives":20116,"shadow_draws":127,"wall_ms":7.0},"view":"intake-annex"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":true,"sample":{"cpu_render_ms":0.92,"draws":136,"fps":134.43,"gpu_render_ms":5.71,"primitives":9711,"shadow_draws":148,"wall_ms":7.44},"view":"recycler"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":false,"sample":{"cpu_render_ms":0.94,"draws":136,"fps":129.95,"gpu_render_ms":6.04,"primitives":9711,"shadow_draws":148,"wall_ms":7.7},"view":"recycler"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":false,"sample":{"cpu_render_ms":0.83,"draws":136,"fps":142.08,"gpu_render_ms":5.39,"primitives":9711,"shadow_draws":148,"wall_ms":7.04},"view":"recycler"}
+FACADE_GEOMETRY_CONTROL {"facades_visible":true,"sample":{"cpu_render_ms":0.82,"draws":136,"fps":143.03,"gpu_render_ms":5.29,"primitives":9711,"shadow_draws":148,"wall_ms":6.99},"view":"recycler"}
+FACADE_REVIEW_OK
