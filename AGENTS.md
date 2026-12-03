@@ -6,7 +6,7 @@ Build a beautiful, readable, genuinely fun first-person environmental-cleanup in
 ## Source of truth
 - The Git repository is canonical. Never rebuild from an old ZIP or silently import a previous NoWaste implementation.
 - Read `GAME_VISION.md`, `ART_BIBLE.md`, and `docs/QUALITY_GATES.md` before starting work.
-- Before starting a task, check `docs/ROADMAP.md`, its Gate and dependencies, and the current GitHub Issue/PR status. The roadmap lists future backlog; it is not authorization to code a blocked gate. Follow at most two active worktrees. The user's personal `*` decisions control stage/production and milestone acceptance, not ordinary dev merging.
+- Before starting a task, check `docs/ROADMAP.md`, its Gate and dependencies, and the current GitHub Issue/PR status. The roadmap lists future backlog; it is not authorization to code a blocked gate. Run as many **independent** role-specific worktrees as the owner authorizes; there is no fixed two-agent limit. Declare file ownership/dependencies before parallel execution and serialize conflicting changes. The user's personal `*` decisions control stage/production and milestone acceptance, not ordinary dev merging.
 - Preserve approved art, scene layouts, interactions, and design decisions. Propose a change in a PR before replacing any approved work.
 - Use Godot 4.7.2 Standard, GDScript, and Forward+ unless the project owner approves a different version or renderer.
 - Keep changes focused and reviewable. Each PR must have one objective and explicit acceptance criteria.
@@ -58,7 +58,7 @@ Never commit API keys, credentials, private data, export signing secrets, editor
 
 ## Studio specialization (read before delegation)
 - Read docs/STUDIO_PLAYBOOK.md for track boundaries; use docs/ASSET_PIPELINE.md for all model work and docs/QA_CAPTURE.md for all visual claims.
-- Use at most two independent worktrees (Art and QA) until reviewed integration. Do not assign multiple agents to the same scene or asset.
+- **No arbitrary agent-slot cap.** Multiple agents may operate concurrently when each has a separate issue, branch/worktree, scoped file ownership and nonconflicting dependencies. Do not assign two agents to edit the same scene, asset, manifest or workflow at the same time. Each PR must incorporate current `dev`, pass exact-head CI and use the merge guard. For overlapping work, split it into serial integration steps or separate source-only tasks. See `docs/STUDIO_PLAYBOOK.md`.
 - Every model requires a license/origin record in assets/asset_manifest.json. Generator code is not a model; an unexecuted generator is not an approved 3D asset.
 - Initial asset priority is RECLAIM-01; never silently import code or art from the previous failed NoWaste project.
 - CI asset syntax/audit is not proof Blender exported a successful GLB or that the model looks good in Godot.
