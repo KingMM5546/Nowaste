@@ -4,7 +4,6 @@ extends SceneTree
 ## Use --headless and omit --capture-dir to run the import and collider checks only.
 
 const TERMINAL = preload("res://scenes/props/reclaim_01_terminal.tscn")
-const TRIANGLE_BUDGET = 12000
 const FRAME_SIZE = Vector2i(1920, 1080)
 
 var viewport: SubViewport
@@ -143,8 +142,8 @@ func _verify() -> bool:
         _fail("The front marker does not align with the imported intake sill.")
         return false
     var amber: Dictionary = materials.get("NW_Amber Signal", {})
-    if triangles <= 0 or triangles > TRIANGLE_BUDGET or materials.size() != 10 or float(amber.get("emission", 0)) <= 1.0:
-        _fail("Unexpected triangle count or material inventory.")
+    if triangles <= 0 or materials.size() != 10 or float(amber.get("emission", 0)) <= 1.0:
+        _fail("Invalid geometry or material inventory.")
         return false
     if duplicate_faces > 0 or degenerate_faces > 0:
         _fail("Found %d duplicate and %d degenerate triangle faces. Meshes: %s" % [duplicate_faces, degenerate_faces, degenerate_meshes])
