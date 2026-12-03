@@ -1,6 +1,9 @@
 extends SceneTree
-## Engine-backed regression test for the three required clear routes.
+## Engine-backed checks for the walkable routes, perimeter and lighting.
 ## godot --headless --path . --script res://tests/blockout_routes.gd
+
+const PERIMETER_HOLD_TICKS: int = 300
+const SETTLE_TICKS: int = 12
 
 func _initialize() -> void:
     call_deferred("_run")
@@ -67,9 +70,74 @@ func _run() -> void:
         _fail("Night lighting unchanged")
         return
 
-    print("NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles")
+    var perimeter_failures: PackedStringArray = await _verify_perimeter(player)
+    if not perimeter_failures.is_empty():
+        _fail("Perimeter movement checks failed: " + ", ".join(perimeter_failures))
+        return
+
+    print("NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained")
     main.queue_free()
     quit(0)
+
+func _verify_perimeter(player: CharacterBody3D) -> PackedStringArray:
+    # Start on the same walking lines as issue #13. Keep the production
+    # controller and capsule active and hold the corresponding movement key.
+    var probes: Array[Dictionary] = [
+        {"label": "north sidewalk", "start": Vector3(-6.2, 0.03, -39.0),
+            "direction": Vector3.FORWARD, "key": KEY_W, "advance": Vector2(3.5, 4.8)},
+        {"label": "south sidewalk", "start": Vector3(6.2, 0.03, 39.5),
+            "direction": Vector3.BACK, "key": KEY_S, "advance": Vector2(3.0, 4.3)},
+        {"label": "east service alley", "start": Vector3(6.2, 0.03, 13.5),
+            "direction": Vector3.RIGHT, "key": KEY_D, "advance": Vector2(14.0, 16.0)}
+    ]
+    var failures := PackedStringArray()
+    for probe in probes:
+        var start: Vector3 = probe["start"]
+        var direction: Vector3 = probe["direction"]
+        var advance_range: Vector2 = probe["advance"]
+        var movement_key: Key = probe["key"]
+        player.global_position = start
+        player.rotation.y = 0.0
+        player.velocity = Vector3.ZERO
+        for tick in range(SETTLE_TICKS):
+            await physics_frame
+
+        var lowest_y: float = player.global_position.y
+        var wall_name := ""
+        _send_key(movement_key, true)
+        for tick in range(PERIMETER_HOLD_TICKS):
+            await physics_frame
+            lowest_y = minf(lowest_y, player.global_position.y)
+            for index in range(player.get_slide_collision_count()):
+                var collision := player.get_slide_collision(index)
+                var wall := collision.get_collider() as StaticBody3D
+                if wall != null and collision.get_normal().dot(-direction) > 0.8:
+                    wall_name = String(wall.name)
+        _send_key(movement_key, false)
+        for tick in range(SETTLE_TICKS):
+            await physics_frame
+
+        var advance: float = (player.global_position - start).dot(direction)
+        var contained: bool = (
+            not wall_name.is_empty()
+            and advance >= advance_range.x and advance <= advance_range.y
+            and lowest_y >= -0.25 and player.is_on_floor()
+        )
+        print("NOWASTE_PERIMETER %s: %s stop=%s advance=%.2f lowest_y=%.2f grounded=%s contact=%s" % [
+            probe["label"], "PASS" if contained else "FAIL", player.global_position,
+            advance, lowest_y, player.is_on_floor(), wall_name if not wall_name.is_empty() else "none"
+        ])
+        if not contained:
+            failures.append(probe["label"])
+    return failures
+
+func _send_key(code: Key, pressed: bool) -> void:
+    var event := InputEventKey.new()
+    event.keycode = code
+    event.physical_keycode = code
+    event.pressed = pressed
+    Input.parse_input_event(event)
+    Input.flush_buffered_events()
 
 func _fail(reason: String) -> void:
     push_error("NOWASTE_BLOCKOUT_FAIL: " + reason)

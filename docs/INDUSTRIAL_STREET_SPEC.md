@@ -14,7 +14,7 @@ Prove a coherent authored street at player height before creating more models or
 - Spawn: x=-6.2,z=+36, facing downhill along -Z.
 - Recycler: west rear-edge furniture/station zone near x=-8.55,z=-28. Far enough off the route to preserve clearance.
 - Furniture/trunks/lamps are nearer x≈±8.15, leaving walking corridors near x≈±6.2.
-- Gate endpoints z≈±44 stop walking into unfinished space. Gates are deliberate boundaries, not road obstructions within the navigable test segment.
+- Gate wings at z≈±43.6 extend the existing road gates across both sidewalk ends and connect to the rear yard walls at x≈±21.7. Brass strips mark pedestrian ends and the walls behind the service alleys. The wings sit beyond the walking-lane test segment, and the yard walls sit behind the storefronts.
 
 ## Instructions for review
 - Import the project root in Godot **4.7.2 Standard** and press F5.
@@ -36,7 +36,7 @@ Capture genuine in-engine footage at 1920×1080; do not use AI-rendered artwork 
 
 ## Automated checks
 - Existing foundation smoke: tests/smoke.gd.
-- Blockout routes: tests/blockout_routes.gd performs physics raycasts at head/body height along west, east and crosswalk routes, confirms a set of solid props, and verifies light mode switching.
+- Blockout routes: tests/blockout_routes.gd raycasts the two sidewalks, crossing and recycler approach, confirms solid props, and verifies night lighting. It holds movement keys on the actual player to test the north sidewalk, south sidewalk and east service-alley escapes. Each check requires barrier contact, travel into the expected stopping range, and grounded footing.
 - Neither automated test establishes beauty, collision-free player motion over **all** surfaces, stable framerate or overall game quality.
 
 ## Scope control
