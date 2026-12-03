@@ -31,7 +31,7 @@ The first milestone is one visually cohesive street with enjoyable trash collect
 - `main` is production (stable release source).
 - Every new PR goes into `dev` first; promotion must follow `dev → staging → main`.
 - See [Environment policy](docs/ENVIRONMENTS.md), [Release ownership](docs/REVIEW_OWNERSHIP.md) and [Branch protection setup](docs/BRANCH_PROTECTION.md).
-- The user approves major visual/gameplay changes and release promotions; independent QA + CI review small technical PRs.
+- Scoped feature agents may merge their **own passing PRs to dev** after required CI and merge-guard checks. The Creative Director playtests integrated Dev builds and alone authorizes staging/production promotions. Read [Autonomous Dev integration](docs/DEV_AUTOMERGE.md) and [Rollback](docs/DEV_ROLLBACK.md).
 
 ## Studio operations
 - See docs/STUDIO_PLAYBOOK.md for Codex worktrees, AI specialist roles and merge controls.
@@ -41,7 +41,7 @@ The first milestone is one visually cohesive street with enjoyable trash collect
 - Gameplay and final art are NOT complete. A procedurally described Blender prop is not a shipped/approved model.
 
 ## High-fidelity graphics roadmap
-No Waste II's source art is **not limited by a fixed triangle budget**. Runtime optimization is based on measured performance, automatic/authored mesh levels of detail, and adjustable graphics quality. See [Uncapped art and Graphics settings specification](docs/GRAPHICS_SCALING.md) (the settings UI is a future implementation tracked in issue #16).
+No Waste II's source art is **not limited by a fixed triangle budget**. Runtime optimization is based on measured performance, automatic/authored mesh levels of detail, and adjustable graphics quality. See [Uncapped art and Graphics settings specification](docs/GRAPHICS_SCALING.md). Graphics Settings PR #19 is in dev; production model/character LOD testing remains in issue #28.
 
 ## Production roadmap and assignments
 Track the current phase, GitHub epics, issue-level agent assignments, PR dependencies, and owner approval gates in [No Waste II — Production Roadmap](docs/ROADMAP.md). GitHub Projects board setup is tracked in issue #62; no agent starts a blocked gate without explicit owner approval.

@@ -48,4 +48,4 @@ Gate 1 progress: Direction C approved; actual 3D blockout route/night CI passed 
 2. Exact commands and captured stdout/stderr; CI link.
 3. Unedited Godot screenshots/video for visual, movement or interaction changes.
 4. Known failures and reproducible steps.
-5. Owner approval. A static script/resource scan never substitutes for engine execution.
+5. Owner milestone/gate approval **before staging promotion**. Routine passing feature PRs can be agent-merged into Dev under [DEV_AUTOMERGE.md](DEV_AUTOMERGE.md); a static script/resource scan never substitutes for actual engine execution.

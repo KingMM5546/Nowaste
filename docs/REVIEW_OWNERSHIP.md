@@ -4,14 +4,14 @@ The user is Creative Director + Release Owner, **not the default line-by-line co
 
 | Change | Engineering/QA | User |
 | --- | --- | --- |
-| Small nonvisual fix/refactor/docs | Independent Codex review + CI | Usually FYI |
-| New prop, hands, lighting, HUD or animation | CI + real Godot images | Quality approval |
-| Core mechanics, economy, progression | CI + playtest evidence | Design and feel approval |
-| dev → staging | CI + real Windows candidate and QA | Release candidate decision |
-| staging → main | CI + same SHA build + zero blockers | Final go/no-go |
-| Public tag/release | Verified main-based Windows package | Public release signoff |
+| Small nonvisual fix/refactor/docs into dev | Responsible agent + CI, guarded agent merge | FYI (no routine merge click) |
+| New prop, hands, lighting, HUD or animation into dev | Agent checks + actual Godot images and CI, guarded Dev merge | Review the **combined Dev build** and decide acceptance for Staging |
+| Core mechanics, economy, progression into dev | Agent checks + test evidence, guarded Dev merge | Design/feel approval **before Staging**, not every PR |
+| dev → staging | CI + tested Windows Dev build, candidate QA | **Only owner decides and merges** |
+| staging → main | CI + same candidate and zero blockers | **Only owner decides and merges** |
+| Public tag/release | Verified main-based Windows package | **Only owner decides and publishes** |
 
-GitHub does not permit self-approval of a PR. The owner can inspect, comment, and merge where protections permit.
+GitHub does not permit an author to approve their own PR review. **Dev agent merges do not rely on a fake approval:** they depend on the separate CI/guard conditions in [DEV_AUTOMERGE.md](DEV_AUTOMERGE.md). Owner release promotion remains mandatory. Governance/security files need separate owner review, even for dev.
 
 ## Promotion PR acceptance template
 ~~~text

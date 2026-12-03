@@ -37,6 +37,8 @@ jobs:
           python3 -m py_compile tools/asset_audit.py tools/blender/build_reclaim01.py
           python3 tools/asset_audit.py --self-test
           python3 tools/asset_audit.py
+          python3 -m py_compile tools/dev_merge_guard.py
+          python3 tools/dev_merge_guard.py --self-test
 
       - name: Verify canonical project path
         run: test -f project.godot && test -f tests/smoke.gd

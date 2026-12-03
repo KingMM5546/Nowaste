@@ -36,15 +36,17 @@ See docs/ATTRIBUTION_POLICY.md. -->
 
 ## Risks, remaining defects, limitations, and what was not tested
 
-## Creative-director review requested
-- [ ] Significant visual/gameplay milestone requires personal owner approval
-- [ ] Do not merge or promote without required approval
+## Dev merge ownership vs release approval
+- [ ] Scoped Dev feature: responsible AI agent may merge **only to dev** after `tools/dev_merge_guard.py` reports READY and exact-head 3/3 CI pass
+- [ ] If governance/security workflow files changed, seek Creative Director review; no agent self-merge
+- [ ] Staging/Production promotion: only personal Creative Director approval and merge
+- [ ] If broken post-merge, follow `docs/DEV_ROLLBACK.md` (revert PR, no force-push)
 
 ## Branch and environment
 - [ ] Feature/art/QA PR into dev (normal)
 - [ ] dev → staging (release-candidate review)
 - [ ] staging → main (production release, explicit owner approval)
-- [ ] Head/base follows promotion policy; Promotion Policy check passes
+- [ ] Head/base follows promotion policy; Godot Validation + Attribution + Promotion exact-head checks pass; current dev base (for Dev PRs)
 
 ## Environment promotion only
 Release candidate SHA:
