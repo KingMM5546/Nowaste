@@ -1,3 +1,8 @@
+<!-- REQUIRED: Title must begin [Art], [Dev], [QA], [Design], [Producer],
+[Research], [Audio], [Cinematic], [Release] or [Security] for AI submissions,
+or "* " for an action personally taken by the Creative Director.
+Agents must NEVER use the owner's asterisk. See docs/ATTRIBUTION_POLICY.md. -->
+
 ## Goal / player-facing behavior
 
 ## Changed files / systems
