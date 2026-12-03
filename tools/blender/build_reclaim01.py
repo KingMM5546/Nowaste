@@ -1,4 +1,4 @@
-"""Build a first-pass industrial RECLAIM-01 terminal in Blender 5.2 LTS.
+r"""Build a first-pass industrial RECLAIM-01 terminal in Blender 5.2 LTS.
 
 Requires bpy from Blender. Run:
 blender --background --factory-startup --python tools/blender/build_reclaim01.py -- --project-root C:\NoWaste
