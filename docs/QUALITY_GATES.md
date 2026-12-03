@@ -31,6 +31,13 @@ Gate 1 progress: Direction C approved; actual 3D blockout route/night CI passed 
 - Each upgraded piece of equipment addresses a measurable bottleneck.
 - Skills/powerups improve choices rather than simply inflating numbers.
 
+## Scalable visual-quality requirement (all graphics-relevant milestones)
+- **No hard polygon or triangle cap** on high-fidelity Blender originals. Geometry counts are observed diagnostics, not pass/fail gates.
+- Imported mesh LOD or explicitly authored variants must demonstrably preserve near-field appearance while using less detail in the distance or under lower quality settings.
+- Benchmark real gameplay on multiple graphics settings; record hardware, GPU/CPU frame time where available, FPS, memory, draw calls, and artifact regressions. No untested frame-rate guarantees.
+- The in-game Graphics menu is specified but not yet built (issue #16); keep that task separate from current Gate 1 visual and collision approval.
+- Quality settings must not remove essential feedback, interactive markers, accessible routes, collision or gameplay-critical objects.
+
 ## Gate 4 - Release candidate (future)
 - Verified native Godot import, CI run, and Windows export from the same commit SHA.
 - Human test of first five minutes, one full progression run, win and both loss branches.

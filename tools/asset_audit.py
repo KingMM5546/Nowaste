@@ -52,9 +52,13 @@ def audit(data: Any, root: Path) -> list[str]:
             problems.append(f"{prefix}: source origin must be explicit")
         if entry.get("origin") != "original" and not entry.get("license_evidence"):
             problems.append(f"{prefix}: external source requires license_evidence")
-        budget = entry.get("triangle_budget")
-        if not isinstance(budget, int) or budget <= 0:
-            problems.append(f"{prefix}: positive triangle_budget required")
+        # Geometry is uncapped by policy. Keep counts for diagnostics only.
+        # Reject the old ceiling field so it cannot quietly become a hard limit again.
+        if "triangle_budget" in entry:
+            problems.append(f"{prefix}: triangle_budget is obsolete; use optional triangle_count and measured LOD/performance evidence")
+        triangle_count = entry.get("triangle_count")
+        if triangle_count is not None and (type(triangle_count) is not int or triangle_count < 0):
+            problems.append(f"{prefix}: triangle_count must be a non-negative integer when provided")
         dimensions = entry.get("expected_meters")
         if (not isinstance(dimensions, list) or len(dimensions) != 3 or
                 any(not isinstance(v, (int, float)) or v <= 0 for v in dimensions)):
@@ -90,7 +94,33 @@ def main() -> int:
         errors = audit(sample, ROOT)
         if len(errors) < 2:
             raise AssertionError("asset audit did not detect invalid test data")
-        print("NOWASTE_ASSET_TEST_OK: invalid manifest rejected")
+        # Accept arbitrarily detailed meshes without a fixed polygon cap.
+        prototype = {
+            "id": "high_fidelity_model", "status": "planned",
+            "origin": "original", "expected_meters": [1.0, 1.0, 1.0],
+            "brief": "docs/ASSET_BRIEFS/RECLAIM_01.md",
+            "generator": "tools/blender/build_reclaim01.py",
+            "source_blend": "assets/source/high_fidelity_model.blend",
+            "export_glb": "assets/models/high_fidelity_model.glb",
+            "godot_scene": "scenes/props/high_fidelity_model.tscn",
+            "triangle_count": 10_000_000,
+        }
+        valid = {"schema_version": 1, "assets": [prototype]}
+        if audit(valid, ROOT):
+            raise AssertionError("uncapped model was incorrectly rejected")
+        no_count = dict(prototype)
+        no_count.pop("triangle_count")
+        if audit({"schema_version": 1, "assets": [no_count]}, ROOT):
+            raise AssertionError("optional triangle_count incorrectly required")
+        legacy = dict(prototype)
+        legacy["triangle_budget"] = 12000
+        if not any("obsolete" in p for p in audit({"schema_version": 1, "assets": [legacy]}, ROOT)):
+            raise AssertionError("legacy triangle budget was not rejected")
+        negative = dict(prototype)
+        negative["triangle_count"] = -1
+        if not any("triangle_count" in p for p in audit({"schema_version": 1, "assets": [negative]}, ROOT)):
+            raise AssertionError("invalid diagnostic triangle_count was not rejected")
+        print("NOWASTE_ASSET_TEST_OK: invalid manifests rejected and uncapped geometry accepted")
         return 0
     manifest = ROOT / "assets" / "asset_manifest.json"
     try:
