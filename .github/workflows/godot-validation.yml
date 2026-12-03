@@ -76,6 +76,17 @@ jobs:
           fi
           grep -F 'NOWASTE_BLOCKOUT_OK:' godot-blockout.log
 
+      - name: Graphics settings and menu regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/graphics_settings.gd 2>&1 | tee godot-graphics.log
+          if grep -En 'SCRIPT ERROR:|^ERROR:|NOWASTE_GRAPHICS_FAIL:' godot-graphics.log; then
+            echo 'Godot reported graphics settings errors.' >&2
+            exit 1
+          fi
+          grep -F 'NOWASTE_GRAPHICS_OK:' godot-graphics.log
+
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v6
@@ -85,4 +96,5 @@ jobs:
             godot-import.log
             godot-smoke.log
             godot-blockout.log
+            godot-graphics.log
           if-no-files-found: ignore

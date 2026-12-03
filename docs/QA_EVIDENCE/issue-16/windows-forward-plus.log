@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+HARDWARE Windows | 12th Gen Intel(R) Core(TM) i5-1235U | Intel(R) Iris(R) Xe Graphics | 12_0
+PROFILE_COLUMNS scene,preset,fps,wall_ms,cpu_render_ms,gpu_render_ms,visible_primitives,shadow_primitives,visible_draws,engine_static_mib,render_video_mib
+CONTROL mesh_lod visible_primitives=101390 -> 4334
+CONTROL no_lod visible_primitives=14 -> 14
+CONTROL render_scale internal_xy,target_zw=(1920, 1080, 1920, 1080) -> (1286, 723, 1920, 1080)
+CONTROL sun_shadows different_rendered_pixels=true
+CONTROL 3D_MSAA different_rendered_pixels=true
+CONTROL lod_sweep visible_primitives=[4610, 4610, 4610, 4610, 1154, 1154, 1154, 1154, 1154, 1154, 1154, 1154, 1154, 290, 290, 290, 290, 290, 290, 290, 290, 290, 290, 290, 290, 290, 290, 290, 98, 98, 98] | transitions=3
+PROFILE preview,Ultra,48.66,20.55,0.75,19.01,101390,133664,3,94.36,351.30
+PROFILE preview,High,84.22,11.87,0.46,10.10,32270,47264,4,94.36,178.92
+PROFILE preview,Balanced,156.10,6.41,0.50,4.72,15854,27392,5,94.35,79.05
+PROFILE preview,Performance,225.82,4.43,0.38,2.74,4334,7232,5,94.35,58.42
+PROFILE preview,Custom,120.46,8.30,0.74,6.23,32270,47264,4,94.36,105.30
+PROFILE street_day,Ultra,33.05,30.26,2.50,28.55,48927,117895,112,101.24,465.38
+PROFILE street_day,High,58.62,17.06,1.37,15.32,48953,118371,112,101.24,293.01
+PROFILE street_day,Balanced,97.45,10.26,1.27,8.52,48964,118666,113,101.23,193.13
+PROFILE street_day,Performance,123.05,8.13,1.75,6.01,48990,119556,113,101.23,172.51
+PROFILE street_day,Custom,82.11,12.18,2.41,10.10,48923,117867,112,101.24,219.38
+PROFILE street_night,Ultra,32.81,30.48,1.64,29.12,48942,118023,112,101.93,465.38
+PROFILE street_night,High,56.22,17.79,1.16,16.21,48945,118032,112,101.93,293.01
+PROFILE street_night,Balanced,93.09,10.74,1.10,9.09,48953,118500,112,101.93,193.13
+PROFILE street_night,Performance,125.26,7.98,1.04,6.25,48955,118482,112,101.93,172.51
+PROFILE street_night,Custom,92.20,10.85,1.10,9.16,48950,118311,112,101.93,219.38
+NOWASTE_GRAPHICS_RENDER_OK: isolated controls, preview, street day/night, and native menu input

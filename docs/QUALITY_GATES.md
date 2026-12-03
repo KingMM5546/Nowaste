@@ -35,7 +35,7 @@ Gate 1 progress: Direction C approved; actual 3D blockout route/night CI passed 
 - **No hard polygon or triangle cap** on high-fidelity Blender originals. Geometry counts are observed diagnostics, not pass/fail gates.
 - Imported mesh LOD or explicitly authored variants must demonstrably preserve near-field appearance while using less detail in the distance or under lower quality settings.
 - Benchmark real gameplay on multiple graphics settings; record hardware, GPU/CPU frame time where available, FPS, memory, draw calls, and artifact regressions. No untested frame-rate guarantees.
-- The in-game Graphics menu is specified but not yet built (issue #16); keep that task separate from current Gate 1 visual and collision approval.
+- Issue #16 tracks the Graphics menu and its own [rendering validation](QA_EVIDENCE/issue-16/README.md). Gate 1 visual and collision approval is tracked separately.
 - Quality settings must not remove essential feedback, interactive markers, accessible routes, collision or gameplay-critical objects.
 
 ## Gate 4 - Release candidate (future)

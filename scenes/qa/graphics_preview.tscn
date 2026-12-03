@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/qa/graphics_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ui/graphics_menu.tscn" id="2_menu"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.15, 0.22, 0.27, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.68, 0.78, 0.86, 1)
+ambient_light_energy = 0.48
+reflected_light_source = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.26, 0.31, 0.35, 1)
+roughness = 0.82
+
+[sub_resource type="PlaneMesh" id="Plane_floor"]
+material = SubResource("Material_floor")
+size = Vector2(32, 61)
+
+[sub_resource type="BoxMesh" id="Box_reference"]
+size = Vector3(0.28, 2.8, 0.28)
+
+[node name="GraphicsPreview" type="Node3D"]
+script = ExtResource("1_preview")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_preview")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-37, -38, 0)
+light_color = Color(1, 0.89, 0.73, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_max_distance = 58.0
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 3.3, 2.5)
+rotation_degrees = Vector3(-5, 0, 0)
+current = true
+fov = 55.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -25)
+mesh = SubResource("Plane_floor")
+
+[node name="ReferenceNoLOD" type="MeshInstance3D" parent="."]
+position = Vector3(2.8, 1.4, -5.8)
+mesh = SubResource("Box_reference")
+
+[node name="GraphicsSettingsMenu" parent="." instance=ExtResource("2_menu")]
