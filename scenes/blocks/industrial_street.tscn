@@ -1,4 +1,4 @@
-[gd_scene load_steps=83 format=3]
+[gd_scene load_steps=85 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
@@ -6,6 +6,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/props/first_street/second_shift_storefront.tscn" id="4_second_shift"]
 [ext_resource type="PackedScene" path="res://scenes/props/first_street/notrash_intake_annex.tscn" id="5_intake_annex"]
+[ext_resource type="ArrayMesh" path="res://scenes/blocks/recycler_return_ramp.obj" id="6_recycler_return_ramp"]
 
 [sub_resource type="StandardMaterial3D" id="mat_road"]
 albedo_color = Color(0.14902, 0.18824, 0.22353, 1)
@@ -333,6 +334,9 @@ material = SubResource("mat_sidewalk")
 [sub_resource type="BoxShape3D" id="Shape_storefront_apron"]
 size = Vector3(0.7, 0.1, 9)
 
+[sub_resource type="ConvexPolygonShape3D" id="Shape_recycler_return_ramp"]
+points = PackedVector3Array(-0.35, -0.05, -1.2, -0.35, -0.05, 1.2, 0.35, 0.05, -1.2, 0.35, 0.05, 1.2, 0.35, -0.05, -2.05, 0.35, -0.05, 2.05)
+
 [sub_resource type="BoxShape3D" id="Shape_second_shift_frontage"]
 size = Vector3(7.56, 3, 0.44)
 
@@ -380,6 +384,16 @@ mesh = SubResource("mesh_box_5")
 
 [node name="Collider" type="CollisionShape3D" parent="Ground/WestSidewalk"]
 shape = SubResource("shape_box_6")
+
+[node name="RecyclerReturnRamp" type="StaticBody3D" parent="Ground"]
+position = Vector3(-9.45, -0.05, -24.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/RecyclerReturnRamp"]
+material_override = SubResource("mat_sidewalk")
+mesh = ExtResource("6_recycler_return_ramp")
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/RecyclerReturnRamp"]
+shape = SubResource("Shape_recycler_return_ramp")
 
 [node name="EastSidewalk" type="StaticBody3D" parent="Ground"]
 position = Vector3(6.8, -0.09, 0)

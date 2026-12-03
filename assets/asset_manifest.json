@@ -1,6 +1,14 @@
 {
   "schema_version": 1,
   "project": "NoWaste Reborn",
+  "scene_geometry": [
+    {
+      "path": "scenes/blocks/recycler_return_ramp.obj",
+      "origin": "original",
+      "godot_scene": "scenes/blocks/industrial_street.tscn",
+      "notes": "Six hand-authored vertices for the RECLAIM-01 concrete curb ramp and its flared ends. The matching convex collision is authored in the street scene."
+    }
+  ],
   "assets": [
     {
       "id": "reclaim_01_terminal",

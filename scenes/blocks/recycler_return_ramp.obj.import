@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ctplerxj6tt2n"
+path="res://.godot/imported/recycler_return_ramp.obj-74dd6a6af5475853e2807a0a5364262d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/recycler_return_ramp.obj-74dd6a6af5475853e2807a0a5364262d.mesh"]
+
+source_file="res://scenes/blocks/recycler_return_ramp.obj"
+dest_files=["res://.godot/imported/recycler_return_ramp.obj-74dd6a6af5475853e2807a0a5364262d.mesh", "res://.godot/imported/recycler_return_ramp.obj-74dd6a6af5475853e2807a0a5364262d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
