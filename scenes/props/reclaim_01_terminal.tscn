@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/reclaim_01_terminal.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(2.4, 2.5, 1.75)
+
+[node name="Reclaim01Terminal" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Chassis" type="StaticBody3D" parent="."]
+
+[node name="Collider" type="CollisionShape3D" parent="Chassis"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="IntakeThreshold" type="Marker3D" parent="."]
+position = Vector3(0, 1.145, 0.925)
+rotation = Vector3(0, 3.1415927, 0)
