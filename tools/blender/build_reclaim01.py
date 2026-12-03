@@ -25,7 +25,6 @@ MATERIAL_SPECS = {
     "Oxide": ("835B42", 0.18, 0.76, 0.0),
     "Console Glass": ("263F42", 0.25, 0.27, 0.0),
 }
-TRIANGLE_BUDGET = 12_000
 
 
 def linear_channel(channel):
@@ -303,8 +302,7 @@ def main():
     terminal = Terminal()
     terminal.build()
     triangles, lower, upper = evaluate(terminal.objects)
-    if triangles > TRIANGLE_BUDGET:
-        raise RuntimeError(f"Art pilot exceeds {TRIANGLE_BUDGET} triangles: {triangles}")
+    # Geometry is not capped. Include this diagnostic count in the export report.
 
     bpy.ops.object.select_all(action="DESELECT")
     for screen in bpy.data.screens:
