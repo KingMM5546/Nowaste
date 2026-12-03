@@ -17,7 +17,6 @@
         1.85,
         2.6
       ],
-      "triangle_budget": 12000,
       "brief": "docs/ASSET_BRIEFS/RECLAIM_01.md",
       "notes": "Procedural prototype script only. No Blender source, exported GLB, Godot wrapper, or in-engine images are present until produced/reviewed."
     }
