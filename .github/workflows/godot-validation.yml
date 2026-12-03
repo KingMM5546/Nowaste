@@ -56,6 +56,17 @@ jobs:
           fi
           grep -F 'NOWASTE_SMOKE_OK:' godot-smoke.log
 
+      - name: Inspect authored blockout routes and lighting
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/blockout_routes.gd 2>&1 | tee godot-blockout.log
+          if grep -En 'SCRIPT ERROR:|^ERROR:|NOWASTE_BLOCKOUT_FAIL:' godot-blockout.log; then
+            echo 'Godot reported blockout test errors.' >&2
+            exit 1
+          fi
+          grep -F 'NOWASTE_BLOCKOUT_OK:' godot-blockout.log
+
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,4 +75,5 @@ jobs:
           path: |
             godot-import.log
             godot-smoke.log
+            godot-blockout.log
           if-no-files-found: ignore

@@ -1,47 +1,59 @@
-# NoWaste - Visual & Interaction Art Bible (Provisional)
+# NoWaste — Art Bible
+## Approved direction: C · INDUSTRIAL SATIRE
 
-**Status:** Working direction only. Final style requires creative-director approval from actual Godot renders.
+**Creative-director decision:** APPROVED December 3, 2026. This locks the high-level visual identity, **not** the final quality of any individual in-engine asset. Current phase: 3D world blockout and lighting prototype; gameplay is not yet authorized.
 
-## Intended identity
-A handcrafted, semi-stylized first-person town that feels lived in: warm late-afternoon sunlight, dark green planting, muted brass/copper machinery, pale stone and warm brick, lively foliage, small signs of neglect, and convincing cleanup transformation. Whimsy from motion and personality, not haphazard floating decoration.
+### Visual thesis
+A striking, slightly absurd city run by a ruthless waste corporation. Beneath hard metal and arrogant corporate branding is an ordinary, appealing neighborhood worth saving. The satire comes from contrast: warm human activity versus immaculate executive profits and oppressive logistics. Dramatic, original and readable; not a generic gloomy dystopia.
 
-## Visual hierarchy
-1. Traversable world and collectible objects: immediately readable.
-2. Beautiful environmental composition: clear sightlines to the recycler and meaningful destinations.
-3. Materials/lighting and animated residents: make the town feel alive.
-4. UI, effects and Voss messages: remain secondary; never obscure what the player is doing.
+### Palette and material targets
+| Role | sRGB hex | Treatment |
+| --- | --- | --- |
+| Deep petroleum blue | #17343D | Architectural shadows and machinery |
+| Oxidized teal | #287785 | Industrial cladding, recycling infrastructure |
+| Hazard orange | #E87939 | Controlled high-visibility accents; not everywhere |
+| Brass / amber | #E9AF59 | Night lamps and processing feedback |
+| Weathered concrete | #8E9998 | Footpaths and structural relief |
+| Asphalt / graphite | #263039 | Roads, framing and corporate surfaces |
+| Autumn foliage | #BC7945 | Rare warmth and texture contrast |
+| Cool storm sky | #567585 | Day and atmospheric depth |
 
-## World art rules
-- Establish street centerlines, road widths, curb edges, paths and lots before placing furniture.
-- Use a consistent scale in meters; document dimensions of doors, sidewalks and player capsule.
-- Sidewalk and crossing geometry must not overlap at identical heights. Roads connect without curb barricades.
-- Every tree, lamp, bench, planter and sign must be grounded, intentionally placed and appropriately collidable. No unreachable trash spawn spots.
-- Respect path clearances for the player, NPCs, and future upgrades. Validate travel routes in-engine.
-- Deliberately dress the world with repeatable kits; vary color, condition, plants and proportions to avoid obvious duplication.
-- No decorative floating props, sky primitives, or placeholder geometry in release candidates.
+Colors are targets, not texture maps. Weathering must be concentrated at joints, drains and hand-contact surfaces rather than applied as uniform noise. Emissive accents must remain legible by day.
 
-## Character & hand rules
-- First-person hands are a hero asset, not an afterthought. Rig and animate idle, reach, grasp, carry, deposit, equip and use.
-- The picked-up object's visual attaches to the palm/hand attachment socket at the grasp frame; its orientation remains stable as the hand moves.
-- Define a consistent pickup timing: anticipation -> contact -> attachment -> carry -> release -> recover.
-- Residents have idle, walk, turn, drop-litter and reaction states, with transitions that don't snap visibly.
+### Composition and hierarchy
+1. The route and ground plane are immediately understood from player height; nobody should mistake a sidewalk for a blocked road.
+2. Recycler, crossings and purposeful destinations are visible through framing, contrast, and physically grounded lighting.
+3. Buildings vary in silhouette but share a disciplined module, real door heights and intentional entries.
+4. NPCs and collectible litter must eventually have readable silhouettes against the environment.
+5. Voss is a small bottom-right communicator, never a wall of text at the crosshair.
 
-## Lighting & atmosphere
-- Begin with one tested daylight look and one tested after-dark look; validate 1080p image readability.
-- Use the Godot Forward+ renderer as the baseline, with modest particles and measured performance.
-- Wind and leaf motion are welcome where they make sense; atmospheric effects must be anchored to a source.
-- Ambient audio and reactive cleanup feedback matter as much as specular highlights.
+### First authored environment · Block 01 / "Shift Zero"
+- One approximately 88 m long industrial high street, 9 m road, sidewalks approximately 4.5 m wide.
+- Six framed factory storefront shells on fixed lots; no random placement.
+- A west-side recycling station; an unobstructed route from player spawn to station.
+- Two-sided sidewalk travel and one flush, navigable pedestrian crossing in the middle.
+- Lamps, trees and benches placed only in a rear-edge furniture zone (far from primary walking lines).
+- A strong industrial gateway at either end; gates openly signal the blockout boundary.
+- First-person eye height approximately 1.68 m; character capsule approximate radius 0.32 m, height 1.76 m.
+- One tested warm overcast sunset and one moody, lamp-lit blue night preset, switchable for review.
 
-## HUD guidance
-- Minimal always-on essentials: time, collection capacity, cash, a compact pollution direction indicator.
-- Contextual interact prompt near the lower edge; objective in a notebook or peripheral panel.
-- Conrad Voss appears in a small bottom-right communicator only when relevant.
-- No persistent center-screen paragraphs, oversized stacked notifications, or duplicated tutorial instructions.
+### Geometry and collision rules
+- Author a road, two non-overlapping sidewalks, a clear crossing, and setback lots before props.
+- Main sidewalk route follows x≈±6.15 m, street axis follows z. Crossing follows z≈0 m.
+- Critical walking routes maintain >2 m practical clear width; all essential locations are ground-accessible.
+- Every solid bench, trunk, lamp, gate, machine, facade and planter must have a simplified StaticBody3D shape.
+- No physics collider on painted road marks, decorative facade trim or elevated foliage.
+- Avoid coplanar surfaces, floating adornments, signs across travel lanes, and primitives masquerading as final production models.
+- Real asset work follows: blockout → visual review → model/UV in Blender → consistent .glb scale → Godot import → collision/nav test → unedited capture.
 
-## Asset pipeline
-- Concept exploration (image generation) -> approve front/side/scale reference -> model and UV in Blender -> rig/animate where needed -> export GLB -> import to Godot -> collision/navigation -> test in a real scene.
-- A concept image or generated cinematic is NOT evidence that a playable 3D asset exists.
-- Track source, license, import settings and scale for each external asset.
+### Character and first-person art (later Gate 2)
+Hands are a hero asset. Rig, contact timing and object sockets must be approved before full collection implementation. A carried item attaches on its grasp frame to a dedicated hand bone/attachment point; no trailing or independently orbiting pickup visuals.
+NPCs eventually need idle, walking, turning, littering and reaction animations, with clear eye focus.
 
-## Visual sign-off
-Capture real Godot screenshots at eye level from: spawn, street corner, recycling station, shaded sidewalk, and night. Show a 15-second unedited hand pickup clip. All required views must pass visual review before expanding the map.
+### Lighting, audio and atmosphere
+Moody ≠ dark: foreground affordances and distant destinations must remain visible. Use a warm orange sun over steel blue, with practical lamps and a darkening horizon. Do not add unsupported flying props or atmospheric specks. Future audio should communicate machinery, wind, pedestrian life and the brief corporate pager.
+
+### Required evidence
+Real Godot 4.7.2 captures from spawn, street crossing, recycling station, left and right pavements, and the night preset; a collision route test; and an actual observed framerate. Promotional concept images do not count.
+
+**Approval gates:** Gate 0 CI and local import first; Gate 1 architectural world and visuals approved by the owner; Gate 2 pickup and hand rig after Gate 1. No district expansions until those gates pass.

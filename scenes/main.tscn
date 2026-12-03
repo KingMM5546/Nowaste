@@ -1,3 +1,7 @@
-[gd_scene format=3 uid="uid://bci0y4fwxwe27"]
+[gd_scene load_steps=2 format=3]
 
-[node name="Node3D" type="Node3D" unique_id=932024437]
+[ext_resource type="PackedScene" path="res://scenes/blocks/industrial_street.tscn" id="1_street"]
+
+[node name="Main" type="Node3D"]
+
+[node name="FirstStreet" parent="." instance=ExtResource("1_street")]
