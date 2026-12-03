@@ -1,0 +1,67 @@
+name: Godot Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.7.2
+    timeout-minutes: 20
+    steps:
+      - name: Check out source and LFS assets
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Install Linux font support required by Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libfontconfig1 fontconfig
+          ldconfig -p | grep -F 'libfontconfig.so.1'
+
+      - name: Verify canonical project path
+        run: test -f project.godot && test -f tests/smoke.gd
+
+      - name: Confirm pinned engine version
+        run: godot --version | grep '^4\.7\.2\.'
+
+      - name: Fresh headless import
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --import 2>&1 | tee godot-import.log
+          if grep -En 'SCRIPT ERROR:|^ERROR:' godot-import.log; then
+            echo 'Godot reported errors during import.' >&2
+            exit 1
+          fi
+
+      - name: Main-scene smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/smoke.gd 2>&1 | tee godot-smoke.log
+          if grep -En 'SCRIPT ERROR:|^ERROR:|NOWASTE_SMOKE_FAIL:' godot-smoke.log; then
+            echo 'Godot reported errors during the smoke test.' >&2
+            exit 1
+          fi
+          grep -F 'NOWASTE_SMOKE_OK:' godot-smoke.log
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-validation-logs
+          path: |
+            godot-import.log
+            godot-smoke.log
+          if-no-files-found: ignore

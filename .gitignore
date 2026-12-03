@@ -1,0 +1,9 @@
+# Godot generated cache and exports
+.godot/
+/android/
+/build/
+/dist/
+/godot-import.log
+/godot-smoke.log
+.DS_Store
+Thumbs.db

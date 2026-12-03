@@ -1,2 +1,26 @@
-# NoWaste
-AI Driven Project
+# NoWaste: Reborn
+
+A new, original first-person environmental cleanup and incremental game, currently in **pre-production**.
+
+## Development foundation
+- Godot **4.7.2 Standard**, GDScript and Forward+.
+- Canonical Godot project: the **repository root** (the folder containing this README and `project.godot`).
+- Local clone on Windows: `C:\NoWaste`.
+- Project governance: [AGENTS.md](AGENTS.md), [GAME_VISION.md](GAME_VISION.md), [ART_BIBLE.md](ART_BIBLE.md) and [Quality Gates](docs/QUALITY_GATES.md).
+- [Setup and validation guide](docs/BOOTSTRAP.md).
+
+## First startup
+1. Clone the repository using GitHub Desktop and install Git LFS.
+2. Import `C:\NoWaste\project.godot` in Godot 4.7.2. Use the **Standard** edition.
+3. Press F5 to run the intentionally minimal main scene. This is a technical test, not playable gameplay.
+4. Run the PowerShell validator, then check the GitHub Actions **Godot Validation** workflow.
+
+## Validation (Windows PowerShell)
+```powershell
+Set-Location C:\NoWaste
+.\tools\validate.ps1 -GodotExe 'C:\path\to\Godot_v4.7.2-stable_win64.exe'
+```
+Replace the executable path with the location of your actual installation.
+
+## Scope
+The first milestone is one visually cohesive street with enjoyable trash collection and a clear upgrade. No old NoWaste alpha source should be silently copied here. **No engine test or playable release is implied by the presence of this repository.**

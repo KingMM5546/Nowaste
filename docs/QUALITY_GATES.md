@@ -1,0 +1,42 @@
+# NoWaste - Quality Gates
+
+## Gate 0 - Reproducible foundation
+- `project.godot` and the committed main scene exist at the repo root and import on a clean clone.
+- `.godot/` and generated builds are excluded from Git. Source scenes, scripts and project settings are committed.
+- Godot version is pinned to 4.7.2 for local development and CI.
+- `tools/validate.ps1` succeeds locally and GitHub Actions runs `Godot Validation` successfully.
+- The bootstrap smoke test instantiates the configured main scene without blocking errors.
+- Status: NOT YET VERIFIED. Evidence required: successful CI run URL and local validation output.
+
+## Gate 1 - Art prototype
+- One carefully laid-out block with connected roads, sidewalks and pedestrian routes.
+- Zero z-fighting, floating props, inaccessible paths or missing collision on prominent solids.
+- Lighting, materials, foliage and readable environmental hierarchy work in actual Godot captures.
+- Spawn composition is deliberate, and recycler/route targets are easy to see.
+- Creative director rates in-engine visuals >= 8/10.
+
+## Gate 2 - Fun vertical slice
+- Pickup, carry, deposit and tool use animate with correct contact and hand attachment.
+- Persistent and comprehensible trash generation, collection, processing, earnings and the first upgrade.
+- NPC movement and trash spawning are deterministic/testable, with no unreachable items.
+- Night risk is signaled and survivable; first Voss message is short and contextual.
+- No fatal errors; critical collisions/nav paths pass manual review; save/reload works.
+- Creative director rates collection feel >= 8/10.
+
+## Gate 3 - Expansion & balancing (future)
+- Three coherent districts with measurable pollution growth and increasing logistical pressure.
+- Four-week economy simulation exhibits reasonable win/loss paths and no easy first-day exploit.
+- Each upgraded piece of equipment addresses a measurable bottleneck.
+- Skills/powerups improve choices rather than simply inflating numbers.
+
+## Gate 4 - Release candidate (future)
+- Verified native Godot import, CI run, and Windows export from the same commit SHA.
+- Human test of first five minutes, one full progression run, win and both loss branches.
+- Archive includes correct project files, provenance, changelog and known limitations.
+
+## Required evidence per milestone
+1. Commit SHA and Godot engine version.
+2. Exact commands and captured stdout/stderr; CI link.
+3. Unedited Godot screenshots/video for visual, movement or interaction changes.
+4. Known failures and reproducible steps.
+5. Owner approval. A static script/resource scan never substitutes for engine execution.
