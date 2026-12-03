@@ -27,8 +27,16 @@ jobs:
         run: |
           set -euo pipefail
           apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libfontconfig1 fontconfig
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libfontconfig1 fontconfig python3
           ldconfig -p | grep -F 'libfontconfig.so.1'
+
+      - name: Audit model provenance and Blender script syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/asset_audit.py tools/blender/build_reclaim01.py
+          python3 tools/asset_audit.py --self-test
+          python3 tools/asset_audit.py
 
       - name: Verify canonical project path
         run: test -f project.godot && test -f tests/smoke.gd

@@ -19,7 +19,7 @@ Prove a coherent authored street at player height before creating more models or
 ## Instructions for review
 - Import the project root in Godot **4.7.2 Standard** and press F5.
 - WASD: walk; Shift: move faster; mouse: look; Esc: release cursor; click: recapture.
-- N: toggle review-only day/night lighting. R: reset to spawn.
+- N: toggle review-only day/night lighting. R: reset to spawn. F12: save an unedited actual game-viewport PNG to the Godot user://qa directory, with its full path printed in Godot Output.
 - This is NOT a collection prototype: no hand pickup, recycling, economy, residents, audio or workweek yet.
 - The industrial 3D geometry is authored in scenes/blocks/industrial_street.tscn, visible in the Godot 3D editor.
 - Use Debug > Visible Collision Shapes to inspect collision coverage.
@@ -32,7 +32,7 @@ Prove a coherent authored street at player height before creating more models or
 4. Along the east walkway verifying benches and lamps are rear-edge only.
 5. Repeat 1 and 3 in night mode; record readability, lighting and silhouettes.
 
-Capture genuine in-engine footage at 1920×1080; do not use AI-rendered artwork as acceptance evidence.
+Capture genuine in-engine footage at 1920×1080; do not use AI-rendered artwork as acceptance evidence. See docs/QA_CAPTURE.md.
 
 ## Automated checks
 - Existing foundation smoke: tests/smoke.gd.

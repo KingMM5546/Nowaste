@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project": "NoWaste Reborn",
+  "assets": [
+    {
+      "id": "reclaim_01_terminal",
+      "display_name": "RECLAIM-01 recycling terminal",
+      "kind": "prop_machine",
+      "status": "generator_ready",
+      "origin": "original",
+      "generator": "tools/blender/build_reclaim01.py",
+      "source_blend": "assets/source/reclaim_01_terminal.blend",
+      "export_glb": "assets/models/reclaim_01_terminal.glb",
+      "godot_scene": "scenes/props/reclaim_01_terminal.tscn",
+      "expected_meters": [
+        2.55,
+        1.85,
+        2.6
+      ],
+      "triangle_budget": 12000,
+      "brief": "docs/ASSET_BRIEFS/RECLAIM_01.md",
+      "notes": "Procedural prototype script only. No Blender source, exported GLB, Godot wrapper, or in-engine images are present until produced/reviewed."
+    }
+  ]
+}

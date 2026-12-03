@@ -32,3 +32,10 @@ The first milestone is one visually cohesive street with enjoyable trash collect
 - Every new PR goes into `dev` first; promotion must follow `dev → staging → main`.
 - See [Environment policy](docs/ENVIRONMENTS.md), [Release ownership](docs/REVIEW_OWNERSHIP.md) and [Branch protection setup](docs/BRANCH_PROTECTION.md).
 - The user approves major visual/gameplay changes and release promotions; independent QA + CI review small technical PRs.
+
+## Studio operations
+- See docs/STUDIO_PLAYBOOK.md for Codex worktrees, AI specialist roles and merge controls.
+- See docs/ASSET_PIPELINE.md and docs/ASSET_BRIEFS/RECLAIM_01.md for the Blender-to-Godot first hero asset.
+- See docs/QA_CAPTURE.md: in the running Godot prototype press F12 to capture a **real, unedited viewport**; the saved path appears in Output.
+- Run python3 tools/asset_audit.py for provenance validation (CI runs this automatically).
+- Gameplay and final art are NOT complete. A procedurally described Blender prop is not a shipped/approved model.

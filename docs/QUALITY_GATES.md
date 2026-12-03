@@ -6,7 +6,9 @@
 - Godot version is pinned to 4.7.2 for local development and CI.
 - `tools/validate.ps1` succeeds locally and GitHub Actions runs `Godot Validation` successfully.
 - The bootstrap smoke test instantiates the configured main scene without blocking errors.
-- Status: NOT YET VERIFIED. Evidence required: successful CI run URL and local validation output.
+- Status: ENGINE CI PASSED on foundation branch (https://github.com/KingMM5546/Nowaste/actions/runs/47165214316); user reports foundation works on local Windows PC. Foundation PR #1 remains a draft until authorized merge; preserve local run evidence in the PR.
+
+Gate 1 progress: Direction C approved; actual 3D blockout route/night CI passed (https://github.com/KingMM5546/Nowaste/actions/runs/47166326689). User says basics work and authorizes progression to the first art pilot. This is NOT a final 8/10 visual approval.
 
 ## Gate 1 - Art prototype
 - One carefully laid-out block with connected roads, sidewalks and pedestrian routes.

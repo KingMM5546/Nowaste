@@ -1,35 +1,50 @@
-<!-- REQUIRED: Title must begin [Art], [Dev], [QA], [Design], [Producer],
-[Research], [Audio], [Cinematic], [Release] or [Security] for AI submissions,
-or "* " for an action personally taken by the Creative Director.
-Agents must NEVER use the owner's asterisk. See docs/ATTRIBUTION_POLICY.md. -->
+<!-- REQUIRED: New AI PR titles begin [Art], [Dev], [QA], [Design], [Producer],
+[Research], [Audio], [Cinematic], [Release], or [Security]. Personally
+performed Creative Director actions begin "* ". AI agents NEVER use "* ".
+See docs/ATTRIBUTION_POLICY.md. -->
 
 ## Goal / player-facing behavior
 
-## Changed files / systems
+## Deliverable / linked GitHub issue
+
+## Responsible production track (if relevant)
+- [ ] Art / Blender
+- [ ] World / Godot
+- [ ] QA / Validation
+- [ ] Producer / Documentation
+- [ ] Other / non-studio change
+
+## Changed files / systems, scope exclusions, and risks
 
 ## How to test (exact steps)
 
-## Automated verification
+## Automated verification (record actual commands, output and commit SHA)
 - [ ] Fresh Godot 4.7.2 import
-- [ ] `tests/smoke.gd` run
-- [ ] GitHub `Godot Validation` action passed
+- [ ] Main-scene `tests/smoke.gd` and relevant route/night tests run
+- [ ] GitHub `Godot Validation` action passed (link exact run)
 - [ ] No blocking parser/runtime errors
+- [ ] Asset manifest/audit passed if asset work
+- [ ] Blender generator/export actually executed if new art; attach real .blend and .glb (syntax check alone is insufficient)
 
 ## Visual / physical QA (if relevant)
-- [ ] Real Godot screenshots or video attached
+- [ ] Real unedited Godot screenshots/video attached
+- [ ] Day and night readability checked
 - [ ] Collision and accessible routes tested
 - [ ] HUD and controls checked from first-person view
+- [ ] Scale, FPS and authoring platform recorded
 - [ ] Current quality gate met
 
-## Risks, limitations, and known issues
+## Risks, remaining defects, limitations, and what was not tested
 
 ## Creative-director review requested
+- [ ] Significant visual/gameplay milestone requires personal owner approval
+- [ ] Do not merge or promote without required approval
 
 ## Branch and environment
 - [ ] Feature/art/QA PR into dev (normal)
 - [ ] dev → staging (release-candidate review)
 - [ ] staging → main (production release, explicit owner approval)
-- [ ] Head/base follows the promotion policy; Promotion Policy check passes
+- [ ] Head/base follows promotion policy; Promotion Policy check passes
 
 ## Environment promotion only
 Release candidate SHA:
