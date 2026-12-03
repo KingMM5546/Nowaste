@@ -24,11 +24,11 @@ The game's approved visual direction is **C — Industrial Satire**. Godot is pi
 
 ## Verified repository snapshot (Dec 3, 2026)
 
-- PR #17 (**uncapped art policy**) and PR #15 (**RECLAIM-01 Blender/GLB asset**) have been merged into `dev`. Model source being merged is **not** the same as personal appearance approval or in-street integration.
+- PR #17 (**uncapped art policy**) and PR #15 (**RECLAIM-01 Blender/GLB asset**) have been merged into `dev`. Model source has completed its source-delivery issue #5. **No separate per-model owner approval is needed before Dev placement**; the Creative Director evaluates the complete integrated street at Gate 1 #29 before Staging.
 - [#13](https://github.com/KingMM5546/Nowaste/issues/13) / [PR #18](https://github.com/KingMM5546/Nowaste/pull/18): perimeter defect independently QA-verified and **merged into dev**; original defect issue closed.
 - [#16](https://github.com/KingMM5546/Nowaste/issues/16) / [PR #19](https://github.com/KingMM5546/Nowaste/pull/19): player graphics menu/persistence independently QA-tested and **merged into dev**; further real production-model LOD QA is tracked in #28.
 - [#25](https://github.com/KingMM5546/Nowaste/issues/25) is **closed** after independent QA passed both PR #18 and PR #19. Their features are in dev.
-- [#5](https://github.com/KingMM5546/Nowaste/issues/5) still requires a personally recorded RECLAIM-01 visual decision before [#7](https://github.com/KingMM5546/Nowaste/issues/7) in-street integration.
+- [#5](https://github.com/KingMM5546/Nowaste/issues/5) is closed as delivered. [#7](https://github.com/KingMM5546/Nowaste/issues/7) may now integrate the tested source into Dev; final owner visual judgment occurs at [#29](https://github.com/KingMM5546/Nowaste/issues/29).
 - [#9](https://github.com/KingMM5546/Nowaste/issues/9) is a release-safety blocker: GitHub reported `protected=false` for `main`, `staging`, `dev`; private repository rulesets API returned plan-related 403. Actions checks alone cannot prevent direct pushes.
 
 ## Dependency graph
@@ -39,7 +39,7 @@ flowchart TD
   PR18["PR #18 — boundaries"] --> QA25["#25 — independent QA"]
   PR19["PR #19 — graphics"] --> QA25
   QA25 --> G1
-  Asset15["PR #15 — source art merged"] --> Model5["#5 — owner model review"]
+  Asset15["PR #15 — source art merged"] --> Model5["#5 — asset source delivered"]
   Model5 --> Integrate7["#7 — actual recycler placement"]
   PR18 --> Integrate7
   Integrate7 --> Art26["#26 — street polish"]
@@ -61,11 +61,10 @@ flowchart TD
 ## Immediate execution queue (not a calendar)
 
 1. **NOW — [Producer]** Adopt owner-approved autonomous Dev integration (issue #64). Update agents and verify the Dev merge guard and rollback runbook; governance changes need a one-time owner-authorized merge.
-2. **OWNER DESIGN REVIEW — #5** Inspect RECLAIM-01 Godot renders and personally record `* Approved` or requested changes. Art source PR #15 is already merged; visual acceptance for its **street placement** is a distinct decision.
-3. **NEXT [Dev] — #7** Once owner accepts the RECLAIM-01 appearance, instance it in the real, repaired street. Agent owns its Dev PR and merges after the guarded CI checks. Preserve collision, sidewalk and lighting; get actual day/night Windows evidence.
-4. **PARALLEL [Art] — #26** In a separate worktree that does not touch the recycler integration scene, create a focused batch of richer facades/street materials and asset sources; new art may merge into dev after CI. Coordinate eventual street-scene changes serially.
-5. **AFTER INTEGRATION — #27, #28, #29** Polish night lighting, independently verify actual GLB LOD and graphics presets, and prepare the **full Dev build** for owner 8/10+ visual review. That owner decision controls readiness to advance to staging, not routine dev merges.
-6. **OWNER SECURITY — #9** Enable/verify private-repo protection for dev/staging/main and preserve exclusive release authority. CI/process controls cannot block direct pushes while branches remain unprotected.
+2. **NEXT [Dev] — #7** Instance the delivered RECLAIM-01 source into the actual repaired street. Agent owns its CI-gated Dev PR; preserve collision, sidewalk clearance and lighting, with real day/night Windows evidence. The Creative Director does **not** have to approve this individual asset before Dev integration.
+3. **PARALLEL [Art] — #26** In a separate worktree, create richer facades, signs, materials and supporting art assets without modifying the shared street scene. Agent may merge safe asset PRs into Dev after CI; integrate scene changes serially with #7.
+4. **AFTER INTEGRATION — #27, #28, #29** Polish night lighting, independently verify actual GLB LOD and graphics presets, and prepare the **complete Dev build** for the owner's personal 8/10+ visual review. This is the gate for Staging and starting later game scope, not individual feature merges.
+5. **OWNER SECURITY — #9** Enable and verify branch protection. Process/CI currently cannot block direct pushes while branches remain unprotected.
 
 **Queue rule:** Agents handle scoped implementations/QA and ordinary Dev PR merges; the Creative Director plays a complete Dev candidate and alone authorizes Staging and Production. No Gate 2 expansion while current milestone scope remains blocked.
 
@@ -74,11 +73,11 @@ flowchart TD
 | Issue | Role | Assignment | Status | Dependency |
 | --- | --- | --- | --- | --- |
 | [#25](https://github.com/KingMM5546/Nowaste/issues/25) | [QA] | Independent PR #18 and PR #19 acceptance | Done | #18, #19 |
-| [#5](https://github.com/KingMM5546/Nowaste/issues/5) | [Art] | RECLAIM-01 merged source; personal visual assessment | Owner review | PR #15 |
+| [#5](https://github.com/KingMM5546/Nowaste/issues/5) | [Art] | RECLAIM-01 original .blend/.glb source delivered | Done | PR #15 |
 | [#13](https://github.com/KingMM5546/Nowaste/issues/13) | [Dev / QA] | Street perimeter defect and regression | Done | PR #18, #25 |
 | [#16](https://github.com/KingMM5546/Nowaste/issues/16) | [Dev / QA] | Graphics presets implemented; production LOD acceptance outstanding | In Dev / QA follow-up | PR #19, #28 |
-| [#7](https://github.com/KingMM5546/Nowaste/issues/7) | [Dev] | Integrate approved recycler into repaired street | Blocked | #5, #13 |
-| [#26](https://github.com/KingMM5546/Nowaste/issues/26) | [Art] | Distinctive facades, textures, signs, foliage, urban detail | Blocked | #7, #13 |
+| [#7](https://github.com/KingMM5546/Nowaste/issues/7) | [Dev] | Integrate RECLAIM-01 into repaired Dev street | Ready | #5, #13 done |
+| [#26](https://github.com/KingMM5546/Nowaste/issues/26) | [Art] | Source assets for distinctive facades, signs and materials (world-scene edits later) | Ready (asset-only) | #13 done; no scene overlap with #7 |
 | [#27](https://github.com/KingMM5546/Nowaste/issues/27) | [Art] | Night lighting and navigation readability | Blocked | #7, #26 |
 | [#28](https://github.com/KingMM5546/Nowaste/issues/28) | [QA] | Validate actual asset LOD and graphics presets | Blocked | #7, #16 |
 | [#29](https://github.com/KingMM5546/Nowaste/issues/29) | [QA] | Gate 1 final 8/10+ appearance, collision and perf signoff | Blocked | #7, #25–#28 |
