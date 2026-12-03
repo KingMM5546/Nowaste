@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+QA_MODE perimeter display=Windows viewport=(1920, 1080) method=forward_plus driver=d3d12
+QA_WALK spawn to open end beside north gate from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.119129, -45.72029) floor=true contacts=[]
+QA_SHOT C5-unblocked-sidewalk-end pos=(-6.2, -0.119129, -45.72029) yaw=-0.50194334983826 pitch=-0.41780444979668 viewport=(1920, 1080) fps=60.0
+NOWASTE_CAPTURE_SAVED: <qa-task>/work/qa-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_15989.png
+QA_WALK north gate bypass into void from=(-6.2, -0.119129, -45.72029) to=(-6.2, -9.145196, -51.97047) floor=false contacts=[]
+QA_VOID north after release pos=(-6.2, -38.29301, -51.97047) floor=false
+QA_RESET pos=(-6.2, -0.019, 36.0) floor=true
+QA_WALK south gate bypass into void from=(6.2, -0.019479, 39.5) to=(6.2, -9.101171, 51.91653) floor=false contacts=[]
+QA_VOID south after release pos=(6.2, -37.60782, 51.91653) floor=false
+QA_WALK east alley between storefronts from=(6.2, -0.019, 13.5) to=(25.95061, -5.778134, 13.5) floor=false contacts=[]
+QA_VOID east alley after release pos=(25.95061, -30.94062, 13.5) floor=false

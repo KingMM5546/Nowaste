@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+QA_MODE collision display=Windows viewport=(1920, 1080) method=forward_plus driver=d3d12
+QA_WALK east bench from=(6.2, -0.019479, 15.2) to=(6.875617, -0.022166, 15.2) floor=true contacts=["EastBench_2"]
+QA_SHOT C1-bench pos=(4.8, -0.019479, 14.0) yaw=-1.92956697940826 pitch=-0.27398318052292 viewport=(1920, 1080) fps=60.0
+NOWASTE_CAPTURE_SAVED: <qa-task>/work/qa-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_6388.png
+QA_WALK east tree planter from=(6.0, -0.019479, -12.0) to=(7.249817, -0.019129, -12.0) floor=true contacts=["EastTree_1_Planter"]
+QA_SHOT C2-tree pos=(4.8, -0.019479, -13.3) yaw=-1.93797016143799 pitch=-0.0442968532443 viewport=(1920, 1080) fps=53.0
+NOWASTE_CAPTURE_SAVED: <qa-task>/work/qa-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_9209.png
+QA_WALK east lamp from=(6.2, -0.019479, 2.0) to=(7.661608, -0.020736, 2.0) floor=true contacts=["EastLamp_2"]
+QA_WALK east storefront from=(6.2, -0.019479, 22.0) to=(9.475844, -0.120893, 22.0) floor=true contacts=["EastFactory_3"]
+QA_WALK recycler cabinet from=(-6.1, -0.019479, -29.0) to=(-7.350002, -0.022166, -29.0) floor=true contacts=["IntakeCabinet"]
+QA_SHOT C3-recycler pos=(-4.8, -0.019479, -30.3) yaw=1.92182695865631 pitch=-0.06880220025778 viewport=(1920, 1080) fps=60.0
+NOWASTE_CAPTURE_SAVED: <qa-task>/work/qa-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_15843.png
+QA_WALK north rail from=(0.0, -0.019479, -39.5) to=(0.0, -0.022814, -43.10215) floor=true contacts=["NorthPerimeter_Rail"]
+QA_WALK south rail from=(0.0, -0.019479, 39.5) to=(-0.0, -0.022814, 43.10215) floor=true contacts=["SouthPerimeter_Rail"]
+QA_SHOT C4-gate pos=(0.0, -0.019479, 37.5) yaw=3.14159250259399 pitch=0.01466767396778 viewport=(1920, 1080) fps=60.0
+NOWASTE_CAPTURE_SAVED: <qa-task>/work/qa-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_20638.png
+QA_WALK north end of west sidewalk from=(-6.2, -0.019479, -39.5) to=(-6.2, -0.119129, -45.41663) floor=true contacts=[]
+QA_WALK south end of east sidewalk from=(6.2, -0.019479, 39.5) to=(6.2, -0.119129, 45.41663) floor=true contacts=[]
