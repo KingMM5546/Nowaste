@@ -1,6 +1,6 @@
 # NoWaste — Uncapped art and player graphics quality
 
-**Status:** Art production policy proposed in PR; runtime menu is a separate **not-yet-implemented** feature tracked in [issue #16](https://github.com/KingMM5546/Nowaste/issues/16).
+**Status:** Runtime graphics settings are in review for issue #16. See the [Windows validation and remaining acceptance checks](QA_EVIDENCE/issue-16/README.md).
 
 ## Creative direction and asset contract
 
@@ -22,19 +22,19 @@ Official Godot references:
 - [3D resolution scaling](https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html).
 - [Visibility ranges/HLOD](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html).
 
-## Proposed Settings > Graphics menu
+## Settings > Graphics
 
-These are **initial tuning values**, not tested guarantees. All settings require implementation and QA in the actual game.
+Open Settings from the upper-right button or press F10. The game pauses while Graphics is open. Changes apply immediately and save to `user://graphics.cfg`. Editing an individual option moves the preset to Custom. Restore Defaults reapplies and saves High.
 
-| Preset | Viewport mesh_lod_threshold | 3D render scale | Shadows/effects | Intended behavior |
-| --- | ---: | ---: | --- | --- |
-| Ultra | 0.25 | 1.00 | Highest approved | Keep high-detail geometry visible longer; prefer fidelity |
-| High | 1.00 | 1.00 | High | Near-native detail with default-like LOD |
-| Balanced | 2.00 | 0.85 | Medium | Earlier mesh simplification, less GPU pixel work |
-| Performance | 4.00 | 0.67 | Low | Aggressive LOD, cheaper shadows/effects |
-| Custom | Player-defined | Player-defined | Player-defined | Independent controls saved per user |
+| Preset | Mesh LOD threshold | 3D render scale | Sun shadow atlas | 3D anti-aliasing |
+| --- | ---: | ---: | ---: | --- |
+| Ultra | 0.25 | 100% | 8192 | 4× MSAA |
+| High (default) | 1.00 | 100% | 4096 | 2× MSAA |
+| Balanced | 2.00 | 85% | 2048 | Off |
+| Performance | 4.00 | 67% | 1024 | Off |
+| Custom | Player-defined | Player-defined | Player-defined | Player-defined |
 
-Potential in-menu independent options: mesh detail, 3D render scale/upscaler where supported, shadows, effects, view distance, texture quality **only if actually implemented**, FPS limit and restore defaults. The UI must remain native resolution and keyboard/mouse accessible.
+The renderer scales the 3D buffer while the interface renders at the output resolution. Mesh detail applies to models with LOD data. The street blockout uses fixed-detail meshes, and the standalone `scenes/qa/graphics_preview.tscn` supplies known LODs for comparison. Sun shadow resolution and MSAA controls are exposed on Forward+. View distance and texture quality remain future work when the corresponding assets and ranges are available.
 
 ## Implementation and QA (issue #16)
 
@@ -46,4 +46,4 @@ Potential in-menu independent options: mesh detail, 3D render scale/upscaler whe
 
 ## Scope and sequencing
 
-Retiring hard caps is a **production policy change**. It does not prove models with arbitrary geometry will run efficiently; only validation can. The graphics menu is future implementation work, independent of Gate 1 perimeter repair #13, Art PR #15, and recycler placement #7. Keep stage/prod releases under human approval.
+Retiring hard caps is a production policy change. Use real hardware measurements to judge runtime asset cost. Issue #16 proceeds independently of Gate 1 perimeter repair #13, Art PR #15, and recycler placement #7. Keep stage/prod releases under human approval.

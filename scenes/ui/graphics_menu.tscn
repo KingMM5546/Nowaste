@@ -1,0 +1,215 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/settings/graphics_menu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+content_margin_left = 16.0
+content_margin_top = 13.0
+content_margin_right = 16.0
+content_margin_bottom = 13.0
+bg_color = Color(0.045, 0.092, 0.111, 0.98)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.48, 0.27, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="FocusStyle"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.76, 0.46, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font_size = 16
+Button/styles/focus = SubResource("FocusStyle")
+OptionButton/styles/focus = SubResource("FocusStyle")
+PanelContainer/styles/panel = SubResource("PanelStyle")
+
+[node name="GraphicsSettingsMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 12
+script = ExtResource("1_menu")
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("MenuTheme")
+
+[node name="SettingsButton" type="Button" parent="Overlay"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 56.0
+tooltip_text = "Open Graphics settings."
+accessibility_name = "Settings"
+accessibility_description = "Open Graphics settings. Keyboard shortcut F10."
+text = "Settings  [F10]"
+
+[node name="GraphicsPanel" type="PanelContainer" parent="Overlay"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -406.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+
+[node name="Content" type="VBoxContainer" parent="Overlay/GraphicsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Overlay/GraphicsPanel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Graphics"
+
+[node name="OptionsScroll" type="ScrollContainer" parent="Overlay/GraphicsPanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Options" type="VBoxContainer" parent="Overlay/GraphicsPanel/Content/OptionsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="PresetRow" type="HBoxContainer" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/PresetRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Preset"
+
+[node name="Preset" type="OptionButton" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/PresetRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 34)
+layout_mode = 2
+tooltip_text = "Apply a preset or keep the current choices as Custom."
+accessibility_name = "Quality preset"
+accessibility_description = "Apply a preset or keep the current choices as Custom."
+
+[node name="MeshDetailRow" type="HBoxContainer" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/MeshDetailRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mesh detail"
+
+[node name="MeshDetail" type="OptionButton" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/MeshDetailRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 34)
+layout_mode = 2
+tooltip_text = "Adjusts distance-based detail on models with mesh LODs."
+accessibility_name = "Mesh detail"
+accessibility_description = "Adjusts distance-based detail on models with mesh LODs."
+
+[node name="MeshHint" type="Label" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.84, 0.86, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Adjusts distance-based detail on models with mesh LODs."
+
+[node name="RenderScaleRow" type="HBoxContainer" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/RenderScaleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3D render scale"
+
+[node name="RenderScale" type="OptionButton" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/RenderScaleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 34)
+layout_mode = 2
+tooltip_text = "Reduces 3D resolution. Interface text keeps its native resolution."
+accessibility_name = "3D render scale"
+accessibility_description = "Reduces 3D resolution. Interface text keeps its native resolution."
+
+[node name="SunShadowsRow" type="HBoxContainer" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/SunShadowsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sun shadows"
+
+[node name="SunShadows" type="OptionButton" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/SunShadowsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 34)
+layout_mode = 2
+tooltip_text = "Changes directional shadow resolution. Local lights keep their authored settings."
+accessibility_name = "Sun shadow resolution"
+accessibility_description = "Changes directional shadow resolution. Local lights keep their authored settings."
+
+[node name="AntialiasingRow" type="HBoxContainer" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/AntialiasingRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3D anti-aliasing"
+
+[node name="Antialiasing" type="OptionButton" parent="Overlay/GraphicsPanel/Content/OptionsScroll/Options/AntialiasingRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 34)
+layout_mode = 2
+tooltip_text = "Smooths geometry edges with multisample anti-aliasing."
+accessibility_name = "3D anti-aliasing"
+accessibility_description = "Smooths geometry edges with multisample anti-aliasing."
+
+[node name="Status" type="Label" parent="Overlay/GraphicsPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+accessibility_live = 1
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Overlay/GraphicsPanel/Content"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="RestoreDefaults" type="Button" parent="Overlay/GraphicsPanel/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Restore Defaults"
+
+[node name="Close" type="Button" parent="Overlay/GraphicsPanel/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 36)
+layout_mode = 2
+text = "Close"

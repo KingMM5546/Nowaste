@@ -46,7 +46,16 @@ try {
         throw 'Blockout validation did not report its success marker.'
     }
 
-    Write-Host 'PASS: Fresh import, main-scene smoke test and blockout routes.' -ForegroundColor Green
+    & $GodotExe --headless --path . --script 'res://tests/graphics_settings.gd' 2>&1 | Tee-Object -FilePath 'godot-graphics.log'
+    if ($LASTEXITCODE -ne 0) { throw 'Graphics settings regression tests returned nonzero exit code.' }
+    if (Select-String -Path 'godot-graphics.log' -Pattern 'SCRIPT ERROR:', '^ERROR:', 'NOWASTE_GRAPHICS_FAIL:' -Quiet) {
+        throw 'Graphics settings tests reported errors; inspect godot-graphics.log.'
+    }
+    if (-not (Select-String -Path 'godot-graphics.log' -Pattern 'NOWASTE_GRAPHICS_OK:' -Quiet)) {
+        throw 'Graphics settings tests did not report their success marker.'
+    }
+
+    Write-Host 'PASS: Fresh import, main-scene smoke test, blockout routes and graphics settings.' -ForegroundColor Green
 } finally {
     Pop-Location
 }
