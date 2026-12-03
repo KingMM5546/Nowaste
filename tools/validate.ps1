@@ -36,7 +36,17 @@ try {
         throw 'Godot smoke test did not report its success marker.'
     }
 
-    Write-Host 'PASS: Fresh import and main-scene smoke test.' -ForegroundColor Green
+
+    & $GodotExe --headless --path . --script 'res://tests/blockout_routes.gd' 2>&1 | Tee-Object -FilePath 'godot-blockout.log'
+    if ($LASTEXITCODE -ne 0) { throw 'Blockout route validation returned nonzero exit code.' }
+    if (Select-String -Path 'godot-blockout.log' -Pattern 'SCRIPT ERROR:', '^ERROR:', 'NOWASTE_BLOCKOUT_FAIL:' -Quiet) {
+        throw 'Blockout validation reported engine errors; inspect godot-blockout.log.'
+    }
+    if (-not (Select-String -Path 'godot-blockout.log' -Pattern 'NOWASTE_BLOCKOUT_OK:' -Quiet)) {
+        throw 'Blockout validation did not report its success marker.'
+    }
+
+    Write-Host 'PASS: Fresh import, main-scene smoke test and blockout routes.' -ForegroundColor Green
 } finally {
     Pop-Location
 }
