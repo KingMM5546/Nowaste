@@ -1,0 +1,32 @@
+name: Promotion Policy
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [dev, staging, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify_provenance:
+    name: verify_provenance
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Unit test allowed and forbidden PR routes
+        run: python3 tools/promotion_policy.py --self-test
+      - name: Verify PR origin
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            python3 tools/promotion_policy.py --base "$GITHUB_BASE_REF" --head "$GITHUB_HEAD_REF"
+          else
+            echo "No PR route to check for event=$GITHUB_EVENT_NAME"
+            echo "NOTE: Only server branch protection can prevent direct pushes."
+          fi
