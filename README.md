@@ -1,2 +1,2 @@
-# Nowaste
+# NoWaste
 AI Driven Project
