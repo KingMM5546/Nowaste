@@ -20,6 +20,56 @@
       "brief": "docs/ASSET_BRIEFS/RECLAIM_01.md",
       "notes": "Original NoWaste model. Blender and Godot verified 2.55 x 1.862 x 2.60 m (W x D x H), 10,181 triangles (observed; not a limit), 10 PBR materials, and Godot +Z front. GitHub LFS source and export verified. See docs/ASSET_REVIEWS/RECLAIM_01/README.md for evidence. Creative approval and street integration are pending.",
       "triangle_count": 10181
+    },
+    {
+      "id": "second_shift_storefront",
+      "display_name": "Second Shift repair storefront",
+      "kind": "storefront_facade",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_first_street_detail_pack.py",
+      "source_blend": "assets/source/second_shift_storefront.blend",
+      "export_glb": "assets/models/second_shift_storefront.glb",
+      "godot_scene": "scenes/props/first_street/second_shift_storefront.tscn",
+      "expected_meters": [
+        7.68,
+        1.134,
+        5.05
+      ],
+      "brief": "docs/ASSET_BRIEFS/FIRST_STREET_DETAIL_PACK.md",
+      "triangle_count": 26848,
+      "lod": {
+        "distance_glb": "assets/models/second_shift_storefront_lod1.glb",
+        "triangle_count": 1747,
+        "switch_distance_m": 17.0,
+        "hysteresis_m": 1.0
+      },
+      "notes": "Original NoWaste geometry, editable Blender Bfont lettering and original packed weathering textures. Godot verified +Z front, close and distance bounds, materials and authored distance switching. Both variants and the Blender master were retrieved from GitHub LFS and verified. See docs/ASSET_REVIEWS/FIRST_STREET_DETAIL_PACK/README.md."
+    },
+    {
+      "id": "notrash_intake_annex",
+      "display_name": "NoTrash Intake Annex storefront",
+      "kind": "storefront_facade",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_first_street_detail_pack.py",
+      "source_blend": "assets/source/notrash_intake_annex.blend",
+      "export_glb": "assets/models/notrash_intake_annex.glb",
+      "godot_scene": "scenes/props/first_street/notrash_intake_annex.tscn",
+      "expected_meters": [
+        8.24,
+        0.967,
+        5.44
+      ],
+      "brief": "docs/ASSET_BRIEFS/FIRST_STREET_DETAIL_PACK.md",
+      "triangle_count": 29308,
+      "lod": {
+        "distance_glb": "assets/models/notrash_intake_annex_lod1.glb",
+        "triangle_count": 1984,
+        "switch_distance_m": 17.0,
+        "hysteresis_m": 1.0
+      },
+      "notes": "Original NoWaste geometry, editable Blender Bfont lettering and original packed weathering textures. Godot verified +Z front, close and distance bounds, materials and authored distance switching. Both variants and the Blender master were retrieved from GitHub LFS and verified. See docs/ASSET_REVIEWS/FIRST_STREET_DETAIL_PACK/README.md."
     }
   ]
 }
