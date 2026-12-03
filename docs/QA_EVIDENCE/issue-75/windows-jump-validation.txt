@@ -1,0 +1,25 @@
+[Dev] Issue #75 Native Windows evidence
+Candidate: e5a6fc0083388b7bace2030410dc1d2de43bd927
+Base: f29ad39ea1ca4df5a05bce8f65c215abf77836f1
+Fresh import: PASS, no engine or script errors
+NOWASTE_SMOKE_OK: main scene loaded and entered the tree
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12563, -0.119618, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 30 FPS...
+NOWASTE_CAPTURE_SAVED: nowaste_day_4989.png
+NOWASTE_JUMP_ARC day: rise=0.628 m landing_tick=31
+NOWASTE_CAPTURE_SAVED: nowaste_night_8476.png
+NOWASTE_JUMP_ARC night: rise=0.629 m landing_tick=31
+NOWASTE_JUMP_MENU: cursor release, GUI Space, recapture, queued jump and paused landing checked
+NOWASTE_JUMP_PERIMETER NorthWestGateWing: PASS advance=1.649 m lowest=-0.019 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER SouthEastGateWing: PASS advance=1.649 m lowest=-0.019 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER EastYardWall: PASS advance=1.729 m lowest=-0.120 m airborne_contact=true grounded=true
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers
+Movie: 795 frames at 30 FPS, 26.5 seconds, uncut. Movie Maker renders at 1152x648 while F12 saved 1920x1080 frames.
