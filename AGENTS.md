@@ -61,3 +61,10 @@ Never commit API keys, credentials, private data, export signing secrets, editor
 - Every model requires a license/origin record in assets/asset_manifest.json. Generator code is not a model; an unexecuted generator is not an approved 3D asset.
 - Initial asset priority is RECLAIM-01; never silently import code or art from the previous failed NoWaste project.
 - CI asset syntax/audit is not proof Blender exported a successful GLB or that the model looks good in Godot.
+
+## High-fidelity art and scalable graphics (owner direction, December 3, 2026)
+- **Do not impose a fixed polygon/triangle budget** on original artwork. Retire legacy `triangle_budget` checks and fields. Record measured `triangle_count` optionally for diagnostics only.
+- Produce and preserve the best high-resolution, editable source model; use tested automatic mesh LOD or authored variants/HLOD to improve runtime performance. Keep separate simple collision shapes.
+- Judge acceptance by in-game readability, artistic quality, real FPS/frame-time/memory measurements and functional integration, not by a fixed geometry count.
+- Read `docs/GRAPHICS_SCALING.md` for user-selectable quality tiers; the graphics menu is tracked in issue #16 and must not be claimed as implemented until real Godot execution and QA.
+- Do not change model authoring solely to pass an obsolete triangle-count gate; optimize with evidence and preserve full-detail sources.
