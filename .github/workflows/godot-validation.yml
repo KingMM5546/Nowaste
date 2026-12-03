@@ -21,6 +21,14 @@ jobs:
         with:
           lfs: true
 
+      - name: Install Linux font support required by Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libfontconfig1 fontconfig
+          ldconfig -p | grep -F 'libfontconfig.so.1'
+
       - name: Verify canonical project path
         run: test -f project.godot && test -f tests/smoke.gd
 
