@@ -25,6 +25,14 @@ Replace the executable path with the location of your actual installation.
 ## Scope
 The first milestone is one visually cohesive street with enjoyable trash collection and a clear upgrade. No old NoWaste alpha source should be silently copied here. **No engine test or playable release is implied by the presence of this repository.**
 
+## Development environments
+- `dev` is the feature integration branch.
+- `staging` holds release candidates.
+- `main` is production (stable release source).
+- Every new PR goes into `dev` first; promotion must follow `dev → staging → main`.
+- See [Environment policy](docs/ENVIRONMENTS.md), [Release ownership](docs/REVIEW_OWNERSHIP.md) and [Branch protection setup](docs/BRANCH_PROTECTION.md).
+- The user approves major visual/gameplay changes and release promotions; independent QA + CI review small technical PRs.
+
 ## Studio operations
 - See docs/STUDIO_PLAYBOOK.md for Codex worktrees, AI specialist roles and merge controls.
 - See docs/ASSET_PIPELINE.md and docs/ASSET_BRIEFS/RECLAIM_01.md for the Blender-to-Godot first hero asset.

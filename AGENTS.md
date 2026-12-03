@@ -40,6 +40,21 @@ Use `scenes/`, `scripts/`, `assets/`, `tests/`, `tools/`, and `docs/` as the pro
 ## Safety
 Never commit API keys, credentials, private data, export signing secrets, editor caches, or local machine paths. Keep `.godot/` out of Git. Do not change GitHub repository settings or merge/force-push without authorization.
 
+## Three-environment branching (mandatory)
+- `dev`: all art/QA/feature PRs target dev; no agent may merge to another environment directly.
+- `staging`: only a release candidate PR from dev after independent QA and owner approval.
+- `main`: production only; only accepts a PR from staging with the owner's explicit production release decision.
+- Never create a PR directly into main from a feature branch, do not push/force-push to main, and do not merge/promote autonomously.
+- The promotion path is checked by GitHub Actions; **server branch rules are still required** to physically prevent direct pushes.
+- Read `docs/ENVIRONMENTS.md`, `docs/BRANCH_PROTECTION.md`, and `docs/REVIEW_OWNERSHIP.md`.
+
+
+## Attribution: identify the origin of each submission
+- Read docs/ATTRIBUTION_POLICY.md before posting. Every AI-authored PR title, issue title, commit subject, comment, review summary, or status entry begins with its functional role, such as [Art], [Dev], [QA], [Design], [Producer], [Research], [Audio], [Cinematic], [Release], or [Security].
+- Only actions personally taken by the Creative Director begin with a literal asterisk (*). Never post the human marker for an AI action or invent personal approval. AI implementation of a user request is still [Dev], [Art], etc.
+- AI assistants may authenticate through the owner's GitHub account; provenance comes from the prefix, not the shared GitHub username.
+- The Attribution Policy CI checks new PR titles. Other submission surfaces must also follow the convention even when not CI-enforced.
+
 ## Studio specialization (read before delegation)
 - Read docs/STUDIO_PLAYBOOK.md for track boundaries; use docs/ASSET_PIPELINE.md for all model work and docs/QA_CAPTURE.md for all visual claims.
 - Use at most two independent worktrees (Art and QA) until reviewed integration. Do not assign multiple agents to the same scene or asset.

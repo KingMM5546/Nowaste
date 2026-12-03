@@ -2,8 +2,9 @@ name: Godot Validation
 
 on:
   push:
-    branches: [main]
+    branches: [dev, staging, main]
   pull_request:
+    branches: [dev, staging, main]
   workflow_dispatch:
 
 permissions:
