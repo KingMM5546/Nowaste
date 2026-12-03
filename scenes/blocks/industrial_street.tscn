@@ -1,7 +1,8 @@
-[gd_scene load_steps=81 format=3]
+[gd_scene load_steps=77 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/reclaim_01_terminal.tscn" id="3_reclaim"]
 
 [sub_resource type="StandardMaterial3D" id="mat_road"]
 albedo_color = Color(0.14902, 0.18824, 0.22353, 1)
@@ -271,28 +272,8 @@ material = SubResource("mat_wood")
 size = Vector3(0.14, 0.83, 2.36)
 material = SubResource("mat_wood")
 
-[sub_resource type="BoxMesh" id="mesh_box_40"]
-size = Vector3(1.35, 2.7, 2.45)
-material = SubResource("mat_cladding")
-
 [sub_resource type="BoxShape3D" id="shape_box_41"]
 size = Vector3(1.35, 2.7, 2.45)
-
-[sub_resource type="BoxMesh" id="mesh_box_42"]
-size = Vector3(0.12, 1.27, 1.9)
-material = SubResource("mat_deep")
-
-[sub_resource type="BoxMesh" id="mesh_box_43"]
-size = Vector3(0.11, 0.18, 2.05)
-material = SubResource("mat_hazard")
-
-[sub_resource type="BoxMesh" id="mesh_box_44"]
-size = Vector3(0.14, 0.6, 0.53)
-material = SubResource("mat_brass")
-
-[sub_resource type="BoxMesh" id="mesh_box_45"]
-size = Vector3(1.65, 0.47, 2.85)
-material = SubResource("mat_frame")
 
 [sub_resource type="BoxMesh" id="mesh_box_46"]
 size = Vector3(9, 1.35, 0.34)
@@ -1487,37 +1468,21 @@ mesh = SubResource("mesh_box_39")
 [node name="IntakeCabinet" type="StaticBody3D" parent="Recycler"]
 position = Vector3(-8.35, 1.35, -29)
 
-[node name="Mesh" type="MeshInstance3D" parent="Recycler/IntakeCabinet"]
-mesh = SubResource("mesh_box_40")
-
 [node name="Collider" type="CollisionShape3D" parent="Recycler/IntakeCabinet"]
 shape = SubResource("shape_box_41")
 
-[node name="IntakeMouth" type="MeshInstance3D" parent="Recycler"]
-position = Vector3(-7.64, 1.38, -29)
-mesh = SubResource("mesh_box_42")
+[node name="Reclaim01Terminal" parent="Recycler" instance=ExtResource("3_reclaim")]
+position = Vector3(-8.35, 0, -29)
+rotation = Vector3(0, 1.5707964, 0)
 
-[node name="IntakeHazardLine" type="MeshInstance3D" parent="Recycler"]
-position = Vector3(-7.56, 2.12, -29)
-mesh = SubResource("mesh_box_43")
+[node name="Model" parent="Recycler/Reclaim01Terminal" index="0"]
+scale = Vector3(0.96, 1, 0.72)
 
-[node name="ControlPanel" type="MeshInstance3D" parent="Recycler"]
-position = Vector3(-7.55, 1.05, -27.93)
-mesh = SubResource("mesh_box_44")
+[node name="Collider" parent="Recycler/Reclaim01Terminal/Chassis" index="0"]
+disabled = true
 
-[node name="RecyclerSign" type="MeshInstance3D" parent="Recycler"]
-position = Vector3(-8.35, 3.1, -29)
-mesh = SubResource("mesh_box_45")
-
-[node name="RecyclerTitle" type="Label3D" parent="Recycler"]
-position = Vector3(-7.42, 3.14, -29)
-rotation = Vector3(0, 1.5708, 0)
-text = "RECLAIM / 01"
-font_size = 32
-pixel_size = 0.010
-modulate = Color(0.98, 0.81, 0.55, 1)
-outline_modulate = Color(0.02, 0.06, 0.08, 1)
-outline_size = 10
+[node name="IntakeThreshold" parent="Recycler/Reclaim01Terminal" index="2"]
+position = Vector3(0, 1.145, 0.666)
 
 [node name="StationLight" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(-7.55, 3.5, -29)
@@ -1773,3 +1738,5 @@ offset_bottom = -20.0
 text = "WASD  WALK    SHIFT  FAST    N  NIGHT    R  RESET    ESC  CURSOR"
 modulate = Color(0.91, 0.91, 0.85, 0.92)
 theme_override_font_sizes/font_size = 16
+
+[editable path="Recycler/Reclaim01Terminal"]
