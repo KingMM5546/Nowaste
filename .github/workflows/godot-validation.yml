@@ -100,3 +100,10 @@ jobs:
             godot-blockout.log
             godot-graphics.log
           if-no-files-found: ignore
+
+  windows_dev_preview:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
+    needs: validate
+    permissions:
+      contents: read
+    uses: ./.github/workflows/dev-windows-preview.yml
