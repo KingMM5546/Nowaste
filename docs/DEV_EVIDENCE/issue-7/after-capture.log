@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+WARNING: The local function parameter "name" is shadowing an already-declared property in the base class "Node".
+   at: GDScript::reload (res://scripts/settings/graphics_settings.gd:62)
+RECLAIM_RENDER phase=after mode=capture display=Windows method=forward_plus driver=d3d12 viewport=(1920, 1080) vsync=0
+RECLAIM_VIEW day-spawn position=(-6.2, -0.019479, 36.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_18680.png
+RECLAIM_VIEW day-crossing position=(0.0, -0.019479, 0.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_19786.png
+RECLAIM_VIEW day-intake-6m position=(-1.675, -0.019479, -29.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_20913.png
+RECLAIM_VIEW day-intake-2m position=(-5.675, -0.019479, -29.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_21972.png
+RECLAIM_VIEW night-spawn position=(-6.2, -0.019479, 36.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_23358.png
+RECLAIM_VIEW night-crossing position=(0.0, -0.019479, 0.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_24500.png
+RECLAIM_VIEW night-intake-6m position=(-1.675, -0.019479, -29.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_25737.png
+RECLAIM_VIEW night-intake-2m position=(-5.675, -0.019479, -29.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_27053.png
+RECLAIM_METRIC preset=High lighting=day view=intake-6m scale=1.00 lod=1.00 frames=100 seconds=2.549 fps=39.23 frame_ms=25.49 draw_calls=321.0 primitives=25398.0 objects=408.0
+RECLAIM_METRIC preset=High lighting=day view=intake-2m scale=1.00 lod=1.00 frames=97 seconds=2.511 fps=38.63 frame_ms=25.88 draw_calls=290.0 primitives=21066.0 objects=364.0
+RECLAIM_METRIC preset=High lighting=night view=intake-6m scale=1.00 lod=1.00 frames=93 seconds=2.512 fps=37.03 frame_ms=27.01 draw_calls=321.0 primitives=25398.0 objects=408.0
+RECLAIM_METRIC preset=High lighting=night view=intake-2m scale=1.00 lod=1.00 frames=91 seconds=2.519 fps=36.12 frame_ms=27.68 draw_calls=290.0 primitives=21066.0 objects=364.0
+RECLAIM_METRIC preset=Performance lighting=day view=intake-6m scale=0.67 lod=4.00 frames=120 seconds=2.521 fps=47.61 frame_ms=21.01 draw_calls=321.0 primitives=23682.0 objects=408.0
+RECLAIM_METRIC preset=Performance lighting=day view=intake-2m scale=0.67 lod=4.00 frames=123 seconds=2.500 fps=49.19 frame_ms=20.33 draw_calls=290.0 primitives=19814.0 objects=364.0
+RECLAIM_METRIC preset=Performance lighting=night view=intake-6m scale=0.67 lod=4.00 frames=119 seconds=2.501 fps=47.58 frame_ms=21.02 draw_calls=321.0 primitives=23682.0 objects=408.0
+RECLAIM_METRIC preset=Performance lighting=night view=intake-2m scale=0.67 lod=4.00 frames=132 seconds=2.513 fps=52.53 frame_ms=19.04 draw_calls=290.0 primitives=19814.0 objects=364.0

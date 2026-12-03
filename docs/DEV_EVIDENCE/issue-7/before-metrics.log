@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+WARNING: The local function parameter "name" is shadowing an already-declared property in the base class "Node".
+   at: GDScript::reload (res://scripts/settings/graphics_settings.gd:62)
+RECLAIM_RENDER phase=before mode=metrics display=Windows method=forward_plus driver=d3d12 viewport=(1920, 1080) vsync=0
+RECLAIM_METRIC preset=High lighting=day view=intake-6m scale=1.00 lod=1.00 frames=204 seconds=2.512 fps=81.20 frame_ms=12.32 draw_calls=87.0 primitives=5196.0 objects=174.0
+RECLAIM_METRIC preset=High lighting=day view=intake-2m scale=1.00 lod=1.00 frames=176 seconds=2.508 fps=70.18 frame_ms=14.25 draw_calls=54.0 primitives=824.0 objects=128.0
+RECLAIM_METRIC preset=High lighting=night view=intake-6m scale=1.00 lod=1.00 frames=148 seconds=2.508 fps=59.00 frame_ms=16.95 draw_calls=87.0 primitives=5196.0 objects=174.0
+RECLAIM_METRIC preset=High lighting=night view=intake-2m scale=1.00 lod=1.00 frames=135 seconds=2.508 fps=53.82 frame_ms=18.58 draw_calls=54.0 primitives=824.0 objects=128.0
+RECLAIM_METRIC preset=Performance lighting=day view=intake-6m scale=0.67 lod=4.00 frames=424 seconds=2.504 fps=169.31 frame_ms=5.91 draw_calls=87.0 primitives=5196.0 objects=174.0
+RECLAIM_METRIC preset=Performance lighting=day view=intake-2m scale=0.67 lod=4.00 frames=430 seconds=2.504 fps=171.70 frame_ms=5.82 draw_calls=54.0 primitives=824.0 objects=128.0
+RECLAIM_METRIC preset=Performance lighting=night view=intake-6m scale=0.67 lod=4.00 frames=343 seconds=2.505 fps=136.94 frame_ms=7.30 draw_calls=87.0 primitives=5196.0 objects=174.0
+RECLAIM_METRIC preset=Performance lighting=night view=intake-2m scale=0.67 lod=4.00 frames=333 seconds=2.502 fps=133.10 frame_ms=7.51 draw_calls=54.0 primitives=824.0 objects=128.0

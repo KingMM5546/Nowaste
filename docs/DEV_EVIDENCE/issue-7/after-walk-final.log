@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+WARNING: The local function parameter "name" is shadowing an already-declared property in the base class "Node".
+   at: GDScript::reload (res://scripts/settings/graphics_settings.gd:62)
+RECLAIM_RENDER phase=after mode=walk display=Windows method=forward_plus driver=d3d12 viewport=(1920, 1080) vsync=1
+RECLAIM_WALK spawn to west-side recycler approach from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.019129, -24.60011) advance=60.6001129150391 grounded=true lowest_y=-0.01947916857898 contacts=[] reassertions=0
+RECLAIM_WALK south-side approach on the sidewalk from=(-6.2, -0.019129, -24.60011) to=(-8.700001, -0.019129, -24.60011) advance=2.50000095367432 grounded=true lowest_y=-0.01912898570299 contacts=[] reassertions=0
+RECLAIM_WALK return from the south-side approach from=(-8.700001, -0.019129, -24.60011) to=(-6.2, -0.019129, -24.60011) advance=2.50000047683716 grounded=true lowest_y=-0.01912899874151 contacts=[] reassertions=0
+RECLAIM_WALK west-sidewalk bypass past the terminal from=(-6.2, -0.019129, -24.60011) to=(-6.2, -0.019129, -33.60014) advance=9.00003242492676 grounded=true lowest_y=-0.01912900432944 contacts=[] reassertions=0
+RECLAIM_WALK north-side approach on the sidewalk from=(-6.2, -0.019129, -33.60014) to=(-8.700001, -0.019129, -33.60014) advance=2.50000047683716 grounded=true lowest_y=-0.0191289614886 contacts=[] reassertions=0
+RECLAIM_WALK return from the north-side approach from=(-8.700001, -0.019129, -33.60014) to=(-6.2, -0.019129, -33.60014) advance=2.50000047683716 grounded=true lowest_y=-0.0191289819777 contacts=[] reassertions=0
+RECLAIM_WALK round the north end into the service gap from=(-6.2, -0.019129, -33.60014) to=(-9.449998, -0.119127, -33.60014) advance=3.24999761581421 grounded=true lowest_y=-0.11991010606289 contacts=[] reassertions=0
+RECLAIM_WALK behind terminal beside storefront from=(-9.449998, -0.119127, -33.60014) to=(-9.449998, -0.119129, -25.10011) advance=8.50002861022949 grounded=true lowest_y=-0.11912900209427 contacts=[] reassertions=0
+RECLAIM_WALK direct re-entry from rear tests the existing apron step from=(-9.449998, -0.119129, -25.10011) to=(-9.332896, -0.119681, -25.10011) advance=0.11710166931152 grounded=true lowest_y=-0.1225958019495 contacts=[] reassertions=0
+RECLAIM_WALK return to intake alignment at z=-29 from=(-6.2, -0.019479, 36.0) to=(-6.2, -0.019129, -29.04014) advance=65.0401458740234 grounded=true lowest_y=-0.01947916857898 contacts=[] reassertions=0
+RECLAIM_WALK walk into intake with visible collision shapes from=(-6.2, -0.019129, -29.04014) to=(-7.354834, -0.019129, -29.04014) advance=1.15483427047729 grounded=true lowest_y=-0.01912897825241 contacts=["IntakeCabinet"] reassertions=0
+RECLAIM_VIEW day-intake-collision position=(-5.675, -0.019479, -29.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-walk-final-appdata/Godot/app_userdata/NoWaste/qa/nowaste_day_36785.png
+RECLAIM_VIEW night-intake-collision position=(-5.675, -0.019479, -29.0) viewport=(1920, 1080)
+NOWASTE_CAPTURE_SAVED: <task-folder>/work/reclaim-after-walk-final-appdata/Godot/app_userdata/NoWaste/qa/nowaste_night_38013.png
+RECLAIM_WALK night northbound bypass past recycler from=(-5.675, -0.019479, -29.0) to=(-5.675, -0.019129, -33.00001) advance=4.00000762939453 grounded=true lowest_y=-0.01947916857898 contacts=[] reassertions=0
+RECLAIM_WALKTHROUGH PASS

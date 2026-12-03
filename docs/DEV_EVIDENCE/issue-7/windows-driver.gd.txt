@@ -1,0 +1,197 @@
+extends SceneTree
+
+const FRONT_X := -7.675
+const CENTER_Z := -29.0
+const VIEWS := {
+    "spawn": Vector3(-6.2, 0.03, 36.0),
+    "crossing": Vector3(0.0, 0.03, 0.0),
+    "intake-6m": Vector3(FRONT_X + 6.0, 0.03, CENTER_Z),
+    "intake-2m": Vector3(FRONT_X + 2.0, 0.03, CENTER_Z),
+}
+
+var street: Node3D
+var player: CharacterBody3D
+var eye: Camera3D
+var graphics: Node
+var failed := false
+
+func _initialize() -> void:
+    _run.call_deferred()
+
+func _run() -> void:
+    graphics = root.get_node("GraphicsSettings")
+    var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+    var main := scene.instantiate()
+    root.add_child(main)
+    current_scene = main
+    street = main.get_node("FirstStreet")
+    player = street.get_node("Player")
+    eye = player.get_node("Camera3D")
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    var args := OS.get_cmdline_user_args()
+    print("RECLAIM_RENDER phase=", args[0], " mode=", args[1], " display=", DisplayServer.get_name(),
+        " method=", RenderingServer.get_current_rendering_method(), " driver=", RenderingServer.get_current_rendering_driver_name(),
+        " viewport=", root.size, " vsync=", DisplayServer.window_get_vsync_mode())
+    if DisplayServer.get_name() != "Windows" or root.size != Vector2i(1920, 1080):
+        push_error("RECLAIM_CAPTURE_FAIL: expected Windows renderer at 1920x1080")
+        quit(1)
+        return
+    graphics.call("select_preset", "High", false)
+    await create_timer(1.0).timeout
+    if args[1] == "walk":
+        await _walk()
+        print("RECLAIM_WALKTHROUGH ", "FAIL" if failed else "PASS")
+    elif args[1] == "metrics":
+        await _measure()
+    else:
+        await _capture()
+        await _measure()
+    quit(1 if failed else 0)
+
+func _capture() -> void:
+    for night in [false, true]:
+        await _set_night(night)
+        for view: String in VIEWS:
+            await _set_view(view)
+            await _shot(("night-" if night else "day-") + view)
+
+func _measure() -> void:
+    for preset in ["High", "Performance"]:
+        graphics.call("select_preset", preset, false)
+        for night in [false, true]:
+            await _set_night(night)
+            for view in ["intake-6m", "intake-2m"]:
+                await _set_view(view)
+                await _sample(preset, night, view)
+
+func _sample(preset: String, night: bool, view: String) -> void:
+    await create_timer(1.2).timeout
+    var frames := 0
+    var draws := 0
+    var primitives := 0
+    var objects := 0
+    var first_drawn_frame := Engine.get_frames_drawn()
+    var start := Time.get_ticks_usec()
+    while Time.get_ticks_usec() - start < 2500000:
+        await process_frame
+        frames += 1
+        draws += int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+        primitives += int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+        objects += int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
+    var elapsed := float(Time.get_ticks_usec() - start) / 1000000.0
+    var rendered_frames := Engine.get_frames_drawn() - first_drawn_frame
+    print("RECLAIM_METRIC preset=%s lighting=%s view=%s scale=%.2f lod=%.2f frames=%d seconds=%.3f fps=%.2f frame_ms=%.2f draw_calls=%.1f primitives=%.1f objects=%.1f" % [
+        preset, "night" if night else "day", view, root.scaling_3d_scale, root.mesh_lod_threshold,
+        rendered_frames, elapsed, rendered_frames / elapsed, elapsed * 1000.0 / maxf(1, rendered_frames),
+        float(draws) / frames, float(primitives) / frames, float(objects) / frames
+    ])
+
+func _set_night(night: bool) -> void:
+    if bool(street.get("night_mode")) != night:
+        _tap(KEY_N)
+    await create_timer(0.28).timeout
+
+func _set_view(name: String) -> void:
+    player.global_position = VIEWS[name]
+    player.velocity = Vector3.ZERO
+    await create_timer(0.18).timeout
+    match name:
+        "spawn":
+            _aim(Vector3(-6.2, eye.global_position.y, 0.0))
+        "crossing":
+            _aim(Vector3(-3.0, 1.15, -25.0))
+        _:
+            _aim(Vector3(FRONT_X, 1.4, CENTER_Z))
+    await create_timer(0.2).timeout
+
+func _walk() -> void:
+    _tap(KEY_R)
+    await create_timer(0.3).timeout
+    _key(KEY_SHIFT, true)
+    await _move("spawn to west-side recycler approach", KEY_W, Vector3.FORWARD, 60.5, 560)
+    _key(KEY_SHIFT, false)
+    await _move("south-side approach on the sidewalk", KEY_A, Vector3.LEFT, 2.45, 50)
+    await _move("return from the south-side approach", KEY_D, Vector3.RIGHT, 2.45, 50)
+    await _move("west-sidewalk bypass past the terminal", KEY_W, Vector3.FORWARD, 9.0, 125)
+    await _move("north-side approach on the sidewalk", KEY_A, Vector3.LEFT, 2.45, 50)
+    await _move("return from the north-side approach", KEY_D, Vector3.RIGHT, 2.45, 50)
+    await _move("round the north end into the service gap", KEY_A, Vector3.LEFT, 3.19, 70)
+    await _move("behind terminal beside storefront", KEY_S, Vector3.BACK, 8.5, 120)
+    await _move("direct re-entry from rear tests the existing apron step", KEY_D, Vector3.RIGHT, 3.2, 88, "apron")
+
+    _tap(KEY_R)
+    await create_timer(0.3).timeout
+    _key(KEY_SHIFT, true)
+    await _move("return to intake alignment at z=-29", KEY_W, Vector3.FORWARD, 65.0, 600)
+    _key(KEY_SHIFT, false)
+    await _move("walk into intake with visible collision shapes", KEY_A, Vector3.LEFT, 2.4, 102, "cabinet")
+    await _set_view("intake-2m")
+    await _shot("day-intake-collision")
+
+    await _set_night(true)
+    await _set_view("intake-2m")
+    await _shot("night-intake-collision")
+    player.rotation.y = 0.0
+    await _move("night northbound bypass past recycler", KEY_W, Vector3.FORWARD, 4.0, 75)
+
+func _move(label: String, code: Key, direction: Vector3, advance_goal: float, ticks: int, check: String = "clear") -> void:
+    var start := player.global_position
+    var contacts: Dictionary = {}
+    var lowest_y := start.y
+    var reassertions := 0
+    player.rotation.y = 0.0
+    _key(code, true)
+    for tick in range(ticks):
+        await physics_frame
+        if not Input.is_physical_key_pressed(code):
+            # A Windows focus change can clear a held synthetic key.
+            _key(code, true)
+            reassertions += 1
+        lowest_y = minf(lowest_y, player.global_position.y)
+        for index in range(player.get_slide_collision_count()):
+            var collision := player.get_slide_collision(index)
+            var body := collision.get_collider() as Node
+            if body != null and absf(collision.get_normal().y) < 0.42:
+                contacts[String(body.name)] = true
+        if (player.global_position - start).dot(direction) >= advance_goal:
+            break
+    _key(code, false)
+    await create_timer(0.22).timeout
+    var travel := (player.global_position - start).dot(direction)
+    print("RECLAIM_WALK ", label, " from=", start, " to=", player.global_position,
+        " advance=", travel, " grounded=", player.is_on_floor(), " lowest_y=", lowest_y,
+        " contacts=", contacts.keys(), " reassertions=", reassertions)
+    var valid := player.is_on_floor() and lowest_y >= -0.25
+    match check:
+        "cabinet":
+            valid = valid and contacts.has("IntakeCabinet") and absf(player.global_position.x + 7.35) < 0.09
+        "apron":
+            valid = valid and absf(player.global_position.x + 9.33) < 0.06 and not contacts.has("IntakeCabinet")
+        _:
+            valid = valid and travel >= advance_goal - 0.13 and contacts.is_empty()
+    if not valid:
+        failed = true
+        push_error("RECLAIM_WALK_FAIL: " + label)
+
+func _aim(target: Vector3) -> void:
+    var offset := target - eye.global_position
+    player.rotation.y = atan2(-offset.x, -offset.z)
+    eye.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+    player.set("pitch", eye.rotation.x)
+
+func _shot(label: String) -> void:
+    print("RECLAIM_VIEW ", label, " position=", player.global_position, " viewport=", root.size)
+    _tap(KEY_F12)
+    await create_timer(0.55).timeout
+
+func _tap(code: Key) -> void:
+    _key(code, true)
+    _key(code, false)
+
+func _key(code: Key, pressed: bool) -> void:
+    var event := InputEventKey.new()
+    event.keycode = code
+    event.physical_keycode = code
+    event.pressed = pressed
+    Input.parse_input_event(event)
+    Input.flush_buffered_events()
