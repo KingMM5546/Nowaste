@@ -1,0 +1,74 @@
+Issue 74 Windows test excerpts
+Pre-fix scene f29ad39ea1ca4df5a05bce8f65c215abf77836f1
+Implementation 57590e0efa67c6d0378ad146f94025b7385135d7
+
+Regression on unmodified Dev (expected exit 1)
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB north entry: PASS stop=(-9.449997, -0.119127, -31.6) lowest_y=-0.120 grounded=true wall_contacts=[]
+NOWASTE_CURB behind cabinet: PASS stop=(-9.449997, -0.119129, -24.34995) lowest_y=-0.119 grounded=true wall_contacts=[]
+NOWASTE_CURB south curb return: FAIL stop=(-9.332895, -0.120802, -24.34995) lowest_y=-0.123 grounded=true wall_contacts=[&"WestSidewalk"]
+ERROR: NOWASTE_BLOCKOUT_FAIL: Recycler round trip stalled or left the walking route at south curb return
+
+Full Godot validation on the repair (exit 0)
+NOWASTE_SMOKE_OK: main scene loaded and entered the tree
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB north entry: PASS stop=(-9.449997, -0.119127, -31.6) lowest_y=-0.120 grounded=true wall_contacts=[]
+NOWASTE_CURB behind cabinet: PASS stop=(-9.454995, -0.066584, -24.35897) lowest_y=-0.119 grounded=true wall_contacts=[]
+NOWASTE_CURB south curb return: PASS stop=(-6.214384, -0.019129, -24.35897) lowest_y=-0.067 grounded=true wall_contacts=[]
+NOWASTE_CURB reverse down curb: PASS stop=(-9.464435, -0.067829, -24.35897) lowest_y=-0.068 grounded=true wall_contacts=[]
+NOWASTE_CURB repeat curb return: PASS stop=(-6.140965, -0.019129, -24.35897) lowest_y=-0.068 grounded=true wall_contacts=[]
+NOWASTE_CURB sidewalk loop closed: PASS stop=(-6.140965, -0.019129, -31.60903) lowest_y=-0.019 grounded=true wall_contacts=[]
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12563, -0.119618, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+PASS: Fresh import, main-scene smoke test, blockout routes and graphics settings.
+
+before native renderer
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+CURB_RENDER before 4.7.2-stable (official) driver=d3d12 viewport=(1920, 1080) collisions=false
+CURB_FLOOR x=-9.6 z=-24.4 y=-0.10000001639128 collider=/root/Main/FirstStreet/Ground/EarthBase normal=(0.0, 1.0, 0.0)
+CURB_FLOOR x=-9.4 z=-24.4 y=-0.10000001639128 collider=/root/Main/FirstStreet/Ground/EarthBase normal=(0.0, 1.0, 0.0)
+CURB_FLOOR x=-9.23 z=-24.4 y=-0.10000001639128 collider=/root/Main/FirstStreet/Ground/EarthBase normal=(0.0, 1.0, 0.0)
+CURB_FLOOR x=-9.04 z=-24.4 y=-0.00000000745058 collider=/root/Main/FirstStreet/Ground/WestSidewalk normal=(0.0, 1.0, 0.0)
+CURB_WALK north_entry pass=true from=(-6.2, -0.019, -31.6) to=(-9.449997, -0.119127, -31.6) low=-0.11991013586521 floor=true contacts={  }
+CURB_WALK behind_cabinet pass=true from=(-9.449997, -0.119127, -31.6) to=(-9.449997, -0.119129, -24.34995) low=-0.11912905424833 floor=true contacts={  }
+CURB_WALK curb_return pass=false from=(-9.449997, -0.119129, -24.34995) to=(-9.332895, -0.120802, -24.34995) low=-0.1225958019495 floor=true contacts={ "/root/Main/FirstStreet/Ground/WestSidewalk": [(-9.097969, -0.002188, -24.34994), (-0.717956, 0.696089, -0.000006)] }
+CURB_RENDER_RESULT before expected=true roundtrip=false fps_sample=26.0
+Movie Maker mode enabled, recording movie in 1920×1080 @ 30 FPS...
+239 frames at 30 FPS (movie length: 00:00:07:29), recorded in 00:00:18 (38% of real-time speed).
+CPU render time: 0.30 seconds (average: 1.24 ms/frame)
+GPU render time: 4.35 seconds (average: 18.19 ms/frame)
+
+after native renderer
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+CURB_RENDER after 4.7.2-stable (official) driver=d3d12 viewport=(1920, 1080) collisions=false
+CURB_FLOOR x=-9.6 z=-24.4 y=-0.07142858952284 collider=/root/Main/FirstStreet/Ground/RecyclerReturnRamp normal=(-0.141421, 0.98995, 0.0)
+CURB_FLOOR x=-9.4 z=-24.4 y=-0.04285705834627 collider=/root/Main/FirstStreet/Ground/RecyclerReturnRamp normal=(-0.141421, 0.98995, 0.0)
+CURB_FLOOR x=-9.23 z=-24.4 y=-0.01857130974531 collider=/root/Main/FirstStreet/Ground/RecyclerReturnRamp normal=(-0.141421, 0.98995, 0.0)
+CURB_FLOOR x=-9.04 z=-24.4 y=-0.00000000745058 collider=/root/Main/FirstStreet/Ground/WestSidewalk normal=(0.0, 1.0, 0.0)
+CURB_WALK north_entry pass=true from=(-6.2, -0.019, -31.6) to=(-9.449997, -0.119127, -31.6) low=-0.11991013586521 floor=true contacts={  }
+CURB_WALK behind_cabinet pass=true from=(-9.449997, -0.119127, -31.6) to=(-9.454995, -0.066584, -24.35897) low=-0.11912901699543 floor=true contacts={  }
+CURB_WALK curb_return pass=true from=(-9.454995, -0.066584, -24.35897) to=(-6.214384, -0.019129, -24.35897) low=-0.06658368557692 floor=true contacts={  }
+CURB_WALK ramp_reverse pass=true from=(-6.214384, -0.019129, -24.35897) to=(-9.464435, -0.067829, -24.35897) low=-0.06782941520214 floor=true contacts={  }
+CURB_WALK second_return pass=true from=(-9.464435, -0.067829, -24.35897) to=(-6.140965, -0.019129, -24.35897) low=-0.06782941520214 floor=true contacts={  }
+CURB_WALK loop_closed pass=true from=(-6.140965, -0.019129, -24.35897) to=(-6.140965, -0.019129, -31.60903) low=-0.01912899501622 floor=true contacts={  }
+CURB_WALK west_toward_crossing pass=true from=(-6.2, -0.019479, 6.5) to=(-6.2, -0.019129, -0.000002) low=-0.01947916857898 floor=true contacts={  }
+CURB_WALK west_return pass=true from=(-6.2, -0.019129, -0.000002) to=(-6.2, -0.019129, 6.5) low=-0.01912898570299 floor=true contacts={  }
+CURB_WALK west_back_at_crossing pass=true from=(-6.2, -0.019129, 6.5) to=(-6.2, -0.019129, -0.000002) low=-0.0191289819777 floor=true contacts={  }
+CURB_WALK cross_east pass=true from=(-6.2, -0.019129, -0.000002) to=(6.216582, -0.019129, -0.000002) low=-0.01912933960557 floor=true contacts={  }
+CURB_WALK east_sidewalk_north pass=true from=(6.216582, -0.019129, -0.000002) to=(6.216582, -0.019129, -7.250005) low=-0.01912901364267 floor=true contacts={  }
+CURB_WALK east_sidewalk_south pass=true from=(6.216582, -0.019129, -7.250005) to=(6.216582, -0.019129, -0.000002) low=-0.01912900619209 floor=true contacts={  }
+CURB_WALK cross_west pass=true from=(6.216582, -0.019129, -0.000002) to=(-6.200087, -0.019129, -0.000002) low=-0.01912898756564 floor=true contacts={  }
+CURB_WALK intake_cabinet_contact pass=false from=(-6.2, -0.019479, -29.0) to=(-7.354834, -0.019129, -29.0) low=-0.01947916857898 floor=true contacts={ "/root/Main/FirstStreet/Recycler/IntakeCabinet": [(-7.675, 0.320918, -29.0), (1.0, 0.0, 0.0)] }
+CURB_INTAKE_STOP (-7.354834, -0.019129, -29.0) cabinet_blocks=true night=true
+CURB_WALK intake_retreat pass=true from=(-7.354834, -0.019129, -29.0) to=(-6.188166, -0.019129, -29.0) low=-0.01912898011506 floor=true contacts={  }
+CURB_RENDER_RESULT after expected=true roundtrip=true fps_sample=145.0
+Movie Maker mode enabled, recording movie in 1920×1080 @ 30 FPS...
+306 frames at 30 FPS (movie length: 00:00:10:06), recorded in 00:00:35 (28% of real-time speed).
+CPU render time: 0.57 seconds (average: 1.86 ms/frame)
+GPU render time: 7.29 seconds (average: 23.82 ms/frame)
