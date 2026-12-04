@@ -1,12 +1,17 @@
 extends Node3D
 ## Binds collection gameplay to a player and an authored RECLAIM-01 intake marker.
 
+enum PurchaseResult { EQUIPPED, INSUFFICIENT_CREDITS, ALREADY_EQUIPPED }
+
+const Station := preload("res://scripts/gameplay/hub_station.gd")
+const HARNESS_COST := 6
 const Litter := preload("res://scripts/gameplay/recyclable_litter.gd")
 const Processor := preload("res://scripts/gameplay/reclaim_processor.gd")
 const Grip := preload("res://scripts/gameplay/temporary_grip.gd")
 const WORLD_LAYER := Litter.WORLD_LAYER
-const INTERACTION_MASK := WORLD_LAYER | Litter.LITTER_LAYER | Processor.INTAKE_LAYER
+const INTERACTION_MASK := WORLD_LAYER | Litter.LITTER_LAYER | Processor.INTAKE_LAYER | Station.INTERACTION_LAYER
 const HOLD_POSE := Vector3(0.24, -0.245, -0.51)
+const HARNESS_POSE := Vector3(-0.30, -0.29, -0.55)
 const GROUND_CLEARANCE := 0.002
 # IDs, names, provisional credits, provisional kg, original Art wrappers.
 const CATALOG := [
@@ -35,11 +40,15 @@ const CATALOG := [
 
 var credits := 0
 var held: Litter
+var spare: Litter
+var carry_harness_equipped := false
 var processor: Processor
 var spawned: Array[Litter] = []
 var _paid_ids := {}
 var _socket: Node3D
 var _grip: Node3D
+var _spare_socket: Node3D
+var _spare_grip: Node3D
 var _queued_key := KEY_NONE
 var _message_time := 0.0
 var _order: PackedInt32Array
@@ -53,15 +62,46 @@ func _ready() -> void:
     _intake.add_child.call_deferred(processor)
     processor.started.connect(_processing_started)
     processor.paid.connect(_credit_wallet)
-    _socket = Node3D.new()
-    _socket.name = "CollectionGripSocket"
-    _socket.position = HOLD_POSE
-    _eye.add_child.call_deferred(_socket)
+    _socket = _make_socket("CollectionGripSocket", HOLD_POSE)
     _grip = Grip.new()
     _socket.add_child(_grip)
     _grip.hide()
+    _spare_socket = _make_socket("HarnessGripSocket", HARNESS_POSE)
+    _spare_grip = Grip.new()
+    _spare_grip.cuff_color = Color("#61a5a0")
+    _spare_grip.scale.x = -1.0
+    _spare_socket.add_child(_spare_grip)
+    _spare_grip.hide()
     _update_wallet()
     _message("Look at litter and press E to collect", 6.0)
+
+
+func _make_socket(socket_name: String, at: Vector3) -> Node3D:
+    var socket := Node3D.new()
+    socket.name = socket_name
+    socket.position = at
+    _eye.add_child.call_deferred(socket)
+    return socket
+
+
+func carry_capacity() -> int:
+    return 2 if carry_harness_equipped else 1
+
+
+func carry_count() -> int:
+    return int(held != null) + int(spare != null)
+
+
+func buy_carry_harness() -> PurchaseResult:
+    if carry_harness_equipped:
+        return PurchaseResult.ALREADY_EQUIPPED
+    if credits < HARNESS_COST:
+        return PurchaseResult.INSUFFICIENT_CREDITS
+    credits -= HARNESS_COST
+    carry_harness_equipped = true
+    _update_wallet()
+    _message("Carry harness equipped  ·  2 items per trip", 4.0)
+    return PurchaseResult.EQUIPPED
 
 
 func _notification(what: int) -> void:
@@ -89,7 +129,9 @@ func _physics_process(delta: float) -> void:
         _drop()
     _queued_key = KEY_NONE
     if held != null:
-        _position_grip()
+        _position_grip(_socket, HOLD_POSE)
+    if spare != null:
+        _position_grip(_spare_socket, HARNESS_POSE)
     _update_hint(hit)
     if _message_time > 0.0:
         _message_time -= delta
@@ -142,27 +184,48 @@ func _aim(distance: float) -> Dictionary:
 
 func _use(hit: Dictionary) -> void:
     var target: Object = hit.get("collider")
+    if target is Station:
+        target.used.emit()
+        return
     if target == processor:
         if held == null:
             _message("Hold a piece of litter to feed the intake")
         elif processor.accept(held):
-            held = null
-            _grip.hide()
+            _release_primary()
         else:
             _message("RECLAIM-01 is busy. Keep holding the item")
         return
-    if held != null:
+    if carry_count() == carry_capacity():
         _message("Hands full. Aim at the intake or press Q to drop")
-    elif target is Litter and target.pick_up(_socket):
-        held = target
-        _grip.show()
-        _message("Picked up " + held.display_name)
+    elif target is Litter:
+        _pick_up(target)
     else:
         var distant: Object = _aim(reach + 2.0).get("collider")
-        if distant is Litter or distant == processor:
+        if distant is Litter or distant == processor or distant is Station:
             _message("Move closer")
         else:
             _message("Aim at reachable litter")
+
+
+func _pick_up(item: Litter) -> void:
+    if held == null and item.pick_up(_socket):
+        held = item
+        _grip.show()
+        _message("Picked up " + item.display_name)
+    elif held != null and item.pick_up(_spare_socket):
+        spare = item
+        _spare_grip.show()
+        _message("Picked up " + item.display_name)
+
+
+func _release_primary() -> void:
+    held = spare
+    spare = null
+    _spare_grip.hide()
+    if held == null:
+        _grip.hide()
+    else:
+        held.attach_to_grip(_socket)
 
 
 func _drop() -> void:
@@ -181,33 +244,39 @@ func _drop() -> void:
         var landing_clear := held.fits(resting_pose, space, _player.get_rid())
         if not blocked and landing_clear and held.fits(pose, space, _player.get_rid()) and held.drop_at(self, pose):
             _message("Dropped " + held.display_name)
-            held = null
-            _grip.hide()
+            _release_primary()
             return
     _message("No clear ground to drop here")
 
 
-func _position_grip() -> void:
-    var wall := _ray(_eye.global_position, _eye.to_global(HOLD_POSE), WORLD_LAYER)
+func _position_grip(socket: Node3D, pose: Vector3) -> void:
+    var wall := _ray(_eye.global_position, _eye.to_global(pose), WORLD_LAYER)
     var factor := 1.0
     if not wall.is_empty():
-        factor = clampf((_eye.global_position.distance_to(wall.position) - 0.12) / HOLD_POSE.length(), 0.42, 1.0)
-    _socket.position = HOLD_POSE * factor
+        factor = clampf((_eye.global_position.distance_to(wall.position) - 0.12) / pose.length(), 0.42, 1.0)
+    socket.position = pose * factor
 
 
 func _update_hint(hit: Dictionary) -> void:
     var target: Object = hit.get("collider")
-    _reticle.color = Color("#ffc377") if (target is Litter or target == processor) else Color("#dde9ed")
-    if target == processor:
+    _reticle.color = Color("#ffc377") if (target is Litter or target == processor or target is Station) else Color("#dde9ed")
+    if target is Station:
+        _hint.text = "E  " + target.caption
+    elif target == processor:
         if processor.is_busy():
             _hint.text = "RECLAIM-01  ·  Processing"
         else:
             _hint.text = "E  Feed RECLAIM-01" if held != null else "RECLAIM-01  ·  Hold litter to feed"
-    elif target is Litter and held == null:
+    elif target is Litter and carry_count() < carry_capacity():
         _hint.text = "E  Pick up " + target.display_name
     else:
         _hint.text = ""
-    _held_label.text = ("Holding " + held.display_name + "  ·  Q Drop") if held != null else ""
+    if carry_harness_equipped:
+        _held_label.text = "Carry harness  ·  %d/%d" % [carry_count(), carry_capacity()]
+        if held != null:
+            _held_label.text += "  ·  Q Drop " + held.display_name
+    else:
+        _held_label.text = ("Holding " + held.display_name + "  ·  Q Drop") if held != null else ""
 
 
 func _processing_started(item_name: String) -> void:
@@ -220,14 +289,14 @@ func _credit_wallet(id: int, item_name: String, amount: int) -> void:
     _paid_ids[id] = true
     credits += amount
     _update_wallet()
-    _message("+%s  ·  %s recycled" % [_credit_text(amount), item_name], 3.5)
+    _message("+%s  ·  %s recycled" % [format_credits(amount), item_name], 3.5)
 
 
 func _update_wallet() -> void:
-    _wallet_label.text = _credit_text(credits)
+    _wallet_label.text = format_credits(credits)
 
 
-func _credit_text(amount: int) -> String:
+static func format_credits(amount: int) -> String:
     return "%d %s" % [amount, "credit" if amount == 1 else "credits"]
 
 func _message(message: String, duration := 2.1) -> void:

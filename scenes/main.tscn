@@ -1,9 +1,11 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/blocks/industrial_street.tscn" id="1_street"]
 [ext_resource type="PackedScene" path="res://scenes/ui/graphics_menu.tscn" id="2_graphics"]
 
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collection_loop.tscn" id="3_collection"]
+
+[ext_resource type="PackedScene" path="res://scenes/gameplay/eli_hub_upgrade.tscn" id="4_hub"]
 
 [node name="Main" type="Node3D"]
 
@@ -16,3 +18,8 @@ mesh_detail_hint = "Only affects models with mesh LODs. This street blockout has
 player_path = NodePath("../FirstStreet/Player")
 intake_path = NodePath("../FirstStreet/Recycler/Reclaim01Terminal/IntakeThreshold")
 spawn_points = PackedVector3Array(-4.99, 0, 33.7, -7.39, 0, -27.9, -7.42, 0, -30.3, 7.30, 0, 13.4, 7.37, 0, -20.6, -7.56, 0, 4.08)
+
+[node name="EliHubUpgrade" parent="." instance=ExtResource("4_hub")]
+collection_path = NodePath("../CollectionLoop")
+bench_path = NodePath("../FirstStreet/Architecture/EliOperationsHub/Markers/UpgradeBench")
+notebook_path = NodePath("../FirstStreet/Architecture/EliOperationsHub/Markers/SkillsNotebook")

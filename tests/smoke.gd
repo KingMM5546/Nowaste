@@ -37,7 +37,12 @@ func _run_smoke() -> void:
         _fail("Recycling regression: " + "; ".join(failures))
         return
 
-    print("NOWASTE_SMOKE_OK: configured main scene, recycling gameplay and the isolated harness")
+    failures = await preload("res://tests/eli_upgrade.gd").new().run(self, resource as PackedScene)
+    if not failures.is_empty():
+        _fail("Eli upgrade regression: " + "; ".join(failures))
+        return
+
+    print("NOWASTE_SMOKE_OK: configured main, recycling, harness and Eli upgrade")
     quit(0)
 
 
