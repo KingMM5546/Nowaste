@@ -7,6 +7,18 @@
       "origin": "original",
       "godot_scene": "scenes/blocks/industrial_street.tscn",
       "notes": "Six hand-authored vertices for the RECLAIM-01 concrete curb ramp and its flared ends. The matching convex collision is authored in the street scene."
+    },
+    {
+      "path": "scenes/props/first_street/factory_facade_trim.tscn",
+      "origin": "original",
+      "godot_scene": "scenes/blocks/industrial_street.tscn",
+      "notes": "NoWaste scene-native cold-formed steel facade trim. Reused across six original shells as shallow relief over existing wall collision."
+    },
+    {
+      "path": "scenes/props/first_street/shift_zero_civic_details.tscn",
+      "origin": "original",
+      "godot_scene": "scenes/blocks/industrial_street.tscn",
+      "notes": "NoWaste scene-native civic signage, enamel plaques, flush access lids and pavement markings. Original copy and procedural materials use Godot's bundled default font."
     }
   ],
   "assets": [

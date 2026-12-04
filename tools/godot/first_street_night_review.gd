@@ -33,8 +33,8 @@ func _initialize() -> void:
 
 func _run() -> void:
     var args := OS.get_cmdline_user_args()
-    if args.size() != 4 or args[0] not in ["before", "after"] or args[2] not in ["review", "capture", "night-repeat", "verify"]:
-        push_error("Use -- before|after ABSOLUTE_OUTPUT review|capture|night-repeat|verify EXACT_SHA")
+    if args.size() != 4 or args[0] not in ["before", "after"] or args[2] not in ["review", "capture", "night-repeat", "recycler-repeat", "verify"]:
+        push_error("Use -- before|after ABSOLUTE_OUTPUT review|capture|night-repeat|recycler-repeat|verify EXACT_SHA")
         quit(2)
         return
     subject = args[0]
@@ -78,6 +78,8 @@ func _run() -> void:
         await _measure(["High", "Performance"], [false, true], PROFILE_VIEWS, 1250000)
     elif mode == "night-repeat":
         await _measure(["Performance"], [true], ["east-alley", "recycler-2m", "recycler-6m"], 2500000)
+    elif mode == "recycler-repeat":
+        await _measure(["High", "Performance"], [false, true], ["recycler-2m", "recycler-6m"], 2500000)
     _finish()
 
 
@@ -85,7 +87,8 @@ func _verify_rig() -> void:
     var sun := street.get_node("Atmosphere/Sun") as DirectionalLight3D
     var lamps := get_nodes_in_group("night_lights")
     var day_shadows := sun.shadow_enabled
-    var day := (street.get_node("Atmosphere/WorldEnvironment") as WorldEnvironment).environment
+    var sky := street.get_node("Atmosphere/WorldEnvironment") as WorldEnvironment
+    var day := sky.environment
     var day_fog := day.fog_density
     _night(false)
     _check(lamps.size() >= 7 and day_shadows, "day rig")
@@ -98,12 +101,14 @@ func _verify_rig() -> void:
         var alley := street.get_node_or_null("Atmosphere/EastServiceAlleyLight") as SpotLight3D
         _check(alley != null and alley.visible, "alley spotlight switched on")
         _check(not sun.shadow_enabled, "night directional shadow pass disabled")
+    var night := sky.environment
     print("LIGHTING_RIG ", JSON.stringify({
         "practicals": lamps.size(), "night_directional_shadows": sun.shadow_enabled,
-        "night_fog_density": day.fog_density, "night_ambient": day.ambient_light_energy,
+        "night_fog_density": night.fog_density, "night_ambient": night.ambient_light_energy,
     }))
     _night(false)
-    _check(sun.shadow_enabled == day_shadows and is_equal_approx(day.fog_density, day_fog), "day settings restored")
+    _check(sun.shadow_enabled == day_shadows and sky.environment == day
+            and is_equal_approx(sky.environment.fog_density, day_fog), "day settings restored")
     for lamp in lamps:
         _check(not lamp.visible, str(lamp.name) + " off after day restore")
 
