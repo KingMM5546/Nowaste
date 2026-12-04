@@ -90,6 +90,48 @@
         "hysteresis_m": 1.0
       },
       "notes": "Original NoWaste geometry, editable Blender Bfont lettering and original packed weathering textures. Godot verified +Z front, close and distance bounds, materials and authored distance switching. Both variants and the Blender master were retrieved from GitHub LFS and verified. See docs/ASSET_REVIEWS/FIRST_STREET_DETAIL_PACK/README.md."
+    },
+    {
+      "id": "eli_operations_hub",
+      "display_name": "Eli's Operations Hub",
+      "kind": "landmark_building",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_landmarks.py",
+      "source_blend": "assets/source/eli_operations_hub.blend",
+      "export_glb": "assets/models/eli_operations_hub.glb",
+      "godot_scene": "scenes/props/landmarks/eli_operations_hub.tscn",
+      "expected_meters": [14.4, 11.49, 6.52],
+      "brief": "docs/ASSET_BRIEFS/ELI_AND_NOTRASH_LANDMARKS.md",
+      "triangle_count": 53992,
+      "lod": {
+        "distance_glb": "assets/models/eli_operations_hub_lod1.glb",
+        "triangle_count": 3876,
+        "switch_distance_m": 43.0,
+        "hysteresis_m": 3.0
+      },
+      "notes": "Original NoWaste architecture, furnishings, materials, and in-house text with Blender Bfont. Godot +Z front, one metre per unit, origin at grade. Simplified collision and four future interaction markers. See docs/ASSET_REVIEWS/ISSUE_89_LANDMARKS/README.md for the standalone review and runtime LOD measurements."
+    },
+    {
+      "id": "notrash_headquarters",
+      "display_name": "NoTrash Headquarters",
+      "kind": "landmark_building",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_landmarks.py",
+      "source_blend": "assets/source/notrash_headquarters.blend",
+      "export_glb": "assets/models/notrash_headquarters.glb",
+      "godot_scene": "scenes/props/landmarks/notrash_headquarters.tscn",
+      "expected_meters": [21.6, 15.857, 39.5],
+      "brief": "docs/ASSET_BRIEFS/ELI_AND_NOTRASH_LANDMARKS.md",
+      "triangle_count": 62144,
+      "lod": {
+        "distance_glb": "assets/models/notrash_headquarters_lod1.glb",
+        "triangle_count": 3936,
+        "switch_distance_m": 76.0,
+        "hysteresis_m": 6.0
+      },
+      "notes": "Original NoWaste architecture, materials, and corporate typography with Blender Bfont. Godot +Z front, one metre per unit, origin at grade. Simplified outer collision and closed lobby portal. Standalone skyline, source provenance and LOD measurements are in docs/ASSET_REVIEWS/ISSUE_89_LANDMARKS/README.md."
     }
   ]
 }

@@ -1,0 +1,114 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/notrash_headquarters.glb" id="1_close"]
+[ext_resource type="PackedScene" path="res://assets/models/notrash_headquarters_lod1.glb" id="2_distance"]
+[ext_resource type="Script" path="res://scenes/props/first_street/facade_detail.gd" id="3_lod"]
+
+[sub_resource type="BoxShape3D" id="Box_Plaza"]
+size = Vector3(21.6, 0.05, 15.8)
+
+[sub_resource type="BoxShape3D" id="Box_Podium"]
+size = Vector3(20.25, 5.12, 13.79)
+
+[sub_resource type="BoxShape3D" id="Box_ClosedLobbyDoor"]
+size = Vector3(5.32, 3.8, 0.28)
+
+[sub_resource type="BoxShape3D" id="Box_WestPortalPier"]
+size = Vector3(0.42, 4.06, 1.35)
+
+[sub_resource type="BoxShape3D" id="Box_EastPortalPier"]
+size = Vector3(0.42, 4.06, 1.35)
+
+[sub_resource type="BoxShape3D" id="Box_PortalCanopy"]
+size = Vector3(6.05, 0.63, 1.9)
+
+[sub_resource type="BoxShape3D" id="Box_PodiumMasts"]
+size = Vector3(21.23, 0.79, 15.24)
+
+[sub_resource type="BoxShape3D" id="Box_MechanicalGallery"]
+size = Vector3(18.05, 1.72, 12.64)
+
+[sub_resource type="BoxShape3D" id="Box_WestOfficeWing"]
+size = Vector3(7.13, 23.05, 11.08)
+
+[sub_resource type="BoxShape3D" id="Box_EastOfficeWing"]
+size = Vector3(7.13, 18.85, 11.08)
+
+[sub_resource type="BoxShape3D" id="Box_ElevatorSpine"]
+size = Vector3(4.13, 26.82, 10.64)
+
+[sub_resource type="BoxShape3D" id="Box_Crown"]
+size = Vector3(13.44, 3.38, 11.23)
+
+[sub_resource type="BoxShape3D" id="Box_MastBase"]
+size = Vector3(3.29, 0.74, 3.57)
+
+[node name="NoTrashHeadquarters" type="Node3D"]
+script = ExtResource("3_lod")
+switch_distance = 76.0
+hysteresis = 6.0
+center_height = 12.0
+
+[node name="Close" parent="." instance=ExtResource("1_close")]
+
+[node name="Distance" parent="." instance=ExtResource("2_distance")]
+visible = false
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Plaza" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.025, 0.12)
+shape = SubResource("Box_Plaza")
+
+[node name="Podium" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 2.76, -0.28)
+shape = SubResource("Box_Podium")
+
+[node name="ClosedLobbyDoor" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 2.1, 6.785)
+shape = SubResource("Box_ClosedLobbyDoor")
+
+[node name="WestPortalPier" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-2.79, 2.23, 7.25)
+shape = SubResource("Box_WestPortalPier")
+
+[node name="EastPortalPier" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.79, 2.23, 7.25)
+shape = SubResource("Box_EastPortalPier")
+
+[node name="PortalCanopy" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 4.46, 7.09)
+shape = SubResource("Box_PortalCanopy")
+
+[node name="PodiumMasts" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 5.48, 0.14)
+shape = SubResource("Box_PodiumMasts")
+
+[node name="MechanicalGallery" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 6.6, -0.53)
+shape = SubResource("Box_MechanicalGallery")
+
+[node name="WestOfficeWing" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-5.3, 18.875, -0.48)
+shape = SubResource("Box_WestOfficeWing")
+
+[node name="EastOfficeWing" type="CollisionShape3D" parent="Collision"]
+position = Vector3(5.3, 16.775, -0.48)
+shape = SubResource("Box_EastOfficeWing")
+
+[node name="ElevatorSpine" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 20.6, -0.47)
+shape = SubResource("Box_ElevatorSpine")
+
+[node name="Crown" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 34.84, -0.47)
+shape = SubResource("Box_Crown")
+
+[node name="MastBase" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 36.9, -0.47)
+shape = SubResource("Box_MastBase")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Entrance" type="Marker3D" parent="Markers"]
+position = Vector3(0, 0.05, 7.7)
