@@ -1,0 +1,89 @@
+name: Windows Dev Preview
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev'
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the exact Dev commit and LFS assets
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+
+      - name: Verify the checkout belongs to Dev
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) {
+            throw "Expected dispatch SHA $env:GITHUB_SHA, found $head."
+          }
+          git merge-base --is-ancestor $head refs/remotes/origin/dev
+          if ($LASTEXITCODE -ne 0) { throw "Dispatch SHA $head is outside origin/dev." }
+
+      - name: Install pinned Godot Standard and its matching Windows debug template
+        id: godot
+        run: |
+          $release = 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable'
+          $editorName = 'Godot_v4.7.2-stable_win64.exe.zip'
+          $templatesName = 'Godot_v4.7.2-stable_export_templates.tpz'
+          $editorZip = Join-Path $env:RUNNER_TEMP $editorName
+          $templatesZip = Join-Path $env:RUNNER_TEMP $templatesName
+          $downloads = @(
+            @{ Name = $editorName; Path = $editorZip; SHA = '731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953' }
+            @{ Name = $templatesName; Path = $templatesZip; SHA = 'f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011' }
+          )
+          foreach ($asset in $downloads) {
+            curl.exe --fail --silent --show-error --location --retry 3 --output $asset.Path "$release/$($asset.Name)"
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $asset.Path -Algorithm SHA256).Hash -ne $asset.SHA) {
+              throw "Download or SHA-256 verification failed for $($asset.Name)."
+            }
+          }
+          $editorDir = Join-Path $env:RUNNER_TEMP 'nowaste-godot'
+          Expand-Archive -LiteralPath $editorZip -DestinationPath $editorDir
+          $editor = @(Get-ChildItem -LiteralPath $editorDir -Recurse -File -Filter 'Godot_v4.7.2-stable_win64_console.exe')
+          if ($editor.Count -ne 1) { throw 'Expected one Godot Standard Windows console executable.' }
+
+          $templateDir = Join-Path $env:APPDATA 'Godot/export_templates/4.7.2.stable'
+          New-Item -ItemType Directory -Path $templateDir -Force | Out-Null
+          $archive = [IO.Compression.ZipFile]::OpenRead($templatesZip)
+          try {
+            $name = 'windows_debug_x86_64.exe'
+            $template = $archive.GetEntry("templates/$name")
+            if ($null -eq $template) { throw "Official templates archive is missing $name." }
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($template, (Join-Path $templateDir $name), $true)
+          } finally {
+            $archive.Dispose()
+          }
+          "exe=$($editor[0].FullName)" >> $env:GITHUB_OUTPUT
+
+      - name: Validate, export and smoke-test the unpacked preview
+        id: package
+        env:
+          GODOT_EXE: ${{ steps.godot.outputs.exe }}
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'nowaste-preview'
+          ./tools/build_windows_dev.ps1 -GodotExe $env:GODOT_EXE -ExpectedCommit $env:GITHUB_SHA -OutputDirectory $output
+          $name = "NoWaste-Dev-$($env:GITHUB_SHA.Substring(0, 12))-Windows"
+          "name=$name" >> $env:GITHUB_OUTPUT
+          "zip=$(Join-Path $output "$name.zip")" >> $env:GITHUB_OUTPUT
+
+      - name: Upload the preview ZIP as an Actions artifact
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: ${{ steps.package.outputs.zip }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
