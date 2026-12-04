@@ -4,6 +4,7 @@ extends SceneTree
 
 const PERIMETER_HOLD_TICKS: int = 300
 const SETTLE_TICKS: int = 12
+const Locomotion := preload("res://tests/prototype_locomotion.gd")
 
 func _initialize() -> void:
     call_deferred("_run")
@@ -71,6 +72,11 @@ func _run() -> void:
         _fail(curb_failure)
         return
 
+    var locomotion_failures := await Locomotion.new().run(self, stage, player)
+    if not locomotion_failures.is_empty():
+        _fail("Locomotion checks failed: " + ", ".join(locomotion_failures))
+        return
+
     var energy_before: float = (stage.get_node("Atmosphere/Sun") as DirectionalLight3D).light_energy
     stage.call("toggle_review_lighting")
     if not bool(stage.get("night_mode")):
@@ -78,6 +84,11 @@ func _run() -> void:
         return
     if is_equal_approx(energy_before, (stage.get_node("Atmosphere/Sun") as DirectionalLight3D).light_energy):
         _fail("Night lighting unchanged")
+        return
+
+    curb_failure = await _verify_recycler_round_trip(player)
+    if not curb_failure.is_empty():
+        _fail("Night route: " + curb_failure)
         return
 
     var perimeter_failures: PackedStringArray = await _verify_perimeter(player)
