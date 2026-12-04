@@ -27,6 +27,8 @@ The `run` interface consumes a Phase A snapshot and separately receives an in-me
 
 ## Phase B2 execution options
 
+The reviewed backend implementation and first live work order are specified in [the live pilot runbook](STUDIO_LIVE_PILOT.md). The options below record the earlier comparison. The live pilot uses the local CLI with offline inference to make its zero-dollar API limit enforceable.
+
 | Backend | Authentication, hosting and control | Cost estimate |
 | --- | --- | --- |
 | **Local Codex CLI (`codex exec`)** | Recommended first. Use the owner's eligible ChatGPT sign-in on an isolated local Windows user or VM. A manually started controller pins the checkout, reads JSONL events, records the thread ID and stops the entire process tree on deadline. Start with a read-only checkout and a proposed patch returned as data. | No new hosting cost on the existing machine. Incremental cash cost can be USD $0 if covered by the current plan with paid credits and fallback disabled. OpenAI's indicative GPT-6.2 Sol task range is 2–15 credits where credit-based billing applies. [Authentication](https://learn.chatgpt.com/docs/auth) · [CLI mode](https://learn.chatgpt.com/docs/non-interactive-mode) · [Codex pricing](https://learn.chatgpt.com/docs/pricing) |

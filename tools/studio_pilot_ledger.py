@@ -29,8 +29,9 @@ class PilotRejected(ValueError):
 
 
 class Audit:
-    def __init__(self, connection):
+    def __init__(self, connection, mode):
         self.connection = connection
+        self.mode = mode
         self.events = []
         self.runs = {}
         self.deliveries = {}
@@ -41,7 +42,7 @@ class Audit:
         for sequence, payload, digest in rows:
             try:
                 event = json.loads(payload)
-                if (sequence != len(self.events) + 1 or event["sequence"] != sequence
+                if (sequence != len(self.events) + 1 or event["sequence"] != sequence or event["mode"] != mode
                         or event["previous"] != previous or canonical_digest(event) != digest):
                     raise ValueError("invalid chain")
                 self.apply(event, digest)
@@ -67,7 +68,7 @@ class Audit:
     def append(self, kind, **data):
         event = {
             "schema_version": 1,
-            "mode": "simulation",
+            "mode": self.mode,
             "sequence": len(self.events) + 1,
             "previous": self.events[-1]["digest"] if self.events else None,
             "unix_seconds": int(time.time()),
@@ -91,12 +92,15 @@ class Audit:
 
 
 class Ledger:
-    def __init__(self, path, *, budget_units=None):
+    def __init__(self, path, *, budget_units=None, mode="simulation"):
+        if mode not in {"simulation", "live"}:
+            raise PilotRejected("unknown_ledger_mode")
         if budget_units is not None and (type(budget_units) is not int or budget_units < 0):
             raise PilotRejected("invalid_simulation_budget")
         if budget_units is None and not Path(path).is_file():
             raise PilotRejected("ledger_missing")
         self.path = path
+        self.mode = mode
         with self.connection() as connection:
             connection.executescript(SCHEMA)
         with self.transaction() as audit:
@@ -122,7 +126,7 @@ class Ledger:
         with self.connection() as connection:
             connection.execute("BEGIN IMMEDIATE")
             with connection:
-                yield Audit(connection)
+                yield Audit(connection, self.mode)
 
     def stop(self):
         with self.transaction() as audit:

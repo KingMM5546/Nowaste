@@ -39,8 +39,10 @@ PROTECTED_EXACT = {
     "docs/ATTRIBUTION_POLICY.md",
     "docs/STUDIO_ORCHESTRATION.md",
     "docs/STUDIO_PILOT.md",
+    "docs/STUDIO_LIVE_PILOT.md",
     "tests/test_studio_plan.py",
     "tests/test_studio_pilot.py",
+    "tests/test_studio_live.py",
     "tools/dev_merge_guard.py",
     "tools/promotion_policy.py",
     "tools/check_attribution.py",
@@ -48,6 +50,8 @@ PROTECTED_EXACT = {
     "tools/studio_plan_schema.py",
     "tools/studio_pilot.py",
     "tools/studio_pilot_ledger.py",
+    "tools/studio_live.py",
+    "tools/studio_live_runtime.py",
     ".github/CODEOWNERS",
 }
 PROTECTED_PREFIXES = (".github/workflows/",)
@@ -240,6 +244,7 @@ def self_test() -> int:
     reject(files=["AGENTS.md"])
     reject(files=["tools/studio_plan.py"])
     reject(files=["tools/studio_pilot.py"])
+    reject(files=["tools/studio_live.py"])
     reject(runs={**good, "godot-validation.yml": []})
     reject(runs={**good, "promotion-policy.yml":
                  [{**run, "conclusion": "failure"}]})

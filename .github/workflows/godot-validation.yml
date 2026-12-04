@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libfontconfig1 fontconfig python3
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libfontconfig1 fontconfig python3 openssh-client
           ldconfig -p | grep -F 'libfontconfig.so.1'
 
       - name: Run studio dispatcher unit tests
@@ -35,6 +35,9 @@ jobs:
 
       - name: Run studio pilot regression tests
         run: python3 -B -m unittest discover -s tests -p test_studio_pilot.py -v
+
+      - name: Run studio live adapter tests
+        run: python3 -B -m unittest discover -s tests -p test_studio_live.py -v
 
       - name: Audit model provenance and Blender script syntax
         shell: bash
