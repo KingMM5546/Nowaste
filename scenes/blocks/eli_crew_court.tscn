@@ -1,0 +1,142 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/blocks/eli_entry_ramp.obj" id="1_ramp"]
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.419, 0.47, 0.475, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Mesh_CrewApron"]
+size = Vector3(12.8, 0.12, 17.45)
+material = SubResource("Concrete")
+
+[sub_resource type="BoxShape3D" id="BoxShape_1"]
+size = Vector3(12.8, 0.12, 17.45)
+
+[sub_resource type="StandardMaterial3D" id="DarkIron"]
+albedo_color = Color(0.091, 0.174, 0.212, 1)
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="Mesh_NorthReturn"]
+size = Vector3(0.71, 1.53, 0.33)
+material = SubResource("DarkIron")
+
+[sub_resource type="BoxShape3D" id="BoxShape_2"]
+size = Vector3(0.71, 1.53, 0.33)
+
+[sub_resource type="BoxMesh" id="Mesh_SouthReturn"]
+size = Vector3(0.71, 1.53, 0.33)
+material = SubResource("DarkIron")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexRamp"]
+points = PackedVector3Array(-10.79, 0.042, 23.64, -10.79, 0.042, 25.86, -9.52, 0, 23.64, -9.52, 0, 25.86, -10.79, -0.025, 23.64, -10.79, -0.025, 25.86, -9.52, -0.025, 23.64, -9.52, -0.025, 25.86)
+
+[sub_resource type="StandardMaterial3D" id="RoutePaint"]
+albedo_color = Color(0.571, 0.449, 0.269, 1)
+roughness = 0.91
+
+[sub_resource type="BoxMesh" id="Mesh_CrewQueueMark"]
+size = Vector3(0.28, 0.004, 1.92)
+material = SubResource("RoutePaint")
+
+[sub_resource type="BoxMesh" id="Mesh_UtilityBollardNorth"]
+size = Vector3(0.21, 0.76, 0.21)
+material = SubResource("DarkIron")
+
+[sub_resource type="BoxShape3D" id="BoxShape_3"]
+size = Vector3(0.21, 0.76, 0.21)
+
+[sub_resource type="BoxMesh" id="Mesh_UtilityBollardSouth"]
+size = Vector3(0.21, 0.76, 0.21)
+material = SubResource("DarkIron")
+
+[sub_resource type="BoxMesh" id="Mesh_NorthReflector"]
+size = Vector3(0.019, 0.11, 0.21)
+material = SubResource("RoutePaint")
+
+[sub_resource type="BoxMesh" id="Mesh_SouthReflector"]
+size = Vector3(0.019, 0.11, 0.21)
+material = SubResource("RoutePaint")
+
+[node name="EliCrewCourt" type="Node3D"]
+
+[node name="CrewApron" parent="." type="StaticBody3D"]
+position = Vector3(-15.5, -0.06, 28.225)
+
+[node name="Collider" parent="CrewApron" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("BoxShape_1")
+
+[node name="Mesh" parent="CrewApron" type="MeshInstance3D" groups=["day_concrete"]]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_CrewApron")
+cast_shadow = 0
+
+[node name="NorthReturn" parent="." type="StaticBody3D"]
+position = Vector3(-21.215, 0.715, 21.215)
+
+[node name="Collider" parent="NorthReturn" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("BoxShape_2")
+
+[node name="Mesh" parent="NorthReturn" type="MeshInstance3D"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_NorthReturn")
+
+[node name="SouthReturn" parent="." type="StaticBody3D"]
+position = Vector3(-21.215, 0.715, 34.805)
+
+[node name="Collider" parent="SouthReturn" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("BoxShape_2")
+
+[node name="Mesh" parent="SouthReturn" type="MeshInstance3D"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_SouthReturn")
+
+[node name="DoorRamp" parent="." type="StaticBody3D"]
+
+[node name="Collider" parent="DoorRamp" type="CollisionShape3D"]
+shape = SubResource("ConvexRamp")
+
+[node name="Mesh" parent="DoorRamp" type="MeshInstance3D"]
+mesh = ExtResource("1_ramp")
+material_override = SubResource("Concrete")
+cast_shadow = 0
+
+[node name="CrewQueueMark" parent="." type="MeshInstance3D"]
+position = Vector3(-9.32, 0.004, 24.75)
+mesh = SubResource("Mesh_CrewQueueMark")
+cast_shadow = 0
+
+[node name="UtilityBollardNorth" parent="." type="StaticBody3D"]
+position = Vector3(-9.425, 0.38, 23.135)
+
+[node name="Collider" parent="UtilityBollardNorth" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("BoxShape_3")
+
+[node name="Mesh" parent="UtilityBollardNorth" type="MeshInstance3D"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_UtilityBollardNorth")
+
+[node name="UtilityBollardSouth" parent="." type="StaticBody3D"]
+position = Vector3(-9.425, 0.38, 26.455)
+
+[node name="Collider" parent="UtilityBollardSouth" type="CollisionShape3D"]
+position = Vector3(0, 0, 0)
+shape = SubResource("BoxShape_3")
+
+[node name="Mesh" parent="UtilityBollardSouth" type="MeshInstance3D"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_UtilityBollardSouth")
+
+[node name="NorthReflector" parent="." type="MeshInstance3D"]
+position = Vector3(-9.3095, 0.645, 23.135)
+mesh = SubResource("Mesh_NorthReflector")
+cast_shadow = 0
+
+[node name="SouthReflector" parent="." type="MeshInstance3D"]
+position = Vector3(-9.3095, 0.645, 26.455)
+mesh = SubResource("Mesh_SouthReflector")
+cast_shadow = 0

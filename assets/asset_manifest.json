@@ -19,6 +19,24 @@
       "origin": "original",
       "godot_scene": "scenes/blocks/industrial_street.tscn",
       "notes": "NoWaste scene-native civic signage, enamel plaques, flush access lids and pavement markings. Original copy and procedural materials use Godot's bundled default font."
+    },
+    {
+      "path": "scenes/blocks/city_edge.tscn",
+      "origin": "original",
+      "godot_scene": "scenes/blocks/industrial_street.tscn",
+      "notes": "Original Godot-native authored city massing, road geometry and simple colliders. The HQ uses its separately registered Blender source and LODs."
+    },
+    {
+      "path": "scenes/blocks/eli_crew_court.tscn",
+      "origin": "original",
+      "godot_scene": "scenes/blocks/industrial_street.tscn",
+      "notes": "Original Godot-native crew forecourt, apron, bollards and closed returns. The existing Eli wrapper carries the original markers and interior collision."
+    },
+    {
+      "path": "scenes/blocks/eli_entry_ramp.obj",
+      "origin": "original",
+      "godot_scene": "scenes/blocks/eli_crew_court.tscn",
+      "notes": "Eight authored vertices for a 42 mm ramp whose convex shape matches the entrance grade."
     }
   ],
   "assets": [
