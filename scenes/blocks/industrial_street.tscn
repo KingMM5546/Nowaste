@@ -1,4 +1,4 @@
-[gd_scene load_steps=99 format=3]
+[gd_scene load_steps=100 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/landmarks/eli_operations_hub.tscn" id="9_eli"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/city_edge.tscn" id="10_city_edge"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/eli_crew_court.tscn" id="11_eli_court"]
+[ext_resource type="PackedScene" path="res://assets/models/eli_operations_hub_lod1.glb" id="12_eli_shadow"]
 
 [sub_resource type="StandardMaterial3D" id="mat_road"]
 albedo_color = Color(0.14902, 0.18824, 0.22353, 1)
@@ -779,6 +780,9 @@ shape = SubResource("Shape_second_shift_frontage")
 [node name="EliOperationsHub" parent="Architecture" instance=ExtResource("9_eli")]
 position = Vector3(-16.1, 0, 28)
 rotation = Vector3(0, 1.5707963, 0)
+
+[node name="ShadowProxy" parent="Architecture/EliOperationsHub" instance=ExtResource("12_eli_shadow")]
+visible = false
 
 [node name="CityEdge" parent="Architecture" instance=ExtResource("10_city_edge")]
 

@@ -39,10 +39,18 @@ func _run() -> void:
     _check_perimeter(space)
     _check_city_ground(space)
     _check_crown(space)
-    for model in [headquarters, hub.get_node("Distance")]:
+    for model in [headquarters, hub.get_node("Close"), hub.get_node("Distance")]:
         for node in model.find_children("*", "MeshInstance3D", true, false):
             var mesh := node as MeshInstance3D
-            _check(mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, str(mesh.name) + " remote shadow disabled")
+            _check(mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, str(mesh.name) + " visible mesh shadow disabled")
+
+    var proxy := hub.get_node("ShadowProxy") as Node3D
+    var shadow_parts := proxy.find_children("*", "MeshInstance3D", true, false)
+    _check(not shadow_parts.is_empty(), "workshop has an authored shadow proxy")
+    for node in shadow_parts:
+        var mesh := node as MeshInstance3D
+        _check(mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY,
+                str(mesh.name) + " proxy casts shadows only")
 
     var eye := player.get_node("Camera3D") as Camera3D
     player.set_physics_process(false)
@@ -113,6 +121,9 @@ func _lod(eye: Camera3D, asset: Node3D) -> void:
         await process_frame
         _check(distance.visible == expected[index] and detail.visible != expected[index],
                 "%s switches at %.1f m" % [asset.name, steps[index]])
+        if asset == hub:
+            var shadow_proxy := asset.get_node("ShadowProxy") as Node3D
+            _check(shadow_proxy.visible == detail.visible, "workshop proxy follows close LOD")
         _check(collision.collision_layer != 0 and asset.get_node("Markers/Entrance") != null,
                 "%s collision and markers survive LOD" % asset.name)
     print("CITY_LOD ", asset.name, " close/distance hysteresis at ", switch_distance - margin, " / ", switch_distance + margin, " m")
