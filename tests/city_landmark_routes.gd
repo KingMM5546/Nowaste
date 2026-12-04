@@ -39,6 +39,10 @@ func _run() -> void:
     _check_perimeter(space)
     _check_city_ground(space)
     _check_crown(space)
+    for model in [headquarters, hub.get_node("Distance")]:
+        for node in model.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            _check(mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, str(mesh.name) + " remote shadow disabled")
 
     var eye := player.get_node("Camera3D") as Camera3D
     player.set_physics_process(false)
