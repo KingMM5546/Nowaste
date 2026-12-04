@@ -37,6 +37,7 @@ func run(tree: SceneTree, scene: PackedScene) -> PackedStringArray:
 
 func _exercise() -> void:
     var buy := _hub.get_node("%Buy") as Button
+    var close := _hub.get_node("%Close") as Button
     var status := _hub.get_node("%Status") as Label
     var kit := _hub.get_node("%Kit") as Label
     var graphics := _hub.get_node("../GraphicsSettingsMenu/Overlay/GraphicsPanel") as Control
@@ -49,6 +50,9 @@ func _exercise() -> void:
         "real bench ray opens the priced panel with insufficient funds")
     _expect(_loop.buy_carry_harness() == Loop.PurchaseResult.INSUFFICIENT_CREDITS and _loop.credits == 0
         and _loop.carry_capacity() == 1, "unaffordable purchase leaves balance and capacity unchanged")
+    _tap(KEY_TAB)
+    _tap(KEY_RIGHT)
+    _expect(close.has_focus(), "unaffordable bench keeps keyboard focus inside the modal")
     _tap(KEY_F10)
     _expect(_tree.paused and not graphics.visible, "F10 cannot overlap the hub modal")
     _tap(KEY_ESCAPE)
@@ -80,6 +84,10 @@ func _exercise() -> void:
     await _stand(BENCH_PAD)
     _use(_station(_hub.bench_path))
     _expect(_tree.paused and not buy.disabled and buy.has_focus(), "affordable bench starts on the buy button")
+    _tap(KEY_TAB)
+    _expect(close.has_focus(), "Tab moves from buy to return")
+    _tap(KEY_TAB)
+    _expect(buy.has_focus(), "Tab wraps to buy without escaping")
     buy.pressed.emit()
     _expect(_loop.carry_capacity() == 2 and _loop.credits == 0 and not buy.visible and "Equipped" in status.text,
         "buy equips once, deducts exactly six, and immediately updates the panel")
@@ -89,6 +97,8 @@ func _exercise() -> void:
     await _stand(NOTEBOOK_PAD)
     _use(_station(_hub.notebook_path))
     _expect(_tree.paused and "Carry harness equipped" in kit.text, "notebook reflects the equipped kit")
+    _tap(KEY_TAB)
+    _expect(close.has_focus(), "notebook keeps keyboard focus on its only action")
     _tap(KEY_ESCAPE)
     if _tree.paused or _loop.carry_capacity() != 2:
         return

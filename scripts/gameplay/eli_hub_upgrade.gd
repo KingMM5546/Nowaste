@@ -43,10 +43,19 @@ func _make_station(marker: Marker3D, caption: String, page: Page) -> void:
 func _input(event: InputEvent) -> void:
     if not _overlay.visible or not event is InputEventKey or not event.pressed:
         return
-    if event.keycode == KEY_ESCAPE or event.keycode == KEY_F10:
-        get_viewport().set_input_as_handled()
-        if event.keycode == KEY_ESCAPE and not event.echo:
-            _dismiss()
+    match event.keycode:
+        KEY_ESCAPE, KEY_F10:
+            get_viewport().set_input_as_handled()
+            if event.keycode == KEY_ESCAPE and not event.echo:
+                _dismiss()
+        KEY_TAB, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN:
+            get_viewport().set_input_as_handled()
+            if event.echo:
+                return
+            if _buy.visible and not _buy.disabled and not _buy.has_focus():
+                _buy.grab_focus()
+            else:
+                _close.grab_focus()
 
 
 func _present(page: Page) -> void:

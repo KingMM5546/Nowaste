@@ -67,6 +67,10 @@ func _run() -> void:
     await _open_station(_hub.bench_path, "price")
     var buy := _hub.get_node("%Buy") as Button
     _check(buy.has_focus() and not buy.disabled and "6 credits" in buy.text, "bench shows the price and focuses Buy & equip")
+    _tap(KEY_TAB)
+    _check((_hub.get_node("%Close") as Button).has_focus(), "Tab moves to Return")
+    _tap(KEY_TAB)
+    _check(buy.has_focus(), "Tab wraps back to Buy & equip")
     _tap(KEY_F10)
     await _wait(12)
     _check(paused and not (main.get_node("GraphicsSettingsMenu/Overlay/GraphicsPanel") as Control).visible,
