@@ -1,4 +1,4 @@
-<!-- REQUIRED: New AI PR titles begin [Art], [Dev], [QA], [Design], [Producer],
+<!-- REQUIRED: New AI PR titles begin [Art], [Dev], [QA], [Design], [Project Manager],
 [Research], [Audio], [Cinematic], [Release], or [Security]. Personally
 performed Creative Director actions begin "* ". AI agents NEVER use "* ".
 See docs/ATTRIBUTION_POLICY.md. -->
@@ -11,7 +11,7 @@ See docs/ATTRIBUTION_POLICY.md. -->
 - [ ] Art / Blender
 - [ ] World / Godot
 - [ ] QA / Validation
-- [ ] Producer / Documentation
+- [ ] Project Management / Documentation
 - [ ] Other / non-studio change
 
 ## Changed files / systems, scope exclusions, and risks

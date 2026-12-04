@@ -6,8 +6,9 @@
 
 | Role | Primary tool | Actual deliverable |
 | --- | --- | --- |
-| Creative director | You + ChatGPT | Approvals, clear constraints, scored playtests, release decisions |
-| Game producer / design lead | ChatGPT | Bounded issue specs, milestones, risk reviews, economy model only when authorized |
+| Creative Director | Human owner | Creative direction, priorities, scored playtests, milestone and release decisions |
+| Co-Director | NoWaste ChatGPT project | Collaborative design, milestone proposals and acceptance criteria |
+| [Project Manager] | Codex | Technical planning, GitHub backlog, agent assignments, dependencies, integration readiness and consolidated Dev build handoff |
 | World/engine specialist | Codex in an isolated Git worktree + Godot | Real scenes/scripts, collision tests, logs and Windows captures |
 | 3D asset specialist | Codex + Blender 5.2 LTS | Editable blend source, exported GLB, asset manifest, dimensional and provenance report |
 | Visual concept specialist | ChatGPT image generation | ORIGINAL style/prop sheets for approval only; never a fake Godot screenshot |
@@ -40,7 +41,7 @@ No tool replaces creative-director judgment or the Godot renderer. Additional to
 
 ## Parallel-work coordination contract
 
-1. **One issue, one owner, one worktree per agent.** The producer records for each active task its owned paths, excluded paths, prerequisite merge SHA and whether it is source-only or changes the integrated world.
+1. **One issue, one owner, one worktree per agent.** The [Project Manager] records each active task's owned paths, excluded paths, prerequisite merge SHA and whether it is source-only or changes the integrated world.
 2. **Single writer for collision hotspots.** Only one agent at a time may edit `scenes/blocks/industrial_street.tscn`, the same asset/manifest section, a shared Godot UI scene or a specific CI/workflow file. Other agents may build non-conflicting source assets, review a pinned SHA, or produce diagnostic evidence in separate paths. Coordinate shared `assets/asset_manifest.json` changes explicitly.
 3. **QA pins the version under test.** QA can test Dev while other agents work on feature branches. Record the exact baseline SHA; do not silently compare the QA baseline against a newly merged scene. Recheck current Dev after the change merges.
 4. **Integrate serially, develop in parallel.** When branches are ready, merge them into `dev` one at a time, resynchronizing each following branch and rerunning all three exact-head PR checks. Freeze new merges temporarily if post-merge Dev validation fails; use [DEV_ROLLBACK.md](DEV_ROLLBACK.md) to fix or revert.
