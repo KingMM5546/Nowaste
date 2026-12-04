@@ -61,6 +61,7 @@ func _ready() -> void:
     _socket.add_child(_grip)
     _grip.hide()
     _update_wallet()
+    _message("Look at litter and press E to collect", 6.0)
 
 
 func _notification(what: int) -> void:
@@ -205,7 +206,7 @@ func _update_hint(hit: Dictionary) -> void:
     elif target is Litter and held == null:
         _hint.text = "E  Pick up " + target.display_name
     else:
-        _hint.text = "E  Interact"
+        _hint.text = ""
     _held_label.text = ("Holding " + held.display_name + "  ·  Q Drop") if held != null else ""
 
 

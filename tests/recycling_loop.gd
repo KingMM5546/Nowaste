@@ -1,50 +1,83 @@
 extends RefCounted
 
-const Demo := preload("res://scenes/gameplay/collection_playtest.tscn")
+const Harness := preload("res://scenes/gameplay/collection_playtest.tscn")
 const Loop := preload("res://scripts/gameplay/collection_loop.gd")
 const Litter := preload("res://scripts/gameplay/recyclable_litter.gd")
 const Processor := preload("res://scripts/gameplay/reclaim_processor.gd")
 
 var failures := PackedStringArray()
 var _tree: SceneTree
-var _demo: Node3D
+var _scene: Node3D
 var _loop: Loop
 var _player: CharacterBody3D
 var _eye: Camera3D
 
 
-func run(tree: SceneTree) -> PackedStringArray:
+func run(tree: SceneTree, main: Node3D) -> PackedStringArray:
     _tree = tree
-    _demo = Demo.instantiate()
-    _loop = _demo.get_node("CollectionLoop")
-    var positions := _loop.spawn_points
-    positions.append(positions[0]) # Occupied by the first asset.
-    positions.append(positions[0] + Vector3.UP * 2.0) # No floor within the placement probe's range.
-    var obstructed := Vector3(-7.1, 0.0, -31.7)
-    positions.append(obstructed)
-    var obstacle := _wall(obstructed + Vector3.UP * 0.42, Vector3(0.6, 0.84, 0.6))
-    _loop.spawn_points = positions
-    _tree.root.add_child(_demo)
-    _player = _demo.get_node("Street/FirstStreet/Player")
-    _eye = _player.get_node("Camera3D")
+    _bind(main, main)
     await _ticks(12)
-    obstacle.queue_free()
-    var sequence := Loop.spawn_order(93, positions.size())
-    _expect(sequence == Loop.spawn_order(93, positions.size()), "seeded rotation is repeatable")
-    _expect(sequence != Loop.spawn_order(94, positions.size()), "changing the seed changes rotation")
+    _verify_single_loop()
     var kinds := {}
     for item in _loop.spawned:
         kinds[item.kind] = true
-    print("Recycling fixture placed ", _loop.spawned.map(func(item: Litter) -> int: return item.item_id))
+        _expect(absf(item.global_position.x) > 4.5 and absf(item.global_position.x) < 9.1
+            and absf(item.global_position.z) < 42.0 and absf(item.global_position.z) > 2.0,
+            item.display_name + " starts on a playable sidewalk clear of the crossing")
     _expect(_loop.spawned.size() == 6 and kinds.size() == 6,
-        "all six assets exist and occupied, unsupported, and walled-in positions were rejected")
+        "main scene has six unique original wrappers")
     if _loop.spawned.size() == 6:
         await _exercise()
-    _demo.queue_free()
+    main.queue_free()
     await _tree.process_frame
+    await _verify_harness()
     if failures.is_empty():
-        print("NOWASTE_RECYCLING_OK: six seeded assets reachable from the sidewalk, reach, occlusion, anchored carry, blocked/physical drop, empty/busy intake, three payouts, reset, no duplicate credits")
+        print("NOWASTE_RECYCLING_OK: main and harness each have one loop, six reachable main placements, reach, occlusion, carry/drop, empty/busy intake, three payouts, and reset integrity")
     return failures
+
+
+func _bind(scene: Node3D, main: Node3D) -> void:
+    _scene = scene
+    _loop = main.get_node("CollectionLoop")
+    _player = main.get_node("FirstStreet/Player")
+    _eye = _player.get_node("Camera3D")
+
+
+func _verify_single_loop() -> void:
+    var nodes := _scene.find_children("*", "", true, false)
+    _expect(nodes.filter(func(node: Node) -> bool: return node.get_script() == Loop).size() == 1,
+        "scene owns exactly one collection input handler")
+    _expect(nodes.filter(func(node: Node) -> bool: return node.get_script() == Processor).size() == 1,
+        "scene owns exactly one processor")
+    _expect(_scene.find_children("Hud", "CanvasLayer", true, false).size() == 1,
+        "scene has exactly one collection HUD")
+    _expect(_eye.has_node("CollectionGripSocket") and _loop.get_node(_loop.intake_path) == _loop.processor.get_parent(),
+        "grip and processor bind to the live camera and intake")
+
+
+func _verify_harness() -> void:
+    var fixture := Harness.instantiate()
+    var positions: PackedVector3Array = fixture.fixture_points
+    positions.append(positions[0]) # Occupied by the first asset.
+    positions.append(positions[0] + Vector3.UP * 2.0) # No support within probe range.
+    var obstructed := Vector3(-7.1, 0.0, -31.7)
+    positions.append(obstructed)
+    fixture.fixture_points = positions
+    _bind(fixture, fixture.get_node("Street"))
+    _wall(obstructed + Vector3.UP * 0.42, Vector3(0.6, 0.84, 0.6))
+    _tree.root.add_child(fixture)
+    await _ticks(12)
+    _verify_single_loop()
+    var sequence := Loop.spawn_order(93, positions.size())
+    _expect(sequence == Loop.spawn_order(93, positions.size()), "seeded rotation is repeatable")
+    _expect(sequence != Loop.spawn_order(94, positions.size()), "changing the seed changes rotation")
+    var expected_slots := [0, 1, 2, 3, 4, 5]
+    var placed := _loop.spawned.map(func(item: Litter) -> int: return item.item_id)
+    _expect(placed == expected_slots, "harness rejects occupied, unsupported, and walled-in positions")
+    _expect(absf(_player.global_position.z + 25.0) < 0.1, "harness preserves the near-recycler start")
+    print("NOWASTE_RECYCLING_HARNESS: valid spawn IDs ", placed)
+    fixture.queue_free()
+    await _tree.process_frame
 
 
 func _exercise() -> void:
@@ -52,7 +85,7 @@ func _exercise() -> void:
         await _near(item)
         _eye.look_at(_item_point(item))
         _expect(_loop._aim(_loop.reach).get("collider") == item,
-            item.display_name + " is reachable from the west sidewalk")
+            item.display_name + " is reachable from its sidewalk")
         _expect((_player.collision_mask & item.collision_layer) == 0,
             item.display_name + " does not block the player's walking lane")
 
@@ -131,6 +164,9 @@ func _exercise() -> void:
     _expect(not is_instance_valid(third) and _loop.credits == total, "third original asset completes the loop")
     for attempt in 3:
         _use(intake_point)
+    var fourth := _loop.spawned[3]
+    await _near(fourth)
+    _use(_item_point(fourth))
     var reset := InputEventKey.new()
     reset.keycode = KEY_R
     reset.pressed = true
@@ -139,10 +175,12 @@ func _exercise() -> void:
     await _ticks(2)
     _expect(_player.global_position.z > 35.0 and _loop.credits == total and _loop._paid_ids.size() == 3,
         "repeat inputs and player reset neither duplicate credits nor restore consumed items")
+    _expect(_loop.held == fourth and _loop.spawned.filter(func(item: Variant) -> bool: return is_instance_valid(item)).size() == 3,
+        "reset keeps the held item and the original number of remaining items")
 
 
 func _near(item: Node3D) -> void:
-    await _stand(Vector3(-6.2, 0.04, item.global_position.z))
+    await _stand(Vector3(signf(item.global_position.x) * 6.2, 0.04, item.global_position.z))
 
 
 func _stand(location: Vector3) -> void:
@@ -164,7 +202,7 @@ func _wall(location: Vector3, size: Vector3) -> StaticBody3D:
     shape.shape = box
     wall.add_child(shape)
     wall.position = location
-    _demo.add_child(wall)
+    _scene.add_child(wall)
     return wall
 
 

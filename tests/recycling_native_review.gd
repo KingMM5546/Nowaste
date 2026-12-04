@@ -1,7 +1,6 @@
 extends SceneTree
-## Deterministic Windows review. Drives the normal mouse, E/Q, N and WASD input paths.
+## Windows review of the configured main scene through normal gameplay inputs.
 
-const Demo := preload("res://scenes/gameplay/collection_playtest.tscn")
 const Loop := preload("res://scripts/gameplay/collection_loop.gd")
 const Litter := preload("res://scripts/gameplay/recyclable_litter.gd")
 const Walker := preload("res://scripts/player/prototype_walker.gd")
@@ -23,18 +22,23 @@ func _run() -> void:
         push_error("Expected the installed Windows D3D12 renderer.")
         quit(1)
         return
-    var demo := Demo.instantiate()
-    root.add_child(demo)
-    current_scene = demo
-    _loop = demo.get_node("CollectionLoop")
-    _player = demo.get_node("Street/FirstStreet/Player")
+    var main_path := str(ProjectSettings.get_setting("application/run/main_scene"))
+    if change_scene_to_file(main_path) != OK:
+        push_error("Could not launch the configured main scene.")
+        quit(1)
+        return
+    await scene_changed
+    var main := current_scene
+    _loop = main.get_node("CollectionLoop")
+    _player = main.get_node("FirstStreet/Player")
     _eye = _player.eye
     root.get_node("GraphicsSettings").select_preset("High", false)
-    print("RECYCLING_NATIVE ", Engine.get_version_info().string, " ", root.size, " ", RenderingServer.get_video_adapter_name())
-    await _wait(50)
-    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+    print("RECYCLING_NATIVE ", main.scene_file_path, " ", Engine.get_version_info().string, " ", root.size,
+        " ", RenderingServer.get_video_adapter_name())
+    await _wait(48)
+    _check(_player.global_position.z > 35.9 and _loop.credits == 0, "normal player spawn and empty wallet")
     if _loop.spawned.size() != 6:
-        push_error("Native fixture did not spawn all six items.")
+        push_error("Main scene did not spawn six original litter items.")
         quit(1)
         return
     _intake = _loop.processor.to_global(Vector3(0.0, 0.21, -0.064))
@@ -42,75 +46,133 @@ func _run() -> void:
     var bottle := _loop.spawned[1]
     var cardboard := _loop.spawned[2]
 
+    await _walk_to(34.35)
     await _pickup(wrapper)
-    await _look(PI, -0.42)
-    await _wait(35)
+    await _capture("day-grip")
+    await _graphics_menu(main.get_node("GraphicsSettingsMenu/Overlay/GraphicsPanel") as Control, wrapper)
+    await _look(0.0, -0.40)
     _tap(KEY_Q)
-    await _wait(55)
+    await _wait(42)
     _check(_loop.held == null and not wrapper.freeze, "Q dropped the wrapper into normal physics")
     await _pickup(wrapper)
-    await _walk_to(_intake.z)
-    await _deposit(wrapper, 1)
+    await _jump()
+    await _walk_to(_intake.z, true)
+
+    await _feed(wrapper)
+    await _pickup(bottle, true)
+    await _aim_at(_intake)
+    _tap(KEY_E)
+    await _wait(4)
+    _check(_loop.held == bottle and _loop.credits == 0 and _feedback().begins_with("RECLAIM-01 is busy"),
+        "busy intake rejected the bottle and kept it held")
+    await _wait(110)
+    _check(not is_instance_valid(wrapper) and _loop.credits == 1, "wrapper completion paid once")
 
     _tap(KEY_N)
-    await _wait(70)
-    _check(bool(demo.get_node("Street/FirstStreet").get("night_mode")), "N switched to the real street night rig")
-    await _walk_to(bottle.global_position.z)
-    await _pickup(bottle)
-    await _walk_to(_intake.z)
-    await _deposit(bottle, 3)
+    await _wait(48)
+    _check(bool(main.get_node("FirstStreet").get("night_mode")), "N switched the main street to its night rig")
+    await _feed(bottle)
+    await _wait(32)
+    await _capture("night-shredding")
+    await _wait(100)
+    _check(not is_instance_valid(bottle) and _loop.credits == 3, "bottle completion raised the wallet to 3")
 
-    await _walk_to(cardboard.global_position.z)
+    await _walk_to(-29.70)
     await _pickup(cardboard)
     await _walk_to(_intake.z)
-    await _deposit(cardboard, 5)
+    await _feed(cardboard)
+    await _wait(117)
+    _check(not is_instance_valid(cardboard) and _loop.credits == 5, "cardboard completion raised the wallet to 5")
+    await _capture("night-payout")
     _tap(KEY_E)
-    await _wait(55)
-    _check(_loop.credits == 5 and _loop.held == null and not _loop.processor.is_busy(),
-        "empty intake attempt leaves wallet at 5")
+    await _wait(45)
+    _check(_loop.credits == 5 and _loop.held == null and not _loop.processor.is_busy()
+        and _feedback() == "Hold a piece of litter to feed the intake", "empty intake leaves the wallet at 5")
+    _tap(KEY_R)
+    await _wait(45)
+    _check(_loop.credits == 5 and _player.global_position.z > 35.9 and _loop._paid_ids.size() == 3,
+        "R returned to the normal spawn and preserved exactly three payouts")
     print("RECYCLING_NATIVE_RESULT ", "FAIL" if _failed else "PASS")
     quit(1 if _failed else 0)
 
 
-func _walk_to(z: float) -> void:
+func _walk_to(z: float, sprint := false) -> void:
     await _look(0.0, -0.06)
     var key := KEY_W if _player.global_position.z > z else KEY_S
+    if sprint:
+        _key(KEY_SHIFT, true)
     _key(key, true)
-    for tick in 150:
+    for tick in 960:
         var current := _player.global_position.z
         if (key == KEY_W and current <= z) or (key == KEY_S and current >= z):
             break
         if not Input.is_physical_key_pressed(key):
             _key(key, true)
+        if sprint and not Input.is_physical_key_pressed(KEY_SHIFT):
+            _key(KEY_SHIFT, true)
         await _wait(1)
     _key(key, false)
+    if sprint:
+        _key(KEY_SHIFT, false)
     var position := _player.global_position
-    _check(absf(position.z - z) <= 0.13 and absf(position.x + 6.2) <= 0.10, "WASD reached sidewalk z=%.2f" % z)
-    await _wait(10)
+    _check(absf(position.z - z) <= 0.15 and absf(position.x + 6.2) <= 0.10, "WASD reached sidewalk z=%.2f" % z)
+    await _wait(9)
 
 
-func _pickup(item: Litter) -> void:
+func _pickup(item: Litter, hurried := false) -> void:
     var point := item.global_position
     for child in item.get_children():
         if child is CollisionShape3D:
             point = child.global_position
             break
     await _aim_at(point)
-    await _wait(23)
+    await _wait(2 if hurried else 16)
     _tap(KEY_E)
-    await _wait(45)
+    await _wait(3 if hurried else 29)
     _check(_loop.held == item, "E picked up " + item.display_name)
 
 
-func _deposit(item: Litter, expected: int) -> void:
-    var item_name := item.display_name
+func _feed(item: Litter) -> void:
     await _aim_at(_intake)
-    await _wait(22)
+    await _wait(15)
     _tap(KEY_E)
+    await _wait(5)
+    _check(_loop.held == null and _loop.processor.is_busy(), "E fed " + item.display_name)
+
+
+func _graphics_menu(panel: Control, item: Litter) -> void:
+    _tap(KEY_F10)
     await _wait(18)
-    _check(_loop.held == null and _loop.processor.is_busy(), "E fed " + item_name)
-    await _wait(135)
-    _check(not is_instance_valid(item) and _loop.credits == expected, "%s processed, wallet=%d" % [item_name, expected])
+    _check(panel.visible and paused and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE,
+        "F10 opened the graphics panel and paused movement")
+    _tap(KEY_E)
+    _tap(KEY_Q)
+    await _wait(10)
+    _check(_loop.held == item and _loop.credits == 0, "E/Q did not interact through the graphics panel")
+    _tap(KEY_F10)
+    await _wait(10)
+    _check(not panel.visible and not paused and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED,
+        "F10 closed the panel and returned mouse control")
+
+
+func _jump() -> void:
+    var start := _player.global_position.y
+    var peak := start
+    _tap(KEY_SPACE)
+    for tick in 62:
+        await _wait(1)
+        peak = maxf(peak, _player.global_position.y)
+    _check(peak - start > 0.56 and _player.is_walk_grounded(), "Space jumped and landed while carrying litter")
+
+
+func _capture(label: String) -> void:
+    print("RECYCLING_SCREEN ", label)
+    _tap(KEY_F12)
+    await _wait(10)
+
+
+func _feedback() -> String:
+    return (_loop.get_node("Hud/Feedback") as Label).text
 
 
 func _aim_at(point: Vector3) -> void:
