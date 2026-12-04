@@ -1,0 +1,125 @@
+[Dev] Issue #107 Windows verification
+Dev baseline 82eb15dc1a311d1498dc070dde5383eb9ff30aa7
+Recorded runtime f668e908d0312dbc00486e297f7b76effd0a4497
+Godot 4.7.2.stable.official.ed1daf0bf
+
+First clean import exited 0 with no detected engine or script errors.
+godot --headless --path . --import
+godot --headless --path . --fixed-fps 60 --script res://tests/<name>.gd
+smoke
+NOWASTE_RECYCLING_OK: main and harness each have one loop, six reachable main placements, carry/drop, stable ready/processing/completed states, six unique payouts, and reset integrity
+NOWASTE_ELI_UPGRADE_OK: real station rays, exact funds, duplicate guard, menu focus, notebook, dual grips, full/drop/busy/reset, four unique payouts
+NOWASTE_SMOKE_OK: configured main, recycling, harness and Eli upgrade
+blockout_routes
+NOWASTE_RECLAIM_OK: 122 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12606, -0.119612, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+graphics_settings
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+first_street_daylight
+DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting switches cleanly
+city_landmark_routes
+CITY_ROUTE_OK: grounded hub routes and four stations in both phases; closed city perimeter; HQ ground, crown and collision; both native LOD transitions
+carry_harness_route
+HARNESS_COMPARISON trial=1 gain=46.58%
+HARNESS_COMPARISON trial=2 gain=46.58%
+NOWASTE_HARNESS_BENCHMARK_OK
+
+Continuous normal main scene and unedited F12 captures
+godot --path . --resolution 1920x1080 --write-movie feedback.avi --fixed-fps 30 --script res://tests/recycling_native_review.gd
+Temporary [display] viewport_width and window_width_override 1920; viewport_height and window_height_override 1080. Movie Maker timing is capture timing.
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+RECYCLING_NATIVE res://scenes/main.tscn 4.7.2-stable (official) (1920, 1080) Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.80s PASS normal player spawn and empty wallet
+RECYCLING_INPUT t=1.47s PASS WASD reached sidewalk z=34.35
+RECYCLING_INPUT t=2.70s PASS E picked up Food wrapper
+RECYCLING_SCREEN day-grip
+NOWASTE_CAPTURE_SAVED: nowaste_day_10432.png
+RECYCLING_INPUT t=3.17s PASS F10 opened the graphics panel and paused movement
+RECYCLING_INPUT t=3.33s PASS E/Q did not interact through the graphics panel
+RECYCLING_INPUT t=3.50s PASS F10 closed the panel and returned mouse control
+RECYCLING_INPUT t=4.53s PASS Q dropped the wrapper into normal physics
+RECYCLING_INPUT t=5.62s PASS E picked up Food wrapper
+RECYCLING_INPUT t=6.65s PASS Space jumped and landed while carrying litter
+RECYCLING_INPUT t=15.78s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=16.27s PASS cabinet initially reads READY
+RECYCLING_SCREEN day-ready
+NOWASTE_CAPTURE_SAVED: nowaste_day_32285.png
+RECYCLING_INPUT t=17.10s PASS E fed Food wrapper
+RECYCLING_INPUT t=17.20s PASS repeat E with empty hands preserves the cabinet and shredding cue
+RECYCLING_SCREEN day-processing-repeat
+NOWASTE_CAPTURE_SAVED: nowaste_day_33992.png
+RECYCLING_INPUT t=17.78s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=18.18s PASS repeat E with a second item keeps the shredding cue and bottle
+RECYCLING_INPUT t=20.02s PASS wrapper completion shows its cabinet state and one-credit wallet flash
+RECYCLING_SCREEN day-completed
+NOWASTE_CAPTURE_SAVED: nowaste_day_38548.png
+RECYCLING_INPUT t=20.98s PASS N switched the main street to its night rig
+RECYCLING_INPUT t=21.65s PASS E fed Plastic bottle
+RECYCLING_INPUT t=22.12s PASS night processing stays readable after repeat E
+RECYCLING_SCREEN night-shredding
+NOWASTE_CAPTURE_SAVED: nowaste_night_42226.png
+RECYCLING_INPUT t=23.95s PASS bottle completion raised the wallet to 3
+RECYCLING_INPUT t=24.43s PASS WASD reached sidewalk z=-29.70
+RECYCLING_INPUT t=25.67s PASS E picked up Cardboard
+RECYCLING_INPUT t=26.17s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=26.98s PASS E fed Cardboard
+RECYCLING_INPUT t=28.93s PASS cardboard completion raised the wallet to 5
+RECYCLING_INPUT t=28.93s PASS night payout is distinct and matches the deposited item
+RECYCLING_SCREEN night-payout
+NOWASTE_CAPTURE_SAVED: nowaste_night_57317.png
+RECYCLING_INPUT t=29.20s PASS repeat input preserves completed feedback
+RECYCLING_INPUT t=31.40s PASS cabinet returns to READY after completion
+RECYCLING_INPUT t=32.15s PASS empty intake leaves the wallet at 5
+RECYCLING_INPUT t=32.90s PASS R returned to the normal spawn and preserved exactly three payouts
+RECYCLING_NATIVE_RESULT PASS
+988 frames at 30 FPS (movie length: 00:00:32:28), recorded in 00:01:03 (50% of real-time speed).
+CPU render time: 1.66 seconds (average: 1.68 ms/frame)
+GPU render time: 17.03 seconds (average: 17.24 ms/frame)
+Encoding time: 22.10 seconds (average: 22.37 ms/frame)
+
+Encoded video check
+{
+    "streams": [
+        {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1",
+            "duration": "32.933333",
+            "nb_frames": "988"
+        }
+    ]
+}
+
+Native six-item run with real earned Carry Harness purchase
+godot --path . --resolution 1920x1080 --script res://tests/eli_upgrade_native.gd -- --all-litter
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+ELI_NATIVE res://scenes/main.tscn 4.7.2-stable (official) (1920, 1080) Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.70s PASS normal spawn with starter gloves and empty wallet
+RECYCLING_INPUT t=12.40s PASS E fed Food wrapper
+RECYCLING_INPUT t=14.10s PASS earned 1 credit from the wrapper
+RECYCLING_INPUT t=15.85s PASS E fed Plastic bottle
+RECYCLING_INPUT t=17.55s PASS earned 2 credits from the bottle
+RECYCLING_INPUT t=29.30s PASS E fed Refuse bag
+RECYCLING_INPUT t=31.00s PASS earned 7 total credits in play
+RECYCLING_INPUT t=46.13s PASS bench shows the price and focuses Buy & equip
+RECYCLING_INPUT t=46.13s PASS Tab moves to Return
+RECYCLING_INPUT t=46.13s PASS Tab wraps back to Buy & equip
+RECYCLING_INPUT t=46.33s PASS F10 cannot open a second modal over the bench
+RECYCLING_INPUT t=46.93s PASS Enter spent exactly six credits and equipped the harness
+RECYCLING_INPUT t=47.52s PASS Esc restored mouse capture and movement
+RECYCLING_INPUT t=50.88s PASS E opens the notebook view
+RECYCLING_INPUT t=51.38s PASS notebook shows the equipped kit and next milestone
+RECYCLING_INPUT t=77.72s PASS two original items now travel together on the equipped harness
+RECYCLING_INPUT t=79.93s PASS busy feed preserves the second item
+RECYCLING_INPUT t=81.53s PASS scrap settled at 6 credits
+RECYCLING_INPUT t=82.20s PASS E fed Cardboard
+RECYCLING_INPUT t=84.02s PASS two distinct payouts finished the upgraded trip at 8 credits
+RECYCLING_INPUT t=103.87s PASS E fed Crushed can
+RECYCLING_INPUT t=103.98s PASS sixth item preserves the active processing cue
+NOWASTE_ELI_NATIVE_PASS
