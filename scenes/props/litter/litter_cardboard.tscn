@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/litter/litter_cardboard.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_footprint"]
+size = Vector3(0.248, 0.018, 0.16)
+
+[node name="LitterCardboard" type="Node3D"]
+metadata/center_of_mass_m = Vector3(-0.008, 0.01, 0)
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="PickupCollider" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Footprint" type="CollisionShape3D" parent="PickupCollider"]
+position = Vector3(-0.007, 0.009, -0.003)
+shape = SubResource("Shape_footprint")
+
+[node name="PickupAnchor" type="Marker3D" parent="."]
+position = Vector3(0.066, 0.018, 0.031)
+
+[node name="GripAnchor" type="Marker3D" parent="."]
+position = Vector3(0.066, 0.018, 0.031)
