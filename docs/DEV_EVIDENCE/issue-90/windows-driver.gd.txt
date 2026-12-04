@@ -1,0 +1,126 @@
+extends SceneTree
+## Native gameplay evidence for issue #90. Adds one temporary 25 cm fixture to the live street.
+
+const Walker := preload("res://scripts/player/prototype_walker.gd")
+var _player: Walker
+var _eye: Camera3D
+var _street: Node3D
+var _failed := false
+
+
+func _initialize() -> void:
+    _run.call_deferred()
+
+
+func _run() -> void:
+    if DisplayServer.get_name() != "Windows" or RenderingServer.get_current_rendering_driver_name() != "d3d12" or root.size != Vector2i(1920, 1080):
+        push_error("Expected Windows D3D12 at 1920x1080.")
+        quit(1)
+        return
+    var main := (load("res://scenes/main.tscn") as PackedScene).instantiate()
+    root.add_child(main)
+    current_scene = main
+    _street = main.get_node("FirstStreet")
+    _player = _street.get_node("Player") as Walker
+    _eye = _player.get_node("Camera3D")
+    root.get_node("GraphicsSettings").select_preset("High", false)
+    _add_test_curb()
+    _player.global_position = Vector3(0, 0.03, 20.2)
+    _player.rotation.y = 0.0
+    _player.velocity = Vector3.ZERO
+    _eye.rotation.x = -0.13
+    print("LOCOMOTION_RENDER ", RenderingServer.get_video_adapter_name(), " ", Engine.get_version_info().string, " ", root.size, " collision_overlay=", debug_collisions_hint)
+    await _ticks(75)
+    await _walk(KEY_W, 13.5, "day over curb")
+    await _walk(KEY_S, 20.2, "day back over curb")
+    await _ticks(55)
+    await _jump("day")
+    _tap(KEY_N)
+    await _ticks(45)
+    await _walk(KEY_W, 13.5, "night over curb")
+    await _walk(KEY_S, 20.2, "night back over curb")
+    await _ticks(55)
+    await _jump("night")
+    await _ticks(45)
+    print("LOCOMOTION_RENDER_RESULT ", "FAIL" if _failed else "PASS")
+    quit(1 if _failed else 0)
+
+
+func _add_test_curb() -> void:
+    var body := StaticBody3D.new()
+    body.name = "TemporaryTestCurb25cm"
+    body.position = Vector3(0, 0.125, 16.9)
+    var collider := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(3.4, 0.25, 1.50)
+    collider.shape = shape
+    body.add_child(collider)
+    var instance := MeshInstance3D.new()
+    var mesh := BoxMesh.new()
+    mesh.size = shape.size
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color("#cea26e")
+    mesh.material = material
+    instance.mesh = mesh
+    body.add_child(instance)
+    _street.add_child(body)
+
+
+func _walk(key: Key, goal: float, label: String) -> void:
+    var start := _player.global_position
+    var rise := 0.0
+    var unsupported := 0
+    _key(key, true)
+    for tick in range(125):
+        await physics_frame
+        if not Input.is_physical_key_pressed(key):
+            _key(key, true)
+        rise = maxf(rise, _player.global_position.y - start.y)
+        unsupported += int(not _player.is_walk_grounded())
+        var z := _player.global_position.z
+        if (key == KEY_W and z <= goal) or (key == KEY_S and z >= goal):
+            break
+    _key(key, false)
+    var end := _player.global_position
+    var passed := absf(end.z - goal) <= 0.14 and rise >= 0.22 and unsupported == 0 and _player.is_on_floor()
+    _failed = _failed or not passed
+    print("LOCOMOTION_WALK ", label, " pass=", passed, " rise_m=", snappedf(rise, 0.001), " unsupported=", unsupported, " start=", start, " stop=", end)
+    await _ticks(12)
+
+
+func _jump(label: String) -> void:
+    var rest_y := _eye.position.y
+    var start := _player.global_position.y
+    var max_y := start
+    var air := 0
+    var dip := 0.0
+    _tap(KEY_SPACE)
+    for tick in range(82):
+        await physics_frame
+        max_y = maxf(max_y, _player.global_position.y)
+        air += int(not _player.is_on_floor())
+        dip = maxf(dip, rest_y - _eye.position.y)
+    var residual := _eye.position.y - rest_y
+    var passed := max_y - start > 0.59 and max_y - start < 0.67 and air >= 28 and air <= 33
+    passed = passed and dip >= 0.010 and dip <= 0.0241 and absf(residual) < 0.00025
+    _failed = _failed or not passed
+    print("LOCOMOTION_JUMP ", label, " pass=", passed, " apex_m=", snappedf(max_y - start, 0.001), " airborne_ticks=", air, " dip_m=", snappedf(dip, 0.0001), " residual_m=", snappedf(residual, 0.00001))
+
+
+func _ticks(count: int) -> void:
+    for tick in count:
+        await physics_frame
+
+
+func _tap(code: Key) -> void:
+    _key(code, true)
+    _key(code, false)
+
+
+func _key(code: Key, pressed: bool) -> void:
+    var event := InputEventKey.new()
+    event.keycode = code
+    event.physical_keycode = code
+    event.pressed = pressed
+    Input.parse_input_event(event)
+    Input.flush_buffered_events()
