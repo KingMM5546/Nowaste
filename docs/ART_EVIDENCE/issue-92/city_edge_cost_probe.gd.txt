@@ -1,0 +1,40 @@
+extends "res://tools/godot/city_shadow_review.gd"
+## Adjacent day and night samples isolate skyline-only visibility at the recycler.
+
+func _run() -> void:
+    var args := OS.get_cmdline_user_args()
+    if args.size() != 3 or DisplayServer.get_name() != "Windows" or root.size != SIZE or RenderingServer.get_current_rendering_method() != "forward_plus":
+        push_error("Expected Windows Forward+ at 1920 × 1080 with -- EXACT_SHA visible|hidden INDEX")
+        quit(2)
+        return
+    var main := MAIN.instantiate()
+    root.add_child(main)
+    current_scene = main
+    street = main.get_node("FirstStreet")
+    var player := street.get_node("Player") as CharacterBody3D
+    player.set_physics_process(false)
+    eye = player.get_node("Camera3D")
+    graphics = root.get_node("GraphicsSettings")
+    var skyline := street.get_node("Architecture/CityEdge") as Node3D
+    DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+    Engine.max_fps = 0
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    viewport_rid = root.get_viewport_rid()
+    RenderingServer.viewport_set_measure_render_time(viewport_rid, true)
+    graphics.call("select_preset", "Performance", false)
+    var show_skyline := args[1] == "visible"
+    var index := int(args[2])
+    skyline.visible = show_skyline
+    print("CITY_EDGE_RUN ", JSON.stringify({"sha":args[0],"preset":"Performance","index":index}))
+    for phase: bool in [false, true]:
+        _night(phase)
+        for view: String in ["recycler-2m", "recycler-6m"]:
+            _pose(view)
+            await _warm()
+            var record := await _sample(2000000)
+            record["view"] = view
+            record["skyline"] = show_skyline
+            record["phase"] = "night" if phase else "day"
+            record["index"] = index
+            print("CITY_EDGE_METRIC ", JSON.stringify(record))
+    _finish()

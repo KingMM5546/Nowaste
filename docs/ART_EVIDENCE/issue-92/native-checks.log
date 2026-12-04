@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_RECYCLING_OK: six seeded assets reachable from the sidewalk, reach, occlusion, anchored carry, blocked/physical drop, empty/busy intake, three payouts, reset, no duplicate credits
+NOWASTE_SMOKE_OK: main scene and recycling gameplay fixture
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB north entry: PASS stop=(-9.450442, -0.119122, -31.6) lowest_y=-0.119 grounded=true wall_contacts=[]
+NOWASTE_CURB behind cabinet: PASS stop=(-9.455427, -0.066645, -24.35896) lowest_y=-0.119 grounded=true wall_contacts=[]
+NOWASTE_CURB south curb return: PASS stop=(-6.214833, -0.019129, -24.35896) lowest_y=-0.067 grounded=true wall_contacts=[]
+NOWASTE_CURB reverse down curb: PASS stop=(-9.464966, -0.068709, -24.35896) lowest_y=-0.068 grounded=true wall_contacts=[]
+NOWASTE_CURB repeat curb return: PASS stop=(-6.141644, -0.019129, -24.35896) lowest_y=-0.069 grounded=true wall_contacts=[]
+NOWASTE_CURB sidewalk loop closed: PASS stop=(-6.141644, -0.019129, -31.60902) lowest_y=-0.019 grounded=true wall_contacts=[]
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_STEP curb=0.10 angle=-0 sprint=false pass=true outbound={ "reached": true, "stop": (2.497211, -0.019129, 70.0), "peak": 0.086, "low": -0.02, "air_ticks": 0, "max_speed": 5.01 } inbound={ "reached": true, "stop": (-1.202137, -0.019129, 70.0), "peak": 0.085, "low": -0.02, "air_ticks": 0, "max_speed": 5.0 }
+NOWASTE_STEP curb=0.20 angle=-0 sprint=false pass=true outbound={ "reached": true, "stop": (2.495249, -0.019129, 70.0), "peak": 0.185, "low": -0.019, "air_ticks": 0, "max_speed": 5.01 } inbound={ "reached": true, "stop": (-1.204846, -0.019129, 70.0), "peak": 0.185, "low": -0.019, "air_ticks": 0, "max_speed": 5.03 }
+NOWASTE_STEP curb=0.25 angle=-0 sprint=false pass=true outbound={ "reached": true, "stop": (2.494381, -0.019129, 70.0), "peak": 0.235, "low": -0.019, "air_ticks": 0, "max_speed": 5.01 } inbound={ "reached": true, "stop": (-1.207469, -0.019129, 70.0), "peak": 0.235, "low": -0.019, "air_ticks": 0, "max_speed": 5.04 }
+NOWASTE_STEP curb=0.25 angle=52 sprint=false pass=true outbound={ "reached": true, "stop": (2.453495, -0.019129, 74.60774), "peak": 0.232, "low": -0.019, "air_ticks": 0, "max_speed": 5.03 } inbound={ "reached": true, "stop": (-1.208937, -0.019129, 69.98974), "peak": 0.232, "low": -0.019, "air_ticks": 0, "max_speed": 5.02 }
+NOWASTE_STEP curb=0.25 angle=-0 sprint=true pass=true outbound={ "reached": true, "stop": (2.50147, -0.019129, 70.0), "peak": 0.246, "low": -0.019, "air_ticks": 0, "max_speed": 7.22 } inbound={ "reached": true, "stop": (-1.256968, -0.019129, 70.0), "peak": 0.234, "low": -0.02, "air_ticks": 0, "max_speed": 7.22 }
+NOWASTE_STEP uneven treads pass=true outbound={ "reached": true, "stop": (3.741595, -0.019129, 72.0), "peak": 0.205, "low": -0.019, "air_ticks": 0, "max_speed": 5.01 } inbound={ "reached": true, "stop": (-1.340968, -0.019129, 72.0), "peak": 0.205, "low": -0.02, "air_ticks": 0, "max_speed": 5.02 }
+NOWASTE_STEP oversized curb pass=true { "reached": false, "stop": (-0.319721, -0.019937, 72.0), "peak": -0.019, "low": -0.022, "air_ticks": 0, "max_speed": 5.0 }
+NOWASTE_STEP tall riser pass=true { "reached": false, "stop": (-0.323509, -0.019933, 72.0), "peak": -0.019, "low": -0.024, "air_ticks": 0, "max_speed": 5.0 }
+NOWASTE_STEP overhead clearance pass=true { "reached": false, "stop": (-0.295168, -0.019928, 72.0), "peak": -0.019, "low": -0.021, "air_ticks": 0, "max_speed": 5.0 }
+NOWASTE_STEP large drop pass=true { "reached": true, "stop": (3.400413, -0.019129, 72.0), "peak": 0.631, "low": -0.019, "air_ticks": 13, "max_speed": 5.02 }
+NOWASTE_LANDING trial=1 dip=0.0165 overshoot=0.0000 residual=0.00000
+NOWASTE_LANDING trial=2 dip=0.0165 overshoot=0.0000 residual=0.00000
+NOWASTE_LANDING trial=3 dip=0.0165 overshoot=0.0000 residual=0.00000
+NOWASTE_LANDING rapid repeats, pause, reset and zero-motion behavior checked
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB north entry: PASS stop=(-9.450442, -0.119122, -31.6) lowest_y=-0.119 grounded=true wall_contacts=[]
+NOWASTE_CURB behind cabinet: PASS stop=(-9.455427, -0.066645, -24.35896) lowest_y=-0.119 grounded=true wall_contacts=[]
+NOWASTE_CURB south curb return: PASS stop=(-6.214833, -0.019129, -24.35896) lowest_y=-0.067 grounded=true wall_contacts=[]
+NOWASTE_CURB reverse down curb: PASS stop=(-9.464966, -0.068709, -24.35896) lowest_y=-0.068 grounded=true wall_contacts=[]
+NOWASTE_CURB repeat curb return: PASS stop=(-6.141644, -0.019129, -24.35896) lowest_y=-0.069 grounded=true wall_contacts=[]
+NOWASTE_CURB sidewalk loop closed: PASS stop=(-6.141644, -0.019129, -31.60902) lowest_y=-0.019 grounded=true wall_contacts=[]
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12606, -0.119612, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+PASS: Fresh import, main-scene smoke test, blockout routes and graphics settings.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting switches cleanly
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+CITY_LOD EliOperationsHub close/distance hysteresis at 40.0 / 46.0 m
+CITY_LOD NoTrashHeadquarters close/distance hysteresis at 23.0 / 29.0 m
+CITY_WALK day approach -> (-6.2, -0.019129, 24.75001) low=-0.019
+CITY_WALK day doorway -> (-14.10646, 0.034871, 24.75001) low=-0.019
+CITY_WALK day central aisle -> (-17.77313, 0.034871, 24.75001) low=0.035
+CITY_WALK day aisle toward UpgradeBench -> (-17.79994, 0.034871, 33.00005) low=0.035
+CITY_WALK day UpgradeBench -> (-18.71639, 0.034871, 32.97986) low=0.035
+CITY_WALK day retreat from UpgradeBench -> (-17.79971, 0.034871, 32.98003) low=0.035
+CITY_WALK day aisle toward SkillsNotebook -> (-17.80009, 0.034871, 28.89669) low=0.035
+CITY_WALK day SkillsNotebook -> (-18.71672, 0.034871, 28.88964) low=0.035
+CITY_WALK day retreat from SkillsNotebook -> (-17.80005, 0.034871, 28.89002) low=0.035
+CITY_WALK day aisle toward ToolStorage -> (-17.80005, 0.034871, 23.13997) low=0.035
+CITY_WALK day ToolStorage -> (-18.63331, 0.034871, 23.12931) low=0.035
+CITY_WALK day retreat from ToolStorage -> (-17.79997, 0.034871, 23.13) low=0.035
+CITY_WALK day aisle toward RestArea -> (-17.79999, 0.034871, 24.04667) low=0.035
+CITY_WALK day RestArea -> (-14.88331, 0.034871, 24.04994) low=0.035
+CITY_WALK day retreat from RestArea -> (-17.79999, 0.034871, 24.04994) low=0.035
+CITY_WALK day return aisle -> (-17.79999, 0.034871, 24.79995) low=0.035
+CITY_WALK day return to door -> (-14.0503, 0.034871, 24.74931) low=0.035
+CITY_WALK day exit to sidewalk -> (-6.216305, -0.019129, 24.75) low=-0.019
+CITY_WALK day sidewalk to recycler -> (-6.200004, -0.019129, -29.00011) low=-0.019
+CITY_WALK night approach -> (-6.2, -0.019129, 24.75001) low=-0.019
+CITY_WALK night doorway -> (-14.10646, 0.034871, 24.75001) low=-0.019
+CITY_WALK night central aisle -> (-17.77313, 0.034871, 24.75001) low=0.035
+CITY_WALK night aisle toward UpgradeBench -> (-17.79994, 0.034871, 33.00005) low=0.035
+CITY_WALK night UpgradeBench -> (-18.71639, 0.034871, 32.97986) low=0.035
+CITY_WALK night retreat from UpgradeBench -> (-17.79971, 0.034871, 32.98003) low=0.035
+CITY_WALK night aisle toward SkillsNotebook -> (-17.80009, 0.034871, 28.89669) low=0.035
+CITY_WALK night SkillsNotebook -> (-18.71672, 0.034871, 28.88964) low=0.035
+CITY_WALK night retreat from SkillsNotebook -> (-17.80005, 0.034871, 28.89002) low=0.035
+CITY_WALK night aisle toward ToolStorage -> (-17.80005, 0.034871, 23.13997) low=0.035
+CITY_WALK night ToolStorage -> (-18.63331, 0.034871, 23.12931) low=0.035
+CITY_WALK night retreat from ToolStorage -> (-17.79997, 0.034871, 23.13) low=0.035
+CITY_WALK night aisle toward RestArea -> (-17.79999, 0.034871, 24.04667) low=0.035
+CITY_WALK night RestArea -> (-14.88331, 0.034871, 24.04994) low=0.035
+CITY_WALK night retreat from RestArea -> (-17.79999, 0.034871, 24.04994) low=0.035
+CITY_WALK night return aisle -> (-17.79999, 0.034871, 24.79995) low=0.035
+CITY_WALK night return to door -> (-14.0503, 0.034871, 24.74931) low=0.035
+CITY_WALK night exit to sidewalk -> (-6.216305, -0.019129, 24.75) low=-0.019
+CITY_WALK night sidewalk to recycler -> (-6.200004, -0.019129, -29.00011) low=-0.019
+CITY_ROUTE_OK: grounded hub routes and four stations in both phases; closed city perimeter; HQ ground, crown and collision; both native LOD transitions
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_JUMP_ARC day: rise=0.628 m landing_tick=31
+NOWASTE_JUMP_ARC night: rise=0.629 m landing_tick=31
+NOWASTE_JUMP_MENU: cursor release, GUI Space, recapture, queued jump and paused landing checked
+NOWASTE_JUMP_PERIMETER NorthWestGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER SouthEastGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER EastYardWall: PASS advance=1.729 m lowest=-0.120 m airborne_contact=true grounded=true
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers

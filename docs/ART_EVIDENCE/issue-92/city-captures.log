@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+CITY_REVIEW_RUN {"adapter":"Intel(R) Iris(R) Xe Graphics","driver":"d3d12","mode":"city","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3","subject":"after","viewport":"(1920, 1080)"}
+CITY_CAPTURE {"draws":351,"eli_lod":"close","eye":"(-6.2, 1.71, 36.0)","file":"after-day-spawn.png","hq_lod":"distance","shadow_draws":199}
+CITY_CAPTURE {"draws":48,"eli_lod":"close","eye":"(-6.15, 1.68, 26.9)","file":"after-day-crew-approach.png","hq_lod":"distance","shadow_draws":174}
+CITY_CAPTURE {"draws":42,"eli_lod":"close","eye":"(-13.6, 1.734, 24.8)","file":"after-day-crew-interior.png","hq_lod":"distance","shadow_draws":52}
+CITY_CAPTURE {"draws":33,"eli_lod":"close","eye":"(-15.4, 1.734, 31.8)","file":"after-day-crew-workbench.png","hq_lod":"distance","shadow_draws":53}
+CITY_CAPTURE {"draws":248,"eli_lod":"close","eye":"(-2.45, 1.68, 0.0)","file":"after-day-crossing-skyline.png","hq_lod":"distance","shadow_draws":273}
+CITY_CAPTURE {"draws":50,"eli_lod":"distance","eye":"(-2.5, 1.68, -40.0)","file":"after-day-north-gate.png","hq_lod":"distance","shadow_draws":35}
+CITY_CAPTURE {"draws":25,"eli_lod":"close","eye":"(15.95, 1.57, 13.5)","file":"after-day-east-service.png","hq_lod":"distance","shadow_draws":10}
+CITY_CAPTURE {"draws":21,"eli_lod":"distance","eye":"(20.8, 1.68, -50.8)","file":"after-day-hq-plot-inspection.png","hq_lod":"close","shadow_draws":0}
+CITY_CAPTURE {"draws":352,"eli_lod":"close","eye":"(-22.0, 29.0, 32.0)","file":"after-day-city-overview.png","hq_lod":"distance","shadow_draws":122}
+CITY_CAPTURE {"draws":305,"eli_lod":"close","eye":"(-6.2, 1.71, 36.0)","file":"after-night-spawn.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":48,"eli_lod":"close","eye":"(-6.15, 1.68, 26.9)","file":"after-night-crew-approach.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":38,"eli_lod":"close","eye":"(-13.6, 1.734, 24.8)","file":"after-night-crew-interior.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":33,"eli_lod":"close","eye":"(-15.4, 1.734, 31.8)","file":"after-night-crew-workbench.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":228,"eli_lod":"close","eye":"(-2.45, 1.68, 0.0)","file":"after-night-crossing-skyline.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":45,"eli_lod":"distance","eye":"(-2.5, 1.68, -40.0)","file":"after-night-north-gate.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":18,"eli_lod":"close","eye":"(15.95, 1.57, 13.5)","file":"after-night-east-service.png","hq_lod":"distance","shadow_draws":0}
+CITY_CAPTURE {"draws":21,"eli_lod":"distance","eye":"(20.8, 1.68, -50.8)","file":"after-night-hq-plot-inspection.png","hq_lod":"close","shadow_draws":0}
+CITY_CAPTURE {"draws":305,"eli_lod":"close","eye":"(-22.0, 29.0, 32.0)","file":"after-night-city-overview.png","hq_lod":"distance","shadow_draws":0}
+LIGHTING_REVIEW_OK
