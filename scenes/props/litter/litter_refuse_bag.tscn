@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/litter/litter_refuse_bag.glb" id="1_visual"]
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape_footprint"]
+points = PackedVector3Array(-0.084, 0, -0.062, 0.065, 0, -0.062, -0.084, 0, 0.075, 0.065, 0, 0.075, -0.18, 0.075, -0.062, -0.13, 0.075, -0.115, 0.11, 0.075, -0.115, 0.165, 0.075, -0.062, 0.165, 0.075, 0.064, 0.11, 0.075, 0.123, -0.13, 0.075, 0.123, -0.18, 0.075, 0.064, -0.104, 0.196, -0.047, 0.112, 0.196, -0.047, -0.104, 0.196, 0.064, 0.112, 0.196, 0.064, -0.012, 0.291, -0.025, 0.055, 0.291, -0.025, -0.012, 0.291, 0.01, 0.055, 0.291, 0.01)
+
+[node name="LitterRefuseBag" type="Node3D"]
+metadata/center_of_mass_m = Vector3(-0.006, 0.116, -0.004)
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="PickupCollider" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Footprint" type="CollisionShape3D" parent="PickupCollider"]
+shape = SubResource("Shape_footprint")
+
+[node name="PickupAnchor" type="Marker3D" parent="."]
+position = Vector3(0.027, 0.300, -0.017)
+
+[node name="GripAnchor" type="Marker3D" parent="."]
+position = Vector3(0.027, 0.300, -0.017)
