@@ -1295,9 +1295,9 @@ mesh = SubResource("mesh_box_35")
 
 [node name="WestLamp_1_Light" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(-8.1, 4.7, -38)
-light_color = Color(1, 0.65, 0.31, 1)
-light_energy = 2.6
-omni_range = 10.0
+light_color = Color(1, 0.66, 0.42, 1)
+light_energy = 2.5
+omni_range = 8.5
 shadow_enabled = false
 visible = false
 
@@ -1320,9 +1320,9 @@ mesh = SubResource("mesh_box_35")
 
 [node name="WestLamp_2_Light" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(-8.1, 4.7, 2)
-light_color = Color(1, 0.65, 0.31, 1)
-light_energy = 2.6
-omni_range = 10.0
+light_color = Color(1, 0.72, 0.47, 1)
+light_energy = 2.8
+omni_range = 8.9
 shadow_enabled = false
 visible = false
 
@@ -1345,9 +1345,9 @@ mesh = SubResource("mesh_box_35")
 
 [node name="WestLamp_3_Light" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(-8.1, 4.7, 36)
-light_color = Color(1, 0.65, 0.31, 1)
-light_energy = 2.6
-omni_range = 10.0
+light_color = Color(1, 0.69, 0.38, 1)
+light_energy = 2.55
+omni_range = 8.6
 shadow_enabled = false
 visible = false
 
@@ -1370,9 +1370,9 @@ mesh = SubResource("mesh_box_35")
 
 [node name="EastLamp_1_Light" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(8.1, 4.7, -38)
-light_color = Color(1, 0.65, 0.31, 1)
-light_energy = 2.6
-omni_range = 10.0
+light_color = Color(1, 0.76, 0.52, 1)
+light_energy = 2.35
+omni_range = 7.8
 shadow_enabled = false
 visible = false
 
@@ -1395,9 +1395,9 @@ mesh = SubResource("mesh_box_35")
 
 [node name="EastLamp_2_Light" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(8.1, 4.7, 2)
-light_color = Color(1, 0.65, 0.31, 1)
-light_energy = 2.6
-omni_range = 10.0
+light_color = Color(1, 0.77, 0.54, 1)
+light_energy = 2.8
+omni_range = 8.9
 shadow_enabled = false
 visible = false
 
@@ -1420,9 +1420,9 @@ mesh = SubResource("mesh_box_35")
 
 [node name="EastLamp_3_Light" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
 position = Vector3(8.1, 4.7, 36)
-light_color = Color(1, 0.65, 0.31, 1)
-light_energy = 2.6
-omni_range = 10.0
+light_color = Color(1, 0.74, 0.49, 1)
+light_energy = 2.5
+omni_range = 8.4
 shadow_enabled = false
 visible = false
 
@@ -1497,10 +1497,10 @@ disabled = true
 position = Vector3(0, 1.145, 0.666)
 
 [node name="StationLight" type="OmniLight3D" parent="Atmosphere" groups=["night_lights"]]
-position = Vector3(-7.55, 3.5, -29)
-light_color = Color(1, 0.47, 0.21, 1)
-light_energy = 3.2
-omni_range = 9.0
+position = Vector3(-7.48, 3.28, -28.7)
+light_color = Color(1, 0.65, 0.36, 1)
+light_energy = 2.9
+omni_range = 6.3
 shadow_enabled = false
 visible = false
 
@@ -1703,6 +1703,29 @@ mesh = SubResource("mesh_yard_wall_marker")
 [node name="SouthAlleyMarker" type="MeshInstance3D" parent="Architecture/PerimeterExtensions/EastYardWall"]
 position = Vector3(-0.224, 0.43, 14)
 mesh = SubResource("mesh_yard_wall_marker")
+
+[node name="EastServiceAlleyHousing" type="MeshInstance3D" parent="Atmosphere"]
+position = Vector3(18.25, 3.46, 10.75)
+scale = Vector3(0.8, 0.64, 0.92)
+cast_shadow = 0
+mesh = SubResource("mesh_box_34")
+
+[node name="EastServiceAlleyLens" type="MeshInstance3D" parent="Atmosphere"]
+position = Vector3(18.25, 3.35, 10.87)
+scale = Vector3(0.8, 0.45, 0.68)
+cast_shadow = 0
+mesh = SubResource("mesh_box_35")
+
+[node name="EastServiceAlleyLight" type="SpotLight3D" parent="Atmosphere" groups=["night_lights"]]
+position = Vector3(18.25, 3.28, 10.9)
+rotation = Vector3(-0.92, 3.1415927, 0)
+light_color = Color(1, 0.8, 0.56, 1)
+light_energy = 3.1
+spot_range = 7.0
+spot_angle = 40.0
+spot_angle_attenuation = 1.1
+shadow_enabled = false
+visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Atmosphere"]
 environment = SubResource("env_factory")

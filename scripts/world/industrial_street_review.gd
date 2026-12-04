@@ -5,6 +5,8 @@ var night_mode: bool = false
 
 @onready var sky: WorldEnvironment = $Atmosphere/WorldEnvironment
 @onready var sun: DirectionalLight3D = $Atmosphere/Sun
+@onready var day_fog_density: float = sky.environment.fog_density
+@onready var day_directional_shadows: bool = sun.shadow_enabled
 
 func _ready() -> void:
     _apply_lighting()
@@ -16,21 +18,26 @@ func toggle_review_lighting() -> void:
 func _apply_lighting() -> void:
     var environment: Environment = sky.environment
     if night_mode:
-        environment.background_color = Color("#203541")
-        environment.ambient_light_color = Color("#496677")
-        environment.ambient_light_energy = 0.48
-        environment.fog_light_color = Color("#304653")
-        sun.light_energy = 0.16
-        sun.light_color = Color("#6D97AE")
+        environment.background_color = Color("#263E54")
+        environment.ambient_light_color = Color("#6686A1")
+        environment.ambient_light_energy = 0.53
+        environment.fog_light_color = Color("#364F62")
+        environment.fog_density = 0.009
+        sun.light_energy = 0.12
+        sun.light_color = Color("#7299BD")
     else:
         environment.background_color = Color("#648398")
         environment.ambient_light_color = Color("#B3CBD2")
         environment.ambient_light_energy = 0.85
         environment.fog_light_color = Color("#718A91")
+        environment.fog_density = day_fog_density
         sun.light_energy = 1.15
         sun.light_color = Color("#FFE2B2")
+    # Ground-level cues come from bounded practicals at night. Keep the original
+    # daylight shadows, and skip the large directional shadow pass for the blue fill.
+    sun.shadow_enabled = day_directional_shadows and not night_mode
     for fixture in get_tree().get_nodes_in_group("night_lights"):
-        if fixture is OmniLight3D:
+        if fixture is Light3D and is_ancestor_of(fixture):
             fixture.visible = night_mode
 
 ## Live, unedited renderer evidence; F12 is deliberately unavailable in headless CI.
