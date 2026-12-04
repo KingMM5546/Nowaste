@@ -1,5 +1,5 @@
 # No Waste II — GitHub Production Roadmap
-> Maintained by [Producer]. As-of snapshot: **December 3, 2026**. Source of truth is GitHub Issues/PRs; this document is an index and sequencing contract, not a substitute for current issue/CI status.
+> As-of snapshot: **December 3, 2026**. Source of truth is GitHub Issues/PRs; this document is an index and sequencing contract, not a substitute for current issue/CI status.
 >
 > **Owner-approved integration model:** Each scoped [Role] agent may merge its own passing PR into **dev** after the [exact-head checks and merge guard](DEV_AUTOMERGE.md). Owner personally decides **dev → staging → main**. Regressions in Dev use [revert PRs](DEV_ROLLBACK.md), never force pushes.
 
@@ -153,7 +153,7 @@ These tasks are **blocked until Gate 3**.
 - [#24](https://github.com/KingMM5546/Nowaste/issues/24) is the ongoing operations epic.
 - [#9](https://github.com/KingMM5546/Nowaste/issues/9) — **Owner-only** private-repository branch protection for dev/staging/main; release/security blocker. [#64](https://github.com/KingMM5546/Nowaste/issues/64) tracks the separate agent Dev-merge governance rollout.
 - [#62](https://github.com/KingMM5546/Nowaste/issues/62) — owner reports that the native GitHub Project `nowaste` was created and linked. The connector cannot verify its custom fields/views directly; the issue remains as optional board configuration follow-up.
-- **Issue ownership:** a role is written at the start of each issue/PR title: `[Art]`, `[Dev]`, `[QA]`, `[Design]`, `[Producer]`, `[Audio]`, `[Cinematic]`, `[Release]`, `[Security]`. A role prefix is *not* a verified separate account; Codex agents can share GitHub authentication.
+- **Issue ownership:** Each new issue/PR title uses a role from the [attribution policy](ATTRIBUTION_POLICY.md). The `[Project Manager]` maintains the roadmap. Role prefixes record attribution, and Codex agents can share GitHub authentication.
 - **Human authority:** only actions personally taken by the Creative Director use leading `*`; AI never impersonates owner approval.
 - **Concurrency:** no fixed two-agent cap. Multiple agents may run independently with per-issue worktrees, explicit file ownership, pinned QA baselines, serialized writes to the same street scene/manifest/workflow, and exact-head 3/3 CI before each Dev merge. Current parallelizable assignments: #28 QA, #67 Windows build, #71 facades, #70 performance diagnosis; #27 must wait for #71's shared scene.
 - **Branch flow:** focused worktree → `dev` PR → 3 exact-head green CI checks → [agent-guarded Dev merge](DEV_AUTOMERGE.md) → post-merge Dev validation (fix/revert under [rollback](DEV_ROLLBACK.md) if broken). The Creative Director playtests integrated Dev and alone approves/merges `dev → staging → main`. No autonomous staging/main promotions.
@@ -169,4 +169,4 @@ Complete [#62](https://github.com/KingMM5546/Nowaste/issues/62) in the **GitHub 
 
 ## Roadmap update policy
 
-After each accepted PR, the [Producer] reconciles the affected issue/epic checklist, current PR status, dependencies, path ownership, and the next independent multi-agent queue; the user reviews changes to gate scope. Do not quietly treat issue or PR closure as the Creative Director's personal acceptance.
+After each accepted PR, the [Project Manager] reconciles the affected issue/epic checklist, PR status, dependencies, path ownership and the next independent multi-agent queue. The Creative Director reviews changes to gate scope and personally records acceptance.

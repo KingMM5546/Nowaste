@@ -51,7 +51,7 @@ Never commit API keys, credentials, private data, export signing secrets, editor
 
 
 ## Attribution: identify the origin of each submission
-- Read docs/ATTRIBUTION_POLICY.md before posting. Every AI-authored PR title, issue title, commit subject, comment, review summary, or status entry begins with its functional role, such as [Art], [Dev], [QA], [Design], [Producer], [Research], [Audio], [Cinematic], [Release], or [Security].
+- Read docs/ATTRIBUTION_POLICY.md before posting. Every AI-authored PR title, issue title, commit subject, comment, review summary, or status entry begins with its functional role, such as [Art], [Dev], [QA], [Design], [Project Manager], [Research], [Audio], [Cinematic], [Release], or [Security]. Use [Project Manager] for new project-management submissions and preserve existing [Producer] attribution.
 - Only actions personally taken by the Creative Director begin with a literal asterisk (*). Never post the human marker for an AI action or invent personal approval. AI implementation of a user request is still [Dev], [Art], etc.
 - AI assistants may authenticate through the owner's GitHub account; provenance comes from the prefix, not the shared GitHub username.
 - The Attribution Policy CI checks new PR titles. Other submission surfaces must also follow the convention even when not CI-enforced.
