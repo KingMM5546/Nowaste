@@ -55,6 +55,6 @@ godot --path . --resolution 1920x1080 --position 0,0 --script res://tools/godot/
 - [x] 1080p day/night review at matched player-eye and detail views, measured scale, targeting shapes, grip positions, and occlusion.
 - [x] Observed imported LOD and logged hardware measurements.
 - [x] Confirm the shared street, project settings, and collection code are outside the diff.
-- [ ] Append the six original-source entries to `assets/asset_manifest.json` after landmark issue [#89](https://github.com/KingMM5546/Nowaste/issues/89) merges, then rerun audit and exact-head checks.
+- [x] Append the six original-source entries to `assets/asset_manifest.json` after the landmark [PR #95](https://github.com/KingMM5546/Nowaste/pull/95) merged. Verify that both landmark entries remain present.
 
-The isolated art and runtime checks pass. Issue acceptance stays pending on the serial manifest integration. Gate 1 appearance and Gate 2 collection feel remain Creative Director milestone decisions.
+The isolated art and runtime checks pass. Gate 1 appearance and Gate 2 collection feel remain Creative Director milestone decisions.
