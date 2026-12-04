@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/litter/litter_scrap_metal.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Shape_footprint"]
+size = Vector3(0.189, 0.024, 0.086)
+
+[sub_resource type="BoxShape3D" id="Shape_flange"]
+size = Vector3(0.167, 0.051, 0.014)
+
+[node name="LitterScrapMetal" type="Node3D"]
+metadata/center_of_mass_m = Vector3(-0.005, 0.018, -0.017)
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="PickupCollider" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Footprint" type="CollisionShape3D" parent="PickupCollider"]
+position = Vector3(-0.003, 0.012, -0.003)
+shape = SubResource("Shape_footprint")
+
+[node name="Flange" type="CollisionShape3D" parent="PickupCollider"]
+position = Vector3(-0.016, 0.037, -0.051)
+rotation = Vector3(-0.155, 0, 0)
+shape = SubResource("Shape_flange")
+
+[node name="PickupAnchor" type="Marker3D" parent="."]
+position = Vector3(0.047, 0.025, 0.024)
+
+[node name="GripAnchor" type="Marker3D" parent="."]
+position = Vector3(0.047, 0.025, 0.024)
