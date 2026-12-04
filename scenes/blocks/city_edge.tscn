@@ -1,0 +1,959 @@
+[gd_scene load_steps=102 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/landmarks/notrash_headquarters.tscn" id="1_hq"]
+
+[ext_resource type="Script" path="res://scripts/world/city_edge.gd" id="2_edge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_1"]
+size = Vector3(118, 0.43, 71)
+
+[sub_resource type="BoxShape3D" id="BoxShape_2"]
+size = Vector3(44, 0.43, 93)
+
+[sub_resource type="BoxShape3D" id="BoxShape_3"]
+size = Vector3(30, 0.43, 93)
+
+[sub_resource type="BoxShape3D" id="BoxShape_4"]
+size = Vector3(118, 0.43, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape_5"]
+size = Vector3(30, 0.43, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_6"]
+size = Vector3(44, 0.43, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_7"]
+size = Vector3(9, 0.1, 46)
+
+[sub_resource type="BoxShape3D" id="BoxShape_8"]
+size = Vector3(4.6, 0.1, 46)
+
+[sub_resource type="BoxShape3D" id="BoxShape_9"]
+size = Vector3(4.6, 0.1, 38.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_10"]
+size = Vector3(4.6, 0.1, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_11"]
+size = Vector3(114, 0.1, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape_12"]
+size = Vector3(114, 0.14, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_13"]
+size = Vector3(19, 0.14, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_14"]
+size = Vector3(15.9, 0.14, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_15"]
+size = Vector3(6, 0.1, 123)
+
+[sub_resource type="BoxShape3D" id="BoxShape_16"]
+size = Vector3(2.35, 0.14, 120.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_17"]
+size = Vector3(36.4, 0.14, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_18"]
+size = Vector3(41, 0.1, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_19"]
+size = Vector3(7, 0.1, 129)
+
+[sub_resource type="BoxShape3D" id="BoxShape_20"]
+size = Vector3(2.5, 0.14, 129)
+
+[sub_resource type="BoxShape3D" id="BoxShape_21"]
+size = Vector3(2.5, 0.14, 36.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_22"]
+size = Vector3(2.5, 0.14, 56.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape_23"]
+size = Vector3(2.5, 0.14, 21.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape_24"]
+size = Vector3(23.5, 0.1, 7.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_25"]
+size = Vector3(21, 0.14, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_26"]
+size = Vector3(9, 0.1, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_27"]
+size = Vector3(4.6, 0.1, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_28"]
+size = Vector3(118, 1.72, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape_29"]
+size = Vector3(0.46, 1.72, 180.54)
+
+[sub_resource type="BoxShape3D" id="BoxShape_30"]
+size = Vector3(117.08, 1.72, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape_31"]
+size = Vector3(13, 6.4, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape_32"]
+size = Vector3(3.2, 1.46, 3.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_33"]
+size = Vector3(14, 7.5, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_34"]
+size = Vector3(6, 1.36, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_35"]
+size = Vector3(16, 14.3, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_36"]
+size = Vector3(13, 9.5, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape_37"]
+size = Vector3(15, 8.4, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_38"]
+size = Vector3(6, 11.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_39"]
+size = Vector3(4, 4.4, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape_40"]
+size = Vector3(22, 12.1, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape_41"]
+size = Vector3(30.5, 0.1, 27.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_42"]
+size = Vector3(3.2, 0.012, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_43"]
+size = Vector3(16, 7.9, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape_44"]
+size = Vector3(11.7, 9.7, 3.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape_45"]
+size = Vector3(20, 10.1, 10.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_46"]
+size = Vector3(15.7, 11.6, 8.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape_47"]
+size = Vector3(9, 7.8, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape_48"]
+size = Vector3(4.7, 6.5, 13.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape_49"]
+size = Vector3(12, 7.9, 13)
+
+[sub_resource type="BoxShape3D" id="BoxShape_50"]
+size = Vector3(13, 9.7, 13.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape_51"]
+size = Vector3(8.9, 11.6, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape_52"]
+size = Vector3(0.22, 4.26, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape_53"]
+size = Vector3(9, 6.7, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape_54"]
+size = Vector3(9, 6.25, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape_55"]
+size = Vector3(9.16, 1.36, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="Subgrade"]
+albedo_color = Color(0.21, 0.264, 0.269, 1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="Unit_Subgrade"]
+material = SubResource("Subgrade")
+
+[sub_resource type="MultiMesh" id="Foundations_Subgrade"]
+transform_format = 1
+instance_count = 6
+mesh = SubResource("Unit_Subgrade")
+buffer = PackedFloat32Array(
+118, 0, 0, 7, 0, 0.43, 0, -0.315, 0, 0, 71, -82.5,
+44, 0, 0, 44, 0, 0.43, 0, -0.315, 0, 0, 93, -0.5,
+30, 0, 0, -37, 0, 0.43, 0, -0.315, 0, 0, 93, -0.5,
+118, 0, 0, 7, 0, 0.43, 0, -0.315, 0, 0, 16, 55,
+30, 0, 0, -37, 0, 0.43, 0, -0.315, 0, 0, 1, 46.5,
+44, 0, 0, 44, 0, 0.43, 0, -0.315, 0, 0, 1, 46.5
+)
+
+[sub_resource type="StandardMaterial3D" id="Asphalt"]
+albedo_color = Color(0.156, 0.188, 0.209, 1)
+roughness = 0.93
+
+[sub_resource type="BoxMesh" id="Unit_Asphalt"]
+material = SubResource("Asphalt")
+
+[sub_resource type="MultiMesh" id="NorthConnections_Asphalt"]
+transform_format = 1
+instance_count = 7
+mesh = SubResource("Unit_Asphalt")
+buffer = PackedFloat32Array(
+9, 0, 0, 0, 0, 0.1, 0, -0.05, 0, 0, 46, -67,
+114, 0, 0, 7, 0, 0.1, 0, -0.05, 0, 0, 9, -94.5,
+6, 0, 0, -28, 0, 0.1, 0, -0.05, 0, 0, 123, -28.5,
+41, 0, 0, 25, 0, 0.1, 0, -0.05, 0, 0, 4.2, -49.1,
+7, 0, 0, 49, 0, 0.1, 0, -0.05, 0, 0, 129, -25.5,
+23.5, 0, 0, 33.75, 0, 0.1, 0, -0.05, 0, 0, 7.5, 13.5,
+9, 0, 0, 0, 0, 0.1, 0, -0.05, 0, 0, 15, 51.5
+)
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.419, 0.47, 0.475, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Unit_Concrete"]
+material = SubResource("Concrete")
+
+[sub_resource type="MultiMesh" id="NorthConnections_Concrete"]
+transform_format = 1
+instance_count = 16
+mesh = SubResource("Unit_Concrete")
+buffer = PackedFloat32Array(
+4.6, 0, 0, -6.8, 0, 0.1, 0, -0.05, 0, 0, 46, -67,
+4.6, 0, 0, 6.8, 0, 0.1, 0, -0.05, 0, 0, 38.8, -70.6,
+4.6, 0, 0, 6.8, 0, 0.1, 0, -0.05, 0, 0, 3, -45.5,
+114, 0, 0, 7, 0, 0.14, 0, -0.03, 0, 0, 2.5, -100.25,
+19, 0, 0, -40.5, 0, 0.14, 0, -0.03, 0, 0, 2.5, -88.75,
+15.9, 0, 0, -17.05, 0, 0.14, 0, -0.03, 0, 0, 2.5, -88.75,
+2.35, 0, 0, -23.825, 0, 0.14, 0, -0.03, 0, 0, 120.5, -27.25,
+36.4, 0, 0, 27.3, 0, 0.14, 0, -0.03, 0, 0, 2.5, -88.75,
+2.5, 0, 0, 53.75, 0, 0.14, 0, -0.03, 0, 0, 129, -25.5,
+2.5, 0, 0, 44.25, 0, 0.14, 0, -0.03, 0, 0, 36.3, -69.35,
+2.5, 0, 0, 44.25, 0, 0.14, 0, -0.03, 0, 0, 56.75, -18.625,
+2.5, 0, 0, 44.25, 0, 0.14, 0, -0.03, 0, 0, 21.75, 28.125,
+21, 0, 0, 32.5, 0, 0.14, 0, -0.03, 0, 0, 2.2, 8.65,
+21, 0, 0, 32.5, 0, 0.14, 0, -0.03, 0, 0, 2.2, 18.35,
+4.6, 0, 0, -6.8, 0, 0.1, 0, -0.05, 0, 0, 15, 51.5,
+4.6, 0, 0, 6.8, 0, 0.1, 0, -0.05, 0, 0, 15, 51.5
+)
+
+[sub_resource type="StandardMaterial3D" id="RoutePaint"]
+albedo_color = Color(0.571, 0.449, 0.269, 1)
+roughness = 0.91
+
+[sub_resource type="BoxMesh" id="Unit_RoutePaint"]
+material = SubResource("RoutePaint")
+
+[sub_resource type="MultiMesh" id="NorthConnections_RoutePaint"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("Unit_RoutePaint")
+buffer = PackedFloat32Array(
+0.16, 0, 0, 0, 0, 0.004, 0, 0.007, 0, 0, 28, -69,
+80, 0, 0, 5, 0, 0.004, 0, 0.007, 0, 0, 0.13, -94.455,
+0.13, 0, 0, 49.015, 0, 0.004, 0, 0.007, 0, 0, 117, -24.5,
+14, 0, 0, 35, 0, 0.004, 0, 0.007, 0, 0, 0.13, 13.435
+)
+
+[sub_resource type="StandardMaterial3D" id="DarkIron"]
+albedo_color = Color(0.091, 0.174, 0.212, 1)
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="Unit_DarkIron"]
+material = SubResource("DarkIron")
+
+[sub_resource type="MultiMesh" id="Foundations_DarkIron"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("Unit_DarkIron")
+buffer = PackedFloat32Array(
+118, 0, 0, 7, 0, 1.72, 0, 0.76, 0, 0, 0.46, -117.77,
+0.46, 0, 0, -51.77, 0, 1.72, 0, 0.76, 0, 0, 180.54, -27.27,
+0.46, 0, 0, 65.77, 0, 1.72, 0, 0.76, 0, 0, 180.54, -27.27,
+117.08, 0, 0, 7, 0, 1.72, 0, 0.76, 0, 0, 0.46, 62.77
+)
+
+[sub_resource type="StandardMaterial3D" id="RailMasonry"]
+albedo_color = Color(0.385, 0.276, 0.217, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Unit_RailMasonry"]
+material = SubResource("RailMasonry")
+
+[sub_resource type="MultiMesh" id="WestRailWorks_RailMasonry"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("Unit_RailMasonry")
+buffer = PackedFloat32Array(
+13, 0, 0, -40.5, 0, 6.4, 0, 3.1, 0, 0, 14, -24,
+3.2, 0, 0, -44.2, 0, 1.46, 0, 7.03, 0, 0, 3.1, -27.9,
+16, 0, 0, -39, 0, 14.3, 0, 7.05, 0, 0, 15, -57.5,
+3.2, 0, 0, -44.2, 0, 1.46, 0, 14.93, 0, 0, 3.1, -61.9,
+15, 0, 0, -40.5, 0, 8.4, 0, 4.1, 0, 0, 15, -79.5,
+3.2, 0, 0, -45.2, 0, 1.46, 0, 9.03, 0, 0, 3.1, -83.9,
+22, 0, 0, -28, 0, 12.1, 0, 5.95, 0, 0, 11, -109.5,
+3.2, 0, 0, -36.2, 0, 1.46, 0, 12.73, 0, 0, 3.1, -111.9
+)
+
+[sub_resource type="MultiMesh" id="WestRailWorks_DarkIron"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("Unit_DarkIron")
+buffer = PackedFloat32Array(
+13.24, 0, 0, -40.5, 0, 0.24, 0, 6.42, 0, 0, 14.24, -24,
+14.24, 0, 0, -42, 0, 0.24, 0, 7.52, 0, 0, 15.24, 14.5,
+16.24, 0, 0, -39, 0, 0.24, 0, 14.32, 0, 0, 15.24, -57.5,
+13.24, 0, 0, -17.5, 0, 0.24, 0, 9.52, 0, 0, 16.24, -74,
+15.24, 0, 0, -40.5, 0, 0.24, 0, 8.42, 0, 0, 15.24, -79.5,
+6, 0, 0, -40, 0, 11.2, 0, 14.4, 0, 0, 6, -60,
+4, 0, 0, -21, 0, 4.4, 0, 11, 0, 0, 7, -76.5,
+22.24, 0, 0, -28, 0, 0.24, 0, 12.12, 0, 0, 11.24, -109.5
+)
+
+[sub_resource type="StandardMaterial3D" id="EtchedGlass"]
+albedo_color = Color(0.19, 0.302, 0.362, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="Unit_EtchedGlass"]
+material = SubResource("EtchedGlass")
+
+[sub_resource type="MultiMesh" id="WestRailWorks_EtchedGlass"]
+transform_format = 1
+instance_count = 15
+mesh = SubResource("Unit_EtchedGlass")
+buffer = PackedFloat32Array(
+4, 0, 0, -43, 0, 1.33, 0, 4.515, 0, 0, 0.05, -16.99,
+4, 0, 0, -38, 0, 1.33, 0, 4.515, 0, 0, 0.05, -16.99,
+4, 0, 0, -45, 0, 1.33, 0, 5.615, 0, 0, 0.05, 22.01,
+4, 0, 0, -40, 0, 1.33, 0, 5.615, 0, 0, 0.05, 22.01,
+5, 0, 0, -42.5, 0, 1.33, 0, 12.415, 0, 0, 0.05, -49.99,
+5, 0, 0, -35.5, 0, 1.33, 0, 12.415, 0, 0, 0.05, -49.99,
+3, 0, 0, -21.5, 0, 1.33, 0, 7.615, 0, 0, 0.05, -65.99,
+3, 0, 0, -17.5, 0, 1.33, 0, 7.615, 0, 0, 0.05, -65.99,
+3, 0, 0, -13.5, 0, 1.33, 0, 7.615, 0, 0, 0.05, -65.99,
+4, 0, 0, -44, 0, 1.33, 0, 6.515, 0, 0, 0.05, -71.99,
+4, 0, 0, -39, 0, 1.33, 0, 6.515, 0, 0, 0.05, -71.99,
+2, 0, 0, -35, 0, 1.33, 0, 6.515, 0, 0, 0.05, -71.99,
+6, 0, 0, -34, 0, 1.33, 0, 10.215, 0, 0, 0.05, -103.99,
+6, 0, 0, -26, 0, 1.33, 0, 10.215, 0, 0, 0.05, -103.99,
+4, 0, 0, -20, 0, 1.33, 0, 10.215, 0, 0, 0.05, -103.99
+)
+
+[sub_resource type="StandardMaterial3D" id="PressedTeal"]
+albedo_color = Color(0.189, 0.342, 0.349, 1)
+roughness = 0.79
+
+[sub_resource type="BoxMesh" id="Unit_PressedTeal"]
+material = SubResource("PressedTeal")
+
+[sub_resource type="MultiMesh" id="WestRailWorks_PressedTeal"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("Unit_PressedTeal")
+buffer = PackedFloat32Array(
+14, 0, 0, -42, 0, 7.5, 0, 3.65, 0, 0, 15, 14.5,
+3.2, 0, 0, -46.2, 0, 1.46, 0, 8.13, 0, 0, 3.1, 10.1,
+13, 0, 0, -17.5, 0, 9.5, 0, 4.65, 0, 0, 16, -74,
+3.2, 0, 0, -21.2, 0, 1.46, 0, 10.13, 0, 0, 3.1, -78.9
+)
+
+[sub_resource type="StandardMaterial3D" id="ColdStone"]
+albedo_color = Color(0.35, 0.434, 0.467, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Unit_ColdStone"]
+material = SubResource("ColdStone")
+
+[sub_resource type="MultiMesh" id="WestRailWorks_ColdStone"]
+transform_format = 1
+instance_count = 1
+mesh = SubResource("Unit_ColdStone")
+buffer = PackedFloat32Array(
+6, 0, 0, -28, 0, 1.36, 0, 0.68, 0, 0, 0.4, 33.2
+)
+
+[sub_resource type="MultiMesh" id="CorporateWard_Concrete"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("Unit_Concrete")
+buffer = PackedFloat32Array(
+30.5, 0, 0, 25.75, 0, 0.1, 0, -0.05, 0, 0, 27.8, -65.1,
+3.2, 0, 0, 21.8, 0, 0.012, 0, 0.006, 0, 0, 4.2, -49.1
+)
+
+[sub_resource type="MultiMesh" id="CorporateWard_ColdStone"]
+transform_format = 1
+instance_count = 11
+mesh = SubResource("Unit_ColdStone")
+buffer = PackedFloat32Array(
+16, 0, 0, 20, 0, 7.9, 0, 3.85, 0, 0, 6, -83.5,
+11.7, 0, 0, 19.65, 0, 0.115, 0, 10.0575, 0, 0, 0.045, -81.9375,
+11.7, 0, 0, 19.65, 0, 0.115, 0, 12.2775, 0, 0, 0.045, -81.9375,
+11.7, 0, 0, 19.65, 0, 0.115, 0, 14.4975, 0, 0, 0.045, -81.9375,
+20, 0, 0, 31, 0, 10.1, 0, 4.95, 0, 0, 10.8, -108.6,
+15.7, 0, 0, 30.65, 0, 0.115, 0, 12.2575, 0, 0, 0.045, -104.6375,
+15.7, 0, 0, 30.65, 0, 0.115, 0, 14.4775, 0, 0, 0.045, -104.6375,
+15.7, 0, 0, 30.65, 0, 0.115, 0, 16.6975, 0, 0, 0.045, -104.6375,
+9, 0, 0, 60, 0, 7.8, 0, 3.8, 0, 0, 16, -71,
+4.7, 0, 0, 59.65, 0, 0.115, 0, 9.9575, 0, 0, 0.045, -64.4375,
+4.7, 0, 0, 59.65, 0, 0.115, 0, 12.1775, 0, 0, 0.045, -64.4375
+)
+
+[sub_resource type="MultiMesh" id="CorporateWard_EtchedGlass"]
+transform_format = 1
+instance_count = 6
+mesh = SubResource("Unit_EtchedGlass")
+buffer = PackedFloat32Array(
+11.7, 0, 0, 19.65, 0, 9.7, 0, 12.65, 0, 0, 3.35, -83.625,
+12.4, 0, 0, 20, 0, 1.05, 0, 2.725, 0, 0, 0.04, -80.485,
+15.7, 0, 0, 30.65, 0, 11.6, 0, 15.8, 0, 0, 8.15, -108.725,
+16.4, 0, 0, 31, 0, 1.05, 0, 2.725, 0, 0, 0.04, -103.185,
+4.7, 0, 0, 59.65, 0, 6.5, 0, 10.95, 0, 0, 13.35, -71.125,
+5.4, 0, 0, 60, 0, 1.05, 0, 2.725, 0, 0, 0.04, -62.985
+)
+
+[sub_resource type="MultiMesh" id="CorporateWard_DarkIron"]
+transform_format = 1
+instance_count = 3
+mesh = SubResource("Unit_DarkIron")
+buffer = PackedFloat32Array(
+16.16, 0, 0, 20, 0, 0.22, 0, 7.59, 0, 0, 6.16, -83.5,
+20.16, 0, 0, 31, 0, 0.22, 0, 9.79, 0, 0, 10.96, -108.6,
+9.16, 0, 0, 60, 0, 0.22, 0, 7.49, 0, 0, 16.16, -71
+)
+
+[sub_resource type="MultiMesh" id="EastServiceRow_PressedTeal"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("Unit_PressedTeal")
+buffer = PackedFloat32Array(
+12, 0, 0, 35, 0, 7.9, 0, 3.85, 0, 0, 13, -25.5,
+3.2, 0, 0, 31.8, 0, 1.46, 0, 8.53, 0, 0, 3.1, -28.9,
+8.9, 0, 0, 59.85, 0, 11.6, 0, 5.7, 0, 0, 14, 13,
+3.2, 0, 0, 58.2, 0, 1.46, 0, 12.23, 0, 0, 3.1, 9.1
+)
+
+[sub_resource type="MultiMesh" id="EastServiceRow_DarkIron"]
+transform_format = 1
+instance_count = 8
+mesh = SubResource("Unit_DarkIron")
+buffer = PackedFloat32Array(
+12.24, 0, 0, 35, 0, 0.24, 0, 7.92, 0, 0, 13.24, -25.5,
+13.24, 0, 0, 34.5, 0, 0.24, 0, 9.72, 0, 0, 13.49, 27.625,
+9.14, 0, 0, 59.85, 0, 0.24, 0, 11.62, 0, 0, 14.24, 13,
+0.22, 0, 0, 54.06, 0, 4.26, 0, 2.17, 0, 0, 0.24, -29,
+0.22, 0, 0, 54.06, 0, 4.26, 0, 2.17, 0, 0, 0.24, -12,
+0.22, 0, 0, 54.06, 0, 4.26, 0, 2.17, 0, 0, 0.24, 4,
+0.22, 0, 0, 54.06, 0, 4.26, 0, 2.17, 0, 0, 0.24, 22.8,
+0.22, 0, 0, 54.06, 0, 4.26, 0, 2.17, 0, 0, 0.24, 37
+)
+
+[sub_resource type="MultiMesh" id="EastServiceRow_EtchedGlass"]
+transform_format = 1
+instance_count = 6
+mesh = SubResource("Unit_EtchedGlass")
+buffer = PackedFloat32Array(
+4, 0, 0, 33, 0, 1.33, 0, 6.015, 0, 0, 0.05, -18.99,
+3, 0, 0, 37.5, 0, 1.33, 0, 6.015, 0, 0, 0.05, -18.99,
+3, 0, 0, 31.5, 0, 1.33, 0, 7.815, 0, 0, 0.05, 34.26,
+4, 0, 0, 36, 0, 1.33, 0, 7.815, 0, 0, 0.05, 34.26,
+4, 0, 0, 59, 0, 1.33, 0, 9.715, 0, 0, 0.05, 20.01,
+1, 0, 0, 62.5, 0, 1.33, 0, 9.715, 0, 0, 0.05, 20.01
+)
+
+[sub_resource type="MultiMesh" id="EastServiceRow_ColdStone"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("Unit_ColdStone")
+buffer = PackedFloat32Array(
+13, 0, 0, 34.5, 0, 9.7, 0, 4.75, 0, 0, 13.25, 27.625,
+3.2, 0, 0, 30.8, 0, 1.46, 0, 10.33, 0, 0, 3.1, 24.1
+)
+
+[sub_resource type="StandardMaterial3D" id="RoofGlow"]
+albedo_color = Color(0.418, 0.351, 0.251, 1)
+roughness = 0.81
+emission_enabled = true
+emission = Color(0.68, 0.49, 0.31, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="BoxMesh" id="Unit_RoofGlow"]
+material = SubResource("RoofGlow")
+
+[sub_resource type="MultiMesh" id="EastServiceRow_RoofGlow"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("Unit_RoofGlow")
+buffer = PackedFloat32Array(
+0.6, 0, 0, 53.92, 0, 0.17, 0, 4.235, 0, 0, 0.34, -29,
+0.6, 0, 0, 53.92, 0, 0.17, 0, 4.235, 0, 0, 0.34, -12,
+0.6, 0, 0, 53.92, 0, 0.17, 0, 4.235, 0, 0, 0.34, 4,
+0.6, 0, 0, 53.92, 0, 0.17, 0, 4.235, 0, 0, 0.34, 22.8,
+0.6, 0, 0, 53.92, 0, 0.17, 0, 4.235, 0, 0, 0.34, 37
+)
+
+[sub_resource type="MultiMesh" id="SouthReturn_RailMasonry"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("Unit_RailMasonry")
+buffer = PackedFloat32Array(
+9, 0, 0, 14.5, 0, 6.7, 0, 3.25, 0, 0, 12, 55,
+3.2, 0, 0, 12.8, 0, 1.46, 0, 7.33, 0, 0, 3.1, 52.1
+)
+
+[sub_resource type="MultiMesh" id="SouthReturn_DarkIron"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("Unit_DarkIron")
+buffer = PackedFloat32Array(
+9.24, 0, 0, 14.5, 0, 0.24, 0, 6.72, 0, 0, 12.24, 55,
+9.24, 0, 0, -14.5, 0, 0.24, 0, 6.27, 0, 0, 12.24, 55
+)
+
+[sub_resource type="MultiMesh" id="SouthReturn_EtchedGlass"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("Unit_EtchedGlass")
+buffer = PackedFloat32Array(
+3, 0, 0, 12.5, 0, 1.33, 0, 4.815, 0, 0, 0.05, 61.01,
+3, 0, 0, 16.5, 0, 1.33, 0, 4.815, 0, 0, 0.05, 61.01,
+3, 0, 0, -16.5, 0, 1.33, 0, 4.365, 0, 0, 0.05, 61.01,
+3, 0, 0, -12.5, 0, 1.33, 0, 4.365, 0, 0, 0.05, 61.01
+)
+
+[sub_resource type="MultiMesh" id="SouthReturn_PressedTeal"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("Unit_PressedTeal")
+buffer = PackedFloat32Array(
+9, 0, 0, -14.5, 0, 6.25, 0, 3.025, 0, 0, 12, 55,
+3.2, 0, 0, -16.2, 0, 1.46, 0, 6.88, 0, 0, 3.1, 52.1
+)
+
+[sub_resource type="MultiMesh" id="SouthReturn_ColdStone"]
+transform_format = 1
+instance_count = 1
+mesh = SubResource("Unit_ColdStone")
+buffer = PackedFloat32Array(
+9.16, 0, 0, 0, 0, 1.36, 0, 0.68, 0, 0, 0.42, 59.21
+)
+
+[node name="CityEdge" type="Node3D"]
+script = ExtResource("2_edge")
+
+[node name="Foundations" parent="." type="Node3D"]
+
+[node name="Solids" parent="Foundations" type="StaticBody3D"]
+
+[node name="NorthConnections" parent="." type="Node3D"]
+
+[node name="Solids" parent="NorthConnections" type="StaticBody3D"]
+
+[node name="WestRailWorks" parent="." type="Node3D"]
+
+[node name="Solids" parent="WestRailWorks" type="StaticBody3D"]
+
+[node name="CorporateWard" parent="." type="Node3D"]
+
+[node name="Solids" parent="CorporateWard" type="StaticBody3D"]
+
+[node name="EastServiceRow" parent="." type="Node3D"]
+
+[node name="Solids" parent="EastServiceRow" type="StaticBody3D"]
+
+[node name="SouthReturn" parent="." type="Node3D"]
+
+[node name="Solids" parent="SouthReturn" type="StaticBody3D"]
+
+[node name="NorthPlatform" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(7, -0.315, -82.5)
+shape = SubResource("BoxShape_1")
+
+[node name="EastPlatform" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(44, -0.315, -0.5)
+shape = SubResource("BoxShape_2")
+
+[node name="WestPlatform" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(-37, -0.315, -0.5)
+shape = SubResource("BoxShape_3")
+
+[node name="SouthPlatform" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(7, -0.315, 55)
+shape = SubResource("BoxShape_4")
+
+[node name="SouthWestApron" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(-37, -0.315, 46.5)
+shape = SubResource("BoxShape_5")
+
+[node name="SouthEastApron" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(44, -0.315, 46.5)
+shape = SubResource("BoxShape_6")
+
+[node name="NorthSpine" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(0, -0.05, -67)
+shape = SubResource("BoxShape_7")
+
+[node name="WestWalkNorth" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(-6.8, -0.05, -67)
+shape = SubResource("BoxShape_8")
+
+[node name="EastWalkNorth" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(6.8, -0.05, -70.6)
+shape = SubResource("BoxShape_9")
+
+[node name="EastWalkAtGate" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(6.8, -0.05, -45.5)
+shape = SubResource("BoxShape_10")
+
+[node name="CivicArterial" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(7, -0.05, -94.5)
+shape = SubResource("BoxShape_11")
+
+[node name="NorthArterialWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(7, -0.03, -100.25)
+shape = SubResource("BoxShape_12")
+
+[node name="SouthArterialWalkWest" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(-40.5, -0.03, -88.75)
+shape = SubResource("BoxShape_13")
+
+[node name="ArterialRailCorner" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(-17.05, -0.03, -88.75)
+shape = SubResource("BoxShape_14")
+
+[node name="RailServiceStreet" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(-28, -0.05, -28.5)
+shape = SubResource("BoxShape_15")
+
+[node name="RailServiceWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(-23.825, -0.03, -27.25)
+shape = SubResource("BoxShape_16")
+
+[node name="SouthArterialWalkEast" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(27.3, -0.03, -88.75)
+shape = SubResource("BoxShape_17")
+
+[node name="CorporateConnector" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(25, -0.05, -49.1)
+shape = SubResource("BoxShape_18")
+
+[node name="UtilityCollector" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(49, -0.05, -25.5)
+shape = SubResource("BoxShape_19")
+
+[node name="CollectorEastWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(53.75, -0.03, -25.5)
+shape = SubResource("BoxShape_20")
+
+[node name="CollectorWestWalkNorth" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(44.25, -0.03, -69.35)
+shape = SubResource("BoxShape_21")
+
+[node name="CollectorWestWalkMiddle" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(44.25, -0.03, -18.625)
+shape = SubResource("BoxShape_22")
+
+[node name="CollectorWestWalkSouth" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(44.25, -0.03, 28.125)
+shape = SubResource("BoxShape_23")
+
+[node name="EastServiceTee" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(33.75, -0.05, 13.5)
+shape = SubResource("BoxShape_24")
+
+[node name="NorthServiceWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(32.5, -0.03, 8.65)
+shape = SubResource("BoxShape_25")
+
+[node name="SouthServiceWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(32.5, -0.03, 18.35)
+shape = SubResource("BoxShape_25")
+
+[node name="SouthServiceStub" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(0, -0.05, 51.5)
+shape = SubResource("BoxShape_26")
+
+[node name="SouthServiceWestWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(-6.8, -0.05, 51.5)
+shape = SubResource("BoxShape_27")
+
+[node name="SouthServiceEastWalk" parent="NorthConnections/Solids" type="CollisionShape3D"]
+position = Vector3(6.8, -0.05, 51.5)
+shape = SubResource("BoxShape_27")
+
+[node name="NorthRetainingWall" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(7, 0.76, -117.77)
+shape = SubResource("BoxShape_28")
+
+[node name="WestRetainingWall" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(-51.77, 0.76, -27.27)
+shape = SubResource("BoxShape_29")
+
+[node name="EastRetainingWall" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(65.77, 0.76, -27.27)
+shape = SubResource("BoxShape_29")
+
+[node name="SouthRetainingWall" parent="Foundations/Solids" type="CollisionShape3D"]
+position = Vector3(7, 0.76, 62.77)
+shape = SubResource("BoxShape_30")
+
+[node name="FreightMaintenance" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-40.5, 3.1, -24)
+shape = SubResource("BoxShape_31")
+
+[node name="FreightMaintenancePlant" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-44.2, 7.03, -27.9)
+shape = SubResource("BoxShape_32")
+
+[node name="MaterialsShed" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-42, 3.65, 14.5)
+shape = SubResource("BoxShape_33")
+
+[node name="MaterialsShedPlant" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-46.2, 8.13, 10.1)
+shape = SubResource("BoxShape_32")
+
+[node name="RailStreetStop" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-28, 0.68, 33.2)
+shape = SubResource("BoxShape_34")
+
+[node name="FreightExchange" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-39, 7.05, -57.5)
+shape = SubResource("BoxShape_35")
+
+[node name="FreightExchangePlant" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-44.2, 14.93, -61.9)
+shape = SubResource("BoxShape_32")
+
+[node name="PressHall" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-17.5, 4.65, -74)
+shape = SubResource("BoxShape_36")
+
+[node name="PressHallPlant" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-21.2, 10.13, -78.9)
+shape = SubResource("BoxShape_32")
+
+[node name="RailRepair" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-40.5, 4.1, -79.5)
+shape = SubResource("BoxShape_37")
+
+[node name="RailRepairPlant" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-45.2, 9.03, -83.9)
+shape = SubResource("BoxShape_32")
+
+[node name="ExchangeTower" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-40, 14.4, -60)
+shape = SubResource("BoxShape_38")
+
+[node name="PressStair" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-21, 11, -76.5)
+shape = SubResource("BoxShape_39")
+
+[node name="NorthRailDepot" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-28, 5.95, -109.5)
+shape = SubResource("BoxShape_40")
+
+[node name="NorthRailDepotPlant" parent="WestRailWorks/Solids" type="CollisionShape3D"]
+position = Vector3(-36.2, 12.73, -111.9)
+shape = SubResource("BoxShape_32")
+
+[node name="HeadquartersPlot" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(25.75, -0.05, -65.1)
+shape = SubResource("BoxShape_41")
+
+[node name="CorporateWalk" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(21.8, 0.006, -49.1)
+shape = SubResource("BoxShape_42")
+
+[node name="CivicRegistry" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(20, 3.85, -83.5)
+shape = SubResource("BoxShape_43")
+
+[node name="CivicRegistrySetback" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(19.65, 12.65, -83.625)
+shape = SubResource("BoxShape_44")
+
+[node name="CreditArchive" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(31, 4.95, -108.6)
+shape = SubResource("BoxShape_45")
+
+[node name="CreditArchiveSetback" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(30.65, 15.8, -108.725)
+shape = SubResource("BoxShape_46")
+
+[node name="DistrictAdministration" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(60, 3.8, -71)
+shape = SubResource("BoxShape_47")
+
+[node name="DistrictAdministrationSetback" parent="CorporateWard/Solids" type="CollisionShape3D"]
+position = Vector3(59.65, 10.95, -71.125)
+shape = SubResource("BoxShape_48")
+
+[node name="NoTrashHeadquarters" parent="." instance=ExtResource("1_hq")]
+position = Vector3(25, 0, -65)
+rotation = Vector3(0, -0.4363323, 0)
+switch_distance = 26.0
+hysteresis = 3.0
+
+[node name="PumpWorks" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(35, 3.85, -25.5)
+shape = SubResource("BoxShape_49")
+
+[node name="PumpWorksPlant" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(31.8, 8.53, -28.9)
+shape = SubResource("BoxShape_32")
+
+[node name="PublicUtilityStores" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(34.5, 4.75, 27.625)
+shape = SubResource("BoxShape_50")
+
+[node name="PublicUtilityStoresPlant" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(30.8, 10.33, 24.1)
+shape = SubResource("BoxShape_32")
+
+[node name="PowerExchange" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(59.85, 5.7, 13)
+shape = SubResource("BoxShape_51")
+
+[node name="PowerExchangePlant" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(58.2, 12.23, 9.1)
+shape = SubResource("BoxShape_32")
+
+[node name="CollectorPost0" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(54.06, 2.17, -29)
+shape = SubResource("BoxShape_52")
+
+[node name="CollectorPost1" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(54.06, 2.17, -12)
+shape = SubResource("BoxShape_52")
+
+[node name="CollectorPost2" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(54.06, 2.17, 4)
+shape = SubResource("BoxShape_52")
+
+[node name="CollectorPost3" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(54.06, 2.17, 22.8)
+shape = SubResource("BoxShape_52")
+
+[node name="CollectorPost4" parent="EastServiceRow/Solids" type="CollisionShape3D"]
+position = Vector3(54.06, 2.17, 37)
+shape = SubResource("BoxShape_52")
+
+[node name="CrewSupply" parent="SouthReturn/Solids" type="CollisionShape3D"]
+position = Vector3(14.5, 3.25, 55)
+shape = SubResource("BoxShape_53")
+
+[node name="CrewSupplyPlant" parent="SouthReturn/Solids" type="CollisionShape3D"]
+position = Vector3(12.8, 7.33, 52.1)
+shape = SubResource("BoxShape_32")
+
+[node name="MeterStores" parent="SouthReturn/Solids" type="CollisionShape3D"]
+position = Vector3(-14.5, 3.025, 55)
+shape = SubResource("BoxShape_54")
+
+[node name="MeterStoresPlant" parent="SouthReturn/Solids" type="CollisionShape3D"]
+position = Vector3(-16.2, 6.88, 52.1)
+shape = SubResource("BoxShape_32")
+
+[node name="SouthStreetStop" parent="SouthReturn/Solids" type="CollisionShape3D"]
+position = Vector3(0, 0.68, 59.21)
+shape = SubResource("BoxShape_55")
+
+[node name="Subgrade" parent="Foundations" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("Foundations_Subgrade")
+
+[node name="Asphalt" parent="NorthConnections" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("NorthConnections_Asphalt")
+
+[node name="Concrete" parent="NorthConnections" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("NorthConnections_Concrete")
+
+[node name="RoutePaint" parent="NorthConnections" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("NorthConnections_RoutePaint")
+
+[node name="DarkIron" parent="Foundations" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("Foundations_DarkIron")
+
+[node name="RailMasonry" parent="WestRailWorks" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("WestRailWorks_RailMasonry")
+
+[node name="DarkIron" parent="WestRailWorks" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("WestRailWorks_DarkIron")
+
+[node name="EtchedGlass" parent="WestRailWorks" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("WestRailWorks_EtchedGlass")
+
+[node name="PressedTeal" parent="WestRailWorks" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("WestRailWorks_PressedTeal")
+
+[node name="ColdStone" parent="WestRailWorks" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("WestRailWorks_ColdStone")
+
+[node name="Concrete" parent="CorporateWard" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("CorporateWard_Concrete")
+
+[node name="ColdStone" parent="CorporateWard" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("CorporateWard_ColdStone")
+
+[node name="EtchedGlass" parent="CorporateWard" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("CorporateWard_EtchedGlass")
+
+[node name="DarkIron" parent="CorporateWard" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("CorporateWard_DarkIron")
+
+[node name="PressedTeal" parent="EastServiceRow" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("EastServiceRow_PressedTeal")
+
+[node name="DarkIron" parent="EastServiceRow" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("EastServiceRow_DarkIron")
+
+[node name="EtchedGlass" parent="EastServiceRow" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("EastServiceRow_EtchedGlass")
+
+[node name="ColdStone" parent="EastServiceRow" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("EastServiceRow_ColdStone")
+
+[node name="RoofGlow" parent="EastServiceRow" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("EastServiceRow_RoofGlow")
+
+[node name="RailMasonry" parent="SouthReturn" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("SouthReturn_RailMasonry")
+
+[node name="DarkIron" parent="SouthReturn" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("SouthReturn_DarkIron")
+
+[node name="EtchedGlass" parent="SouthReturn" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("SouthReturn_EtchedGlass")
+
+[node name="PressedTeal" parent="SouthReturn" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("SouthReturn_PressedTeal")
+
+[node name="ColdStone" parent="SouthReturn" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("SouthReturn_ColdStone")

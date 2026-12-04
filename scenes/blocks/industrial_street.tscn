@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=3]
+[gd_scene load_steps=100 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
@@ -18,6 +18,10 @@
 [ext_resource type="Material" path="res://assets/materials/first_street/daylight_shutter.tres" id="day_shutter"]
 [ext_resource type="Material" path="res://assets/materials/first_street/daylight_seating.tres" id="day_seating"]
 [ext_resource type="Material" path="res://assets/materials/first_street/daylight_canopy.tres" id="day_canopy"]
+[ext_resource type="PackedScene" path="res://scenes/props/landmarks/eli_operations_hub.tscn" id="9_eli"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/city_edge.tscn" id="10_city_edge"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/eli_crew_court.tscn" id="11_eli_court"]
+[ext_resource type="PackedScene" path="res://assets/models/eli_operations_hub_lod1.glb" id="12_eli_shadow"]
 
 [sub_resource type="StandardMaterial3D" id="mat_road"]
 albedo_color = Color(0.14902, 0.18824, 0.22353, 1)
@@ -771,112 +775,16 @@ rotation = Vector3(0, 1.5707963, 0)
 position = Vector3(0, 1.5, 0.095)
 shape = SubResource("Shape_second_shift_frontage")
 
-[node name="WestFactory_3" type="StaticBody3D" parent="Architecture"]
-position = Vector3(-15, 5.9, 28)
+[node name="EliCrewCourt" parent="Architecture" instance=ExtResource("11_eli_court")]
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_3" groups=["day_cement_cladding"]]
-mesh = SubResource("mesh_box_23")
+[node name="EliOperationsHub" parent="Architecture" instance=ExtResource("9_eli")]
+position = Vector3(-16.1, 0, 28)
+rotation = Vector3(0, 1.5707963, 0)
 
-[node name="Collider" type="CollisionShape3D" parent="Architecture/WestFactory_3"]
-shape = SubResource("shape_box_24")
+[node name="ShadowProxy" parent="Architecture/EliOperationsHub" instance=ExtResource("12_eli_shadow")]
+visible = false
 
-[node name="WestFactory_3_RoofCap" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-15, 11.99, 28)
-mesh = SubResource("mesh_box_13")
-
-[node name="WestFactory_3_DoorPanel" type="MeshInstance3D" parent="Architecture" groups=["day_shutter"]]
-position = Vector3(-9.69, 1.57, 31.2)
-mesh = SubResource("mesh_box_14")
-
-[node name="WestFactory_3_DoorRim" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.61, 3.15, 31.2)
-mesh = SubResource("mesh_box_15")
-
-[node name="WestFactory_3_SignBar" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.69, 4.35, 28)
-mesh = SubResource("mesh_box_16")
-
-[node name="WestFactory_3_SignText" type="Label3D" parent="Architecture"]
-position = Vector3(-9.52, 4.37, 28)
-rotation = Vector3(0, 1.5708, 0)
-text = "Citizen Foundry"
-font_size = 40
-pixel_size = 0.010
-modulate = Color(0.98, 0.81, 0.55, 1)
-outline_modulate = Color(0.02, 0.06, 0.08, 1)
-outline_size = 10
-
-[node name="WestFactory_3_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 6.45, 20.8)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_0_0" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 5.42, 20.8)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 6.45, 25.5)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_0_1" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 5.42, 25.5)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 6.45, 30.5)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_0_2" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 5.42, 30.5)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 6.45, 35.2)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_0_3" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 5.42, 35.2)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 9.48, 20.8)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_1_0" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 8.45, 20.8)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 9.48, 25.5)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_1_1" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 8.45, 25.5)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 9.48, 30.5)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_1_2" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 8.45, 30.5)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
-position = Vector3(-9.69, 9.48, 35.2)
-mesh = SubResource("mesh_box_17")
-
-[node name="WestFactory_3_WindowSill_1_3" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.665, 8.45, 35.2)
-mesh = SubResource("mesh_box_18")
-
-[node name="WestFactory_3_RoofVent" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-17.4, 12.65, 21.5)
-mesh = SubResource("mesh_cylinder_19")
-
-[node name="WestFactory_3_AccentFrame" type="MeshInstance3D" parent="Architecture"]
-position = Vector3(-9.69, 0.25, 28)
-mesh = SubResource("mesh_box_20")
+[node name="CityEdge" parent="Architecture" instance=ExtResource("10_city_edge")]
 
 [node name="EastFactory_1" type="StaticBody3D" parent="Architecture"]
 position = Vector3(15, 6.9, -28)
@@ -1751,6 +1659,25 @@ spot_angle = 40.0
 spot_angle_attenuation = 1.1
 shadow_enabled = false
 visible = false
+
+[node name="CrewEntryPractical" type="SpotLight3D" parent="Atmosphere" groups=["night_lights"]]
+position = Vector3(-10.53, 2.80, 24.75)
+rotation = Vector3(-1.25, -1.5707963, 0)
+light_color = Color(1, 0.76, 0.48, 1)
+light_energy = 2.05
+spot_range = 4.4
+spot_angle = 46.0
+spot_angle_attenuation = 1.1
+visible = false
+
+[node name="CrewInteriorBounce" type="SpotLight3D" parent="Atmosphere"]
+position = Vector3(-16.95, 3.73, 28.4)
+rotation = Vector3(-1.22, 1.5707963, 0)
+light_color = Color(1, 0.87, 0.69, 1)
+light_energy = 1.55
+spot_range = 7.25
+spot_angle = 63.0
+spot_angle_attenuation = 0.65
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Atmosphere"]
 environment = SubResource("env_factory")

@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_PROXY_RUN {"index":0,"phase":"day","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3","view":"spawn"}
+CITY_PROXY_METRIC {"cpu_ms":1.87,"draws":351,"fps":55.9,"gpu_ms":16.04,"index":0,"p95_wall_ms":22.54,"preset":"High","primitives":119478,"shadow_draws":207,"shadow_primitives":184043,"variant":"detailed-caster"}
+CITY_PROXY_METRIC {"cpu_ms":1.03,"draws":351,"fps":159.0,"gpu_ms":4.69,"index":0,"p95_wall_ms":7.49,"preset":"Performance","primitives":87401,"shadow_draws":207,"shadow_primitives":131456,"variant":"detailed-caster"}
+LIGHTING_REVIEW_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_PROXY_RUN {"index":1,"phase":"day","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3","view":"spawn"}
+CITY_PROXY_METRIC {"cpu_ms":2.41,"draws":351,"fps":51.09,"gpu_ms":17.49,"index":1,"p95_wall_ms":24.14,"preset":"High","primitives":119478,"shadow_draws":199,"shadow_primitives":87947,"variant":"authored-proxy"}
+CITY_PROXY_METRIC {"cpu_ms":1.41,"draws":351,"fps":132.92,"gpu_ms":5.87,"index":1,"p95_wall_ms":9.64,"preset":"Performance","primitives":87401,"shadow_draws":199,"shadow_primitives":86728,"variant":"authored-proxy"}
+LIGHTING_REVIEW_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_PROXY_RUN {"index":2,"phase":"day","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3","view":"spawn"}
+CITY_PROXY_METRIC {"cpu_ms":2.32,"draws":351,"fps":52.29,"gpu_ms":17.31,"index":2,"p95_wall_ms":23.35,"preset":"High","primitives":119478,"shadow_draws":199,"shadow_primitives":87947,"variant":"authored-proxy"}
+CITY_PROXY_METRIC {"cpu_ms":1.73,"draws":351,"fps":116.34,"gpu_ms":6.75,"index":2,"p95_wall_ms":12.34,"preset":"Performance","primitives":87401,"shadow_draws":199,"shadow_primitives":86728,"variant":"authored-proxy"}
+LIGHTING_REVIEW_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_PROXY_RUN {"index":3,"phase":"day","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3","view":"spawn"}
+CITY_PROXY_METRIC {"cpu_ms":2.59,"draws":351,"fps":40.59,"gpu_ms":22.56,"index":3,"p95_wall_ms":33.1,"preset":"High","primitives":119478,"shadow_draws":207,"shadow_primitives":184043,"variant":"detailed-caster"}
+CITY_PROXY_METRIC {"cpu_ms":2.03,"draws":351,"fps":95.55,"gpu_ms":8.29,"index":3,"p95_wall_ms":16.14,"preset":"Performance","primitives":87401,"shadow_draws":207,"shadow_primitives":131456,"variant":"detailed-caster"}
+LIGHTING_REVIEW_OK

@@ -1,0 +1,52 @@
+extends "res://tools/godot/city_shadow_review.gd"
+## Adjacent native sample pairs isolate detailed workshop casting at spawn.
+
+func _run() -> void:
+    var args := OS.get_cmdline_user_args()
+    if args.size() != 4 or DisplayServer.get_name() != "Windows" or root.size != SIZE or RenderingServer.get_current_rendering_method() != "forward_plus":
+        push_error("Expected Windows Forward+ at 1920 × 1080 with -- OUTPUT EXACT_SHA detailed|proxy INDEX")
+        quit(2)
+        return
+    output_dir = args[0]
+    if DirAccess.make_dir_recursive_absolute(output_dir) != OK:
+        quit(2)
+        return
+    var main := MAIN.instantiate()
+    root.add_child(main)
+    current_scene = main
+    street = main.get_node("FirstStreet")
+    var player := street.get_node("Player") as CharacterBody3D
+    player.set_physics_process(false)
+    eye = player.get_node("Camera3D")
+    graphics = root.get_node("GraphicsSettings")
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+    Engine.max_fps = 0
+    viewport_rid = root.get_viewport_rid()
+    RenderingServer.viewport_set_measure_render_time(viewport_rid, true)
+    var hub := street.get_node("Architecture/EliOperationsHub")
+    var close := hub.get_node("Close")
+    var parts := close.find_children("*", "MeshInstance3D", true, false)
+    var proxy := hub.get_node("ShadowProxy") as Node3D
+    _pose("spawn")
+    _night(false)
+    var use_proxy := args[2] == "proxy"
+    var index := int(args[3])
+    var cast := GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if use_proxy else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+    for node in parts:
+        var mesh := node as MeshInstance3D
+        mesh.cast_shadow = cast
+    proxy.visible = use_proxy
+    print("CITY_PROXY_RUN ", JSON.stringify({"sha":args[1],"view":"spawn","phase":"day","index":index}))
+    for preset in ["High", "Performance"]:
+        graphics.call("select_preset", preset, false)
+        await _warm()
+        var data := await _sample(2500000)
+        data["preset"] = preset
+        data["variant"] = "authored-proxy" if use_proxy else "detailed-caster"
+        data["index"] = index
+        print("CITY_PROXY_METRIC ", JSON.stringify(data))
+        if preset == "High" and index < 2:
+            var image := root.get_texture().get_image()
+            _check(image.save_png(output_dir.path_join("spawn-%s.png" % data["variant"])) == OK, "proxy screenshot")
+    _finish()

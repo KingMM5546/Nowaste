@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+CITY_REVIEW_RUN {"adapter":"Intel(R) Iris(R) Xe Graphics","driver":"d3d12","mode":"motion","sha":"ba3f4d3451268cea775e080ab8d74c46ca854c1a","subject":"before","viewport":"(1920, 1080)"}
+CITY_WALK_METRIC {"cpu_ms":1.72701832979134,"elapsed_s":14.453659,"fps":44.7637515178682,"frames":647,"gpu_ms":19.6495166996716,"phase":"day","preset":"High","subject":"before"}
+CITY_WALK_METRIC {"cpu_ms":1.00354294195408,"elapsed_s":14.440025,"fps":56.7866052863482,"frames":820,"gpu_ms":15.098809070122,"phase":"night","preset":"High","subject":"before"}
+CITY_WALK_METRIC {"cpu_ms":1.1500200316888,"elapsed_s":14.44068,"fps":119.592706160652,"frames":1727,"gpu_ms":5.62419364323972,"phase":"day","preset":"Performance","subject":"before"}
+CITY_WALK_METRIC {"cpu_ms":0.889195992306394,"elapsed_s":14.439037,"fps":141.075890310413,"frames":2037,"gpu_ms":5.14238348367698,"phase":"night","preset":"Performance","subject":"before"}
+LIGHTING_REVIEW_OK

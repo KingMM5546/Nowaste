@@ -74,10 +74,6 @@ rotation = Vector3(0, 1.5707963267948966, 0)
 position = Vector3(-9.8, 0, 0)
 rotation = Vector3(0, 1.5707963267948966, 0)
 
-[node name="WestFactory3Trim" instance=ExtResource("1_trim") parent="."]
-position = Vector3(-9.8, 0, 28)
-rotation = Vector3(0, 1.5707963267948966, 0)
-
 [node name="EastFactory1Trim" instance=ExtResource("1_trim") parent="."]
 position = Vector3(9.8, 0, -28)
 rotation = Vector3(0, -1.5707963267948966, 0)
@@ -91,8 +87,7 @@ position = Vector3(9.8, 0, 28)
 rotation = Vector3(0, -1.5707963267948966, 0)
 
 [node name="ShiftLineSouthbound" type="Node3D" parent="."]
-position = Vector3(-9.776, 1.8, 23.5)
-rotation = Vector3(0, 1.5707963267948966, 0)
+position = Vector3(-13, 1.8, 35.026)
 
 [node name="Backplate" type="MeshInstance3D" parent="ShiftLineSouthbound"]
 mesh = SubResource("EnamelBackplate")

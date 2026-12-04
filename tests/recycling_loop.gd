@@ -19,7 +19,7 @@ func run(tree: SceneTree) -> PackedStringArray:
     _loop = _demo.get_node("CollectionLoop")
     var positions := _loop.spawn_points
     positions.append(positions[0]) # Occupied by the first asset.
-    positions.append(Vector3(-7.1, 0.0, -100.0)) # Outside the street floor.
+    positions.append(positions[0] + Vector3.UP * 2.0) # No floor within the placement probe's range.
     var obstructed := Vector3(-7.1, 0.0, -31.7)
     positions.append(obstructed)
     var obstacle := _wall(obstructed + Vector3.UP * 0.42, Vector3(0.6, 0.84, 0.6))

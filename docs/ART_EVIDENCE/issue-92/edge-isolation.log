@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_EDGE_RUN {"index":0,"preset":"Performance","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3"}
+CITY_EDGE_METRIC {"cpu_ms":1.43,"draws":153,"fps":163.27,"gpu_ms":4.36,"index":0,"p95_wall_ms":6.92,"phase":"day","primitives":10733,"shadow_draws":471,"shadow_primitives":100280,"skyline":true,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":1.28,"draws":173,"fps":150.59,"gpu_ms":4.88,"index":0,"p95_wall_ms":8.68,"phase":"day","primitives":12697,"shadow_draws":448,"shadow_primitives":100104,"skyline":true,"view":"recycler-6m"}
+CITY_EDGE_METRIC {"cpu_ms":1.02,"draws":146,"fps":122.66,"gpu_ms":6.09,"index":0,"p95_wall_ms":11.19,"phase":"night","primitives":10583,"shadow_draws":0,"shadow_primitives":0,"skyline":true,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":0.82,"draws":160,"fps":143.38,"gpu_ms":5.15,"index":0,"p95_wall_ms":8.03,"phase":"night","primitives":12127,"shadow_draws":0,"shadow_primitives":0,"skyline":true,"view":"recycler-6m"}
+LIGHTING_REVIEW_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_EDGE_RUN {"index":1,"preset":"Performance","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3"}
+CITY_EDGE_METRIC {"cpu_ms":1.6,"draws":144,"fps":151.95,"gpu_ms":4.73,"index":1,"p95_wall_ms":7.79,"phase":"day","primitives":9869,"shadow_draws":471,"shadow_primitives":100280,"skyline":false,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":1.5,"draws":164,"fps":137.16,"gpu_ms":5.52,"index":1,"p95_wall_ms":9.42,"phase":"day","primitives":11833,"shadow_draws":448,"shadow_primitives":100104,"skyline":false,"view":"recycler-6m"}
+CITY_EDGE_METRIC {"cpu_ms":0.65,"draws":137,"fps":152.38,"gpu_ms":4.85,"index":1,"p95_wall_ms":7.12,"phase":"night","primitives":9719,"shadow_draws":0,"shadow_primitives":0,"skyline":false,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":0.71,"draws":151,"fps":156.37,"gpu_ms":4.63,"index":1,"p95_wall_ms":7.87,"phase":"night","primitives":11263,"shadow_draws":0,"shadow_primitives":0,"skyline":false,"view":"recycler-6m"}
+LIGHTING_REVIEW_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_EDGE_RUN {"index":2,"preset":"Performance","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3"}
+CITY_EDGE_METRIC {"cpu_ms":1.29,"draws":144,"fps":163.12,"gpu_ms":4.4,"index":2,"p95_wall_ms":7.46,"phase":"day","primitives":9869,"shadow_draws":471,"shadow_primitives":100280,"skyline":false,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":1.17,"draws":164,"fps":158.97,"gpu_ms":4.59,"index":2,"p95_wall_ms":8.08,"phase":"day","primitives":11833,"shadow_draws":448,"shadow_primitives":100104,"skyline":false,"view":"recycler-6m"}
+CITY_EDGE_METRIC {"cpu_ms":0.62,"draws":137,"fps":156.29,"gpu_ms":4.71,"index":2,"p95_wall_ms":8.23,"phase":"night","primitives":9719,"shadow_draws":0,"shadow_primitives":0,"skyline":false,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":0.69,"draws":151,"fps":155.32,"gpu_ms":4.72,"index":2,"p95_wall_ms":7.3,"phase":"night","primitives":11263,"shadow_draws":0,"shadow_primitives":0,"skyline":false,"view":"recycler-6m"}
+LIGHTING_REVIEW_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+CITY_EDGE_RUN {"index":3,"preset":"Performance","sha":"f1efa1e53e1fe0398d0c53194a9a8c31e2157aa3"}
+CITY_EDGE_METRIC {"cpu_ms":1.35,"draws":153,"fps":166.42,"gpu_ms":4.18,"index":3,"p95_wall_ms":8.04,"phase":"day","primitives":10733,"shadow_draws":471,"shadow_primitives":100280,"skyline":true,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":1.16,"draws":173,"fps":160.07,"gpu_ms":4.56,"index":3,"p95_wall_ms":7.17,"phase":"day","primitives":12697,"shadow_draws":448,"shadow_primitives":100104,"skyline":true,"view":"recycler-6m"}
+CITY_EDGE_METRIC {"cpu_ms":0.72,"draws":146,"fps":151.81,"gpu_ms":4.86,"index":3,"p95_wall_ms":8.34,"phase":"night","primitives":10583,"shadow_draws":0,"shadow_primitives":0,"skyline":true,"view":"recycler-2m"}
+CITY_EDGE_METRIC {"cpu_ms":0.66,"draws":160,"fps":164.86,"gpu_ms":4.41,"index":3,"p95_wall_ms":6.8,"phase":"night","primitives":12127,"shadow_draws":0,"shadow_primitives":0,"skyline":true,"view":"recycler-6m"}
+LIGHTING_REVIEW_OK
