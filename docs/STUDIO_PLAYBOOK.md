@@ -23,19 +23,31 @@ No tool replaces creative-director judgment or the Godot renderer. Additional to
 - Industrial street PR #3: CI passed; user reports basics work. **Architectural blockout accepted as basis for art production**, NOT the final 8/10 visual-quality signoff.
 - Direction C (Industrial Satire) is approved. See ART_BIBLE.md.
 - Active objective: One compelling first street, not another district or full campaign.
-- RECLAIM-01's original Blender/GLB asset is delivered in dev via PR #15. The next integration is #7: the agent may place the model in the repaired Dev street after technical checks without individual owner art signoff. The Creative Director judges the full integrated Dev scene at Gate 1 #29 before Staging.
+- RECLAIM-01 source PR #15 and in-street integration PR #69 are merged into dev. Storefront-source PR #68 is also merged; source assets are not yet installed in the street. QA #28 is independently testing the integrated recycler and opened P1 nighttime performance finding #70. The Creative Director judges the full integrated Dev scene at Gate 1 #29 before Staging.
 
 ## Concurrency and ownership
 
-**At most two active production worktrees to start.** More parallel agents means more merge conflict and inconsistent art if there is no completed review pipeline.
+**Owner capacity update (December 3, 2026): no fixed two-agent cap.** Use additional specialized Codex agents when their scopes and files are genuinely independent. Start with four productive concurrent tracks where available; expand or reduce based on GitHub CI throughput, conflicts and review overhead, not an arbitrary global slot number. Each task has one accountable role, its own branch/worktree, explicit dependencies and a written file-ownership boundary.
 
 | Track | Branch prefix | Owns | Must not edit |
 | --- | --- | --- | --- |
 | Art / Blender | art/ | tools/blender/, assets/source/, assets/models/, manifest, prop briefs | world layout, economy, player controller |
 | QA / presentation | qa/ | tests/, tools/, evidence capture, docs/QA_* | art source, major layout |
-| Integration (serial) | feat/ | scenes/blocks/, scenes/props/, player script (approved changes only) | unrelated branches/worktrees |
+| World integration (one editor per scene) | feat/, art/ | Shared authored street scene and related layout tests for its designated PR | concurrent edits to that same world scene, recycler source unless explicitly assigned |
+| Dev build/release tooling | feat/, chore/ | Windows export presets, `docs/DEV_BUILD_PLAYTEST.md`, scoped `.github/workflows/` tasks | live world geometry, collider, art source; workflow PRs need owner review |
+| Performance investigation | perf/, fix/ | Dedicated profiling probes, diagnostic scripts, recycler-specific materials/wrapper changes after evidence | the shared street scene when the facade agent owns it; graphics presets without regression evidence |
+| Design/specification | docs/ | Early standalone future-loop narrative/design briefs, no gameplay code | current Gate 1 scene or authorizing Gate 2 implementation |
 
-Never have two agents editing the same scene or AGENTS.md concurrently. Build separate pull requests; agents may merge green PRs into dev in dependency order, using [DEV_AUTOMERGE.md](DEV_AUTOMERGE.md). A broken Dev merge triggers [DEV_ROLLBACK.md](DEV_ROLLBACK.md). The interactive machine and hand rig are separate future work.
+## Parallel-work coordination contract
+
+1. **One issue, one owner, one worktree per agent.** The producer records for each active task its owned paths, excluded paths, prerequisite merge SHA and whether it is source-only or changes the integrated world.
+2. **Single writer for collision hotspots.** Only one agent at a time may edit `scenes/blocks/industrial_street.tscn`, the same asset/manifest section, a shared Godot UI scene or a specific CI/workflow file. Other agents may build non-conflicting source assets, review a pinned SHA, or produce diagnostic evidence in separate paths. Coordinate shared `assets/asset_manifest.json` changes explicitly.
+3. **QA pins the version under test.** QA can test Dev while other agents work on feature branches. Record the exact baseline SHA; do not silently compare the QA baseline against a newly merged scene. Recheck current Dev after the change merges.
+4. **Integrate serially, develop in parallel.** When branches are ready, merge them into `dev` one at a time, resynchronizing each following branch and rerunning all three exact-head PR checks. Freeze new merges temporarily if post-merge Dev validation fails; use [DEV_ROLLBACK.md](DEV_ROLLBACK.md) to fix or revert.
+5. **Scale by throughput rather than slot counts.** A useful starting assignment is [QA] #28 (read-only performance/collision), [Dev] #67 (Windows preview export), [Art] #71 (street facade placement, sole owner of world scene), and [Dev] (performance) #70 (independent recycler rendering diagnosis, avoiding the shared street scene). Additional source-only design/art tasks are fine if dependencies permit. Later Gate 2 implementation remains blocked until Gate 1 acceptance.
+6. **Owner authority unchanged.** Agents may integrate passing scoped changes into `dev` under [DEV_AUTOMERGE.md](DEV_AUTOMERGE.md), but cannot self-merge security/CI policy changes or promote `dev → staging → main`. No agent may impersonate personal `*` approval.
+
+The interactive machine and hand rig remain separate future work. Keep each PR focused, evidence-backed and reversible.
 
 ## Definition of Done for every deliverable
 
@@ -50,10 +62,12 @@ Never have two agents editing the same scene or AGENTS.md concurrently. Build se
 
 Open C:\NoWaste in Codex. For each issue, assign **one narrow task** and give its GitHub issue URL. Ask Codex to read AGENTS.md, ART_BIBLE.md, the issue, and applicable asset/QA instructions. Have it work on a fresh branch/worktree and deliver a PR with validation results. No "build the whole game" prompts.
 
-Suggested current prompts:
-- **[Dev] #7 (integration):** "Instance the existing RECLAIM-01 wrapper into the current dev street, preserving the x≈−6.2 sidewalk clearance and perimeter repair, with actual Godot Windows before/after captures and tests. Open a PR into dev, verify the three exact-head CI checks and self-merge through the guard. Do not touch staging/main or gameplay economics."
-- **[Art] #26 (independent detail pack):** "Create two or three original Industrial Satire storefront facade/signage/finish assets with editable Blender sources, GLBs, provenance and true Godot review captures. Do not edit scenes/blocks/industrial_street.tscn while #7 integrates the recycler; merge your scoped asset PR into dev after checks."
-- **[QA] #28 (after integration):** "Measure actual RECLAIM-01 GLB LOD behavior and visible FPS/primitive changes on integrated Dev at Ultra/High/Balanced/Performance, distinguishing render resolution from mesh detail. Log findings as independent issues and block Staging readiness for serious problems."
+Suggested next tasks (see the issue for full acceptance and owned paths):
+- **[QA] #28:** Validate actual RECLAIM-01 GLB LOD, perf and collisions on pinned merged Dev; publish issues for objective regressions.
+- **[Dev] #67:** Build an on-demand downloadable Windows Dev preview workflow/artifact. Treat `.github/workflows/` as security-sensitive: owner reviews the PR; do not self-merge.
+- **[Art] #71:** Place the two completed PR #68 storefront models into the industrial street, taking exclusive ownership of that scene and preserving tested recycler/boundary routes. Coordinate merge timing with QA baselines.
+- **[Dev] (performance) #70:** Diagnose and fix the measured night-frame regression via independent probes and recycler-specific changes; do not edit the world street scene while #71 owns it. Verify improvement on exact benchmark views, not guesses.
+- **[Design] #30 (optional draft only):** Write a bounded first-five-minute-loop design proposal without implementing Gate 2 before Gate 1 approval.
 
 Keep all tests and captures attached to their originating PR. Codex may act on local worktrees, but ChatGPT's GitHub connector does not access files on your Windows disk unless you commit/push them.
 

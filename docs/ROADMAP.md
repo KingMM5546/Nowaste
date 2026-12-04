@@ -28,7 +28,7 @@ The game's approved visual direction is **C — Industrial Satire**. Godot is pi
 - [#13](https://github.com/KingMM5546/Nowaste/issues/13) / [PR #18](https://github.com/KingMM5546/Nowaste/pull/18): perimeter defect independently QA-verified and **merged into dev**; original defect issue closed.
 - [#16](https://github.com/KingMM5546/Nowaste/issues/16) / [PR #19](https://github.com/KingMM5546/Nowaste/pull/19): player graphics menu/persistence independently QA-tested and **merged into dev**; further real production-model LOD QA is tracked in #28.
 - [#25](https://github.com/KingMM5546/Nowaste/issues/25) is **closed** after independent QA passed both PR #18 and PR #19. Their features are in dev.
-- [#5](https://github.com/KingMM5546/Nowaste/issues/5) is closed as delivered. [#7](https://github.com/KingMM5546/Nowaste/issues/7) may now integrate the tested source into Dev; final owner visual judgment occurs at [#29](https://github.com/KingMM5546/Nowaste/issues/29).
+- [#5](https://github.com/KingMM5546/Nowaste/issues/5) and #7 are closed. [PR #68](https://github.com/KingMM5546/Nowaste/pull/68) delivers standalone storefront assets, and [PR #69](https://github.com/KingMM5546/Nowaste/pull/69) integrates the recycler in the street; both are merged into Dev. [#71](https://github.com/KingMM5546/Nowaste/issues/71) owns storefront placement, and [#28](https://github.com/KingMM5546/Nowaste/issues/28) is the independent integrated QA task. The owner judges full street quality at #29.
 - [#9](https://github.com/KingMM5546/Nowaste/issues/9) is a release-safety blocker: GitHub reported `protected=false` for `main`, `staging`, `dev`; private repository rulesets API returned plan-related 403. Actions checks alone cannot prevent direct pushes.
 
 ## Dependency graph
@@ -60,13 +60,18 @@ flowchart TD
 
 ## Immediate execution queue (not a calendar)
 
-1. **NOW — [Producer]** Adopt owner-approved autonomous Dev integration (issue #64). Update agents and verify the Dev merge guard and rollback runbook; governance changes need a one-time owner-authorized merge.
-2. **NEXT [Dev] — #7** Instance the delivered RECLAIM-01 source into the actual repaired street. Agent owns its CI-gated Dev PR; preserve collision, sidewalk clearance and lighting, with real day/night Windows evidence. The Creative Director does **not** have to approve this individual asset before Dev integration.
-3. **PARALLEL [Art] — #26** In a separate worktree, create richer facades, signs, materials and supporting art assets without modifying the shared street scene. Agent may merge safe asset PRs into Dev after CI; integrate scene changes serially with #7.
-4. **AFTER INTEGRATION — #27, #28, #29** Polish night lighting, independently verify actual GLB LOD and graphics presets, and prepare the **complete Dev build** for the owner's personal 8/10+ visual review. This is the gate for Staging and starting later game scope, not individual feature merges.
-5. **OWNER SECURITY — #9** Enable and verify branch protection. Process/CI currently cannot block direct pushes while branches remain unprotected.
+**Updated December 3, 2026:** The owner confirms **more than two Codex agents may run simultaneously**. Capacity is limited by dependencies and file ownership, not an arbitrary slot count. Each issue needs a separate branch/worktree; only one active agent edits a particular shared Godot scene/asset/workflow at a time. Test and merge scoped PRs to dev serially with current-base exact-head CI, and independently verify the merged head.
 
-**Queue rule:** Agents handle scoped implementations/QA and ordinary Dev PR merges; the Creative Director plays a complete Dev candidate and alone authorizes Staging and Production. No Gate 2 expansion while current milestone scope remains blocked.
+1. **[QA] #28 — active:** Verify recycler day/night routes, LOD, and actual performance on pinned Dev merge `06e45cf85f6cb76cf8fcec2613d1a15397faf97a`. QA has filed P1 [#70](https://github.com/KingMM5546/Nowaste/issues/70) for the night regression; no premature claim that severe original FPS drop reproduced.
+2. **[Dev] #67 — can run in parallel:** Create a downloadable Godot 4.7.2 Windows Dev preview artifact. Own only export presets/workflow/docs; sensitive workflow changes require owner review, not agent self-merge.
+3. **[Art] #71 — can run in parallel:** Integrate existing PR #68 storefront models into real street without breaking the recycler, colliders, or performance. **Exclusive writer of `scenes/blocks/industrial_street.tscn`** until this PR is integrated; coordinate QA's pinned baseline and compare before/after.
+4. **[Dev] (performance) #70 — can run in parallel:** Investigate actual Intel Iris Xe night frame-time regression via independent instrumentation and recycler-specific wrapper/material changes, not the shared street scene owned by [Art]. Fix only when repeatable benchmark evidence supports the change.
+5. **[Art] #27 — later:** Perform live street night-lighting polish only after #71 releases the shared scene; the perf agent may identify relevant lighting bottlenecks first.
+6. **[QA] #29 — owner handoff:** Combine visual, navigation, perf and night results into one Dev candidate for a personal >=8/10 Gate 1 review. Only the Creative Director authorizes Staging.
+7. **Optional [Design] #30 preparation:** Draft an early design brief/first-five-minute plan in new docs only; **no Gate 2 Godot implementation** until Gate 1 acceptance.
+8. **Owner security #9:** Establish enforced protected branches for dev/staging/main when an eligible GitHub plan is available; the current private repo reports unprotected branches.
+
+**Parallelism rule:** Agents may develop independently; each successive Dev merge must include current Dev and rerun relevant tests. If integrated Dev fails, freeze subsequent merges and fix/revert via a new PR. Governance/CI workflow PRs are owner-reviewed; agents have no staging/main merge authority.
 
 ## Gate 1 — single beautiful first street
 
@@ -76,11 +81,11 @@ flowchart TD
 | [#5](https://github.com/KingMM5546/Nowaste/issues/5) | [Art] | RECLAIM-01 original .blend/.glb source delivered | Done | PR #15 |
 | [#13](https://github.com/KingMM5546/Nowaste/issues/13) | [Dev / QA] | Street perimeter defect and regression | Done | PR #18, #25 |
 | [#16](https://github.com/KingMM5546/Nowaste/issues/16) | [Dev / QA] | Graphics presets implemented; production LOD acceptance outstanding | In Dev / QA follow-up | PR #19, #28 |
-| [#7](https://github.com/KingMM5546/Nowaste/issues/7) | [Dev] | Integrate RECLAIM-01 into repaired Dev street | Ready | #5, #13 done |
-| [#26](https://github.com/KingMM5546/Nowaste/issues/26) | [Art] | Source assets for distinctive facades, signs and materials (world-scene edits later) | Ready (asset-only) | #13 done; no scene overlap with #7 |
+| [#7](https://github.com/KingMM5546/Nowaste/issues/7) | [Dev] | Integrate RECLAIM-01 into repaired Dev street | Done | PR #69 merged |
+| [#26](https://github.com/KingMM5546/Nowaste/issues/26) | [Art] | Distinctive facade source assets delivered; in-street use via #71 | Source complete, world integration open | PR #68 merged; #71 |
 | [#27](https://github.com/KingMM5546/Nowaste/issues/27) | [Art] | Night lighting and navigation readability | Blocked | #7, #26 |
-| [#28](https://github.com/KingMM5546/Nowaste/issues/28) | [QA] | Validate actual asset LOD and graphics presets | Blocked | #7, #16 |
-| [#29](https://github.com/KingMM5546/Nowaste/issues/29) | [QA] | Gate 1 final 8/10+ appearance, collision and perf signoff | Blocked | #7, #25–#28 |
+| [#28](https://github.com/KingMM5546/Nowaste/issues/28) | [QA] | Validate actual recycler LOD and graphics presets | In Progress | PR #69 merged; #70 performance finding |
+| [#29](https://github.com/KingMM5546/Nowaste/issues/29) | [QA] | Gate 1 final 8/10+ appearance, collision and perf signoff | Blocked | #27, #28, #70, #71 |
 
 **Exit:** no player fall-offs, no blocked approaches, improved neighborhood silhouette and night readability, real Windows captures and performance notes, 8/10+ owner appearance approval.
 
@@ -150,11 +155,11 @@ These tasks are **blocked until Gate 3**.
 - [#62](https://github.com/KingMM5546/Nowaste/issues/62) — owner reports that the native GitHub Project `nowaste` was created and linked. The connector cannot verify its custom fields/views directly; the issue remains as optional board configuration follow-up.
 - **Issue ownership:** a role is written at the start of each issue/PR title: `[Art]`, `[Dev]`, `[QA]`, `[Design]`, `[Producer]`, `[Audio]`, `[Cinematic]`, `[Release]`, `[Security]`. A role prefix is *not* a verified separate account; Codex agents can share GitHub authentication.
 - **Human authority:** only actions personally taken by the Creative Director use leading `*`; AI never impersonates owner approval.
-- **Concurrency:** at most two active Codex production worktrees (Art and QA or isolated Dev equivalents); avoid two edits to `scenes/blocks/industrial_street.tscn` or another shared file.
+- **Concurrency:** no fixed two-agent cap. Multiple agents may run independently with per-issue worktrees, explicit file ownership, pinned QA baselines, serialized writes to the same street scene/manifest/workflow, and exact-head 3/3 CI before each Dev merge. Current parallelizable assignments: #28 QA, #67 Windows build, #71 facades, #70 performance diagnosis; #27 must wait for #71's shared scene.
 - **Branch flow:** focused worktree → `dev` PR → 3 exact-head green CI checks → [agent-guarded Dev merge](DEV_AUTOMERGE.md) → post-merge Dev validation (fix/revert under [rollback](DEV_ROLLBACK.md) if broken). The Creative Director playtests integrated Dev and alone approves/merges `dev → staging → main`. No autonomous staging/main promotions.
 - **Done means:** exact SHA + reproducible Godot checks + real renderer screenshots/video for visible changes + documented limitations + acceptance checklist. Owner decision is required for creative gate progression/staging/production, **not routine Dev feature PR merges**.
 - **Priorities:** P0 = existing blocker / gate acceptance; P1 = next quality milestone; P2 = later campaign/system work; P3 = release/polish backlog.
-- **Status meanings:** Backlog = unapproved or later; Blocked = unmet dependencies; Ready = accepted prerequisites and one available worktree; In Progress = worktree active; In Review = PR/QA pending; Done = merged/accepted per DoD. GitHub Issue state and Project Status are separate; keep them consistent.
+- **Status meanings:** Backlog = unapproved or later; Blocked = unmet dependencies; Ready = accepted prerequisites and nonconflicting file ownership; In Progress = worktree active; In Review = PR/QA pending; Done = merged/accepted per DoD. GitHub Issue state and Project Status are separate; keep them consistent.
 
 ## Native GitHub Projects board setup
 
@@ -164,4 +169,4 @@ Complete [#62](https://github.com/KingMM5546/Nowaste/issues/62) in the **GitHub 
 
 ## Roadmap update policy
 
-After each accepted PR, the [Producer] reconciles the affected issue/epic checklist, current PR status, blocker/dependencies and the immediate next two-agent queue; the user reviews any changes to gate scope. Do not quietly treat issue or PR closure as the Creative Director's personal acceptance.
+After each accepted PR, the [Producer] reconciles the affected issue/epic checklist, current PR status, dependencies, path ownership, and the next independent multi-agent queue; the user reviews changes to gate scope. Do not quietly treat issue or PR closure as the Creative Director's personal acceptance.
