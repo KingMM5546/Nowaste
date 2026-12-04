@@ -62,9 +62,13 @@ func pick_up(socket: Node3D) -> bool:
     collision_mask = 0
     linear_velocity = Vector3.ZERO
     angular_velocity = Vector3.ZERO
+    attach_to_grip(socket)
+    return true
+
+
+func attach_to_grip(socket: Node3D) -> void:
     reparent(socket, false)
     transform = grip.affine_inverse()
-    return true
 
 
 func drop_at(container: Node3D, at: Transform3D) -> bool:

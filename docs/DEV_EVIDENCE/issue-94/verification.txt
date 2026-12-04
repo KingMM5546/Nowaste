@@ -1,0 +1,143 @@
+[Dev] Issue #94 functional, QA and native verification
+Dev base 0b89d420a650a9621f823c31bfd3b72d6edd7253
+Native functional revision 77089c1b9a1af7cbf2bd3190b75da9a73f647a36
+Windows Godot 4.7.2.stable.official.ed1daf0bf
+
+Clean detached peer QA
+godot --headless --path . --import
+Independent QA ran a scratch probe plus the stock smoke, matched route, collisions, graphics, and city landmark checks.
+QA94_RUN 01-fresh-import exit=0 engine_errors=0
+QA94_RUN 02-independent-probe exit=0 engine_errors=0
+QA94_RUN 03-stock-smoke exit=0 engine_errors=0
+QA94_RUN 04-route-benchmark exit=0 engine_errors=0
+QA94_RUN 05-world-routes exit=0 engine_errors=0
+QA94_RUN 06-graphics exit=0 engine_errors=0
+QA94_RUN 07-city-routes exit=0 engine_errors=0
+QA94_RESULT PASS failures=0
+
+Local Windows headless tests on the recorded revision
+godot --headless --path . --fixed-fps 60 --script res://tests/<name>.gd
+smoke
+NOWASTE_RECYCLING_OK: main and harness each have one loop, six reachable main placements, reach, occlusion, carry/drop, empty/busy intake, three payouts, and reset integrity
+NOWASTE_ELI_UPGRADE_OK: real station rays, exact funds, duplicate guard, menu focus, notebook, dual grips, full/drop/busy/reset, four unique payouts
+NOWASTE_SMOKE_OK: configured main, recycling, harness and Eli upgrade
+graphics_settings
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+blockout_routes
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12606, -0.119612, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+first_street_daylight
+DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting switches cleanly
+city_landmark_routes
+CITY_ROUTE_OK: grounded hub routes and four stations in both phases; closed city perimeter; HQ ground, crown and collision; both native LOD transitions
+carry_harness_route
+HARNESS_ROUTE trial=1 kit=starter metres=191.92 ticks=2511 seconds=41.85 items_min=2.867 payouts=2 wallet=5 returns=2
+HARNESS_ROUTE trial=1 kit=harness metres=125.58 ticks=1713 seconds=28.55 items_min=4.203 payouts=2 wallet=5 returns=1
+HARNESS_COMPARISON trial=1 gain=46.58%
+HARNESS_ROUTE trial=2 kit=starter metres=191.92 ticks=2511 seconds=41.85 items_min=2.867 payouts=2 wallet=5 returns=2
+HARNESS_ROUTE trial=2 kit=harness metres=125.58 ticks=1713 seconds=28.55 items_min=4.203 payouts=2 wallet=5 returns=1
+HARNESS_COMPARISON trial=2 gain=46.58%
+NOWASTE_HARNESS_BENCHMARK_OK
+
+Native movement and menu regressions
+godot --path . --resolution 1920x1080 --fixed-fps 30 --script res://tests/prototype_jump.gd
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_JUMP_ARC day: rise=0.628 m landing_tick=31
+NOWASTE_JUMP_ARC night: rise=0.629 m landing_tick=31
+NOWASTE_JUMP_MENU: cursor release, GUI Space, recapture, queued jump and paused landing checked
+NOWASTE_JUMP_PERIMETER NorthWestGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER SouthEastGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER EastYardWall: PASS advance=1.729 m lowest=-0.120 m airborne_contact=true grounded=true
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers
+
+Continuous native route, earned purchase, notebook and paired return
+godot --path . --resolution 1920x1080 --write-movie open-street.avi --fixed-fps 30 --script res://tests/eli_upgrade_native.gd
+Capture-only override: [display] window/size/viewport_width=1920, window/size/viewport_height=1080, window/size/window_width_override=1920, window/size/window_height_override=1080.
+Movie timings report render and encoding costs during capture.
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+ELI_NATIVE res://scenes/main.tscn 4.7.2-stable (official) (1920, 1080) Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.70s PASS normal spawn with starter gloves and empty wallet
+RECYCLING_INPUT t=1.35s PASS walk to (-6.2, 0.0, 34.35) ended at (-6.2, -0.019129, 34.41669)
+RECYCLING_INPUT t=2.52s PASS E picked up Food wrapper
+RECYCLING_INPUT t=11.65s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.94347)
+RECYCLING_INPUT t=12.40s PASS E fed Food wrapper
+RECYCLING_INPUT t=14.10s PASS earned 1 credit from the wrapper
+RECYCLING_INPUT t=15.18s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=15.85s PASS E fed Plastic bottle
+RECYCLING_INPUT t=17.55s PASS earned 2 credits from the bottle
+RECYCLING_INPUT t=22.47s PASS walk to (-6.2, 0.0, 4.08) ended at (-6.2, -0.019129, 4.05661)
+RECYCLING_INPUT t=23.63s PASS E picked up Refuse bag
+RECYCLING_INPUT t=28.55s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.94347)
+RECYCLING_INPUT t=29.30s PASS E fed Refuse bag
+RECYCLING_INPUT t=31.00s PASS earned 7 total credits in play
+RECYCLING_INPUT t=38.78s PASS walk to (-6.2, 0.0, 24.75) ended at (-6.2, -0.019129, 24.69666)
+RECYCLING_INPUT t=40.77s PASS walk to (-14.1, 0.054, 24.75) ended at (-14.02293, 0.034871, 24.74948)
+RECYCLING_INPUT t=41.92s PASS walk to (-17.8, 0.054, 24.75) ended at (-17.68961, 0.034871, 24.74998)
+RECYCLING_INPUT t=43.97s PASS walk to (-17.8, 0.054, 32.98) ended at (-17.79914, 0.034871, 32.91594)
+RECYCLING_INPUT t=44.55s PASS walk to (-18.71, 0.054, 32.98) ended at (-18.63042, 0.034871, 32.9744)
+RECYCLING_INPUT t=45.63s PASS E opens the price view
+ELI_FRAME price 45.6333333333333
+RECYCLING_INPUT t=46.13s PASS bench shows the price and focuses Buy & equip
+RECYCLING_INPUT t=46.13s PASS Tab moves to Return
+RECYCLING_INPUT t=46.13s PASS Tab wraps back to Buy & equip
+RECYCLING_INPUT t=46.33s PASS F10 cannot open a second modal over the bench
+RECYCLING_INPUT t=46.93s PASS Enter spent exactly six credits and equipped the harness
+ELI_FRAME equipped 46.9333333333333
+RECYCLING_INPUT t=47.52s PASS Esc restored mouse capture and movement
+RECYCLING_INPUT t=48.00s PASS walk to (-17.8, 0.054, 32.98) ended at (-17.88041, 0.034871, 32.97945)
+RECYCLING_INPUT t=49.22s PASS walk to (-17.8, 0.054, 28.89) ended at (-17.80177, 0.034871, 28.9802)
+RECYCLING_INPUT t=49.80s PASS walk to (-18.67, 0.054, 28.89) ended at (-18.63065, 0.034871, 28.89408)
+RECYCLING_INPUT t=50.88s PASS E opens the notebook view
+ELI_FRAME notebook 50.8833333333333
+RECYCLING_INPUT t=51.38s PASS notebook shows the equipped kit and next milestone
+RECYCLING_INPUT t=52.00s PASS walk to (-17.8, 0.054, 28.89) ended at (-17.88065, 0.034871, 28.89039)
+RECYCLING_INPUT t=53.23s PASS walk to (-17.8, 0.054, 24.75) ended at (-17.80113, 0.034871, 24.80787)
+RECYCLING_INPUT t=54.37s PASS walk to (-14.1, 0.054, 24.75) ended at (-14.21822, 0.034871, 24.75185)
+RECYCLING_INPUT t=56.37s PASS walk to (-6.2, 0.0, 24.75) ended at (-6.300896, -0.019129, 24.75003)
+RECYCLING_INPUT t=60.22s PASS walk to (-6.2, 0.0, 0.0) ended at (-6.200123, -0.019129, 0.030244)
+RECYCLING_INPUT t=62.35s PASS walk to (6.2, 0.0, 0.0) ended at (6.15986, -0.019129, 0.000098)
+RECYCLING_INPUT t=65.62s PASS walk to (6.2, 0.0, -20.6) ended at (6.199844, -0.019129, -20.51984)
+RECYCLING_INPUT t=66.78s PASS E picked up Scrap bracket
+RECYCLING_INPUT t=69.95s PASS walk to (6.2, 0.0, 0.0) ended at (6.199999, -0.019129, -0.119826)
+RECYCLING_INPUT t=72.08s PASS walk to (-6.2, 0.0, 0.0) ended at (-6.159479, -0.019129, -0.000392)
+RECYCLING_INPUT t=76.70s PASS walk to (-6.2, 0.0, -30.3) ended at (-6.19992, -0.019129, -30.24048)
+RECYCLING_INPUT t=77.72s PASS two original items now travel together on the equipped harness
+ELI_FRAME dual-carry 78.05
+RECYCLING_INPUT t=79.20s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.199995, -0.019129, -29.0738)
+RECYCLING_INPUT t=79.77s PASS first feed promotes the other item and has no early payout
+RECYCLING_INPUT t=79.93s PASS busy feed preserves the second item
+RECYCLING_INPUT t=81.53s PASS scrap settled at 6 credits
+RECYCLING_INPUT t=82.20s PASS E fed Cardboard
+RECYCLING_INPUT t=84.02s PASS two distinct payouts finished the upgraded trip at 8 credits
+ELI_FRAME final-wallet 84.0166666666667
+NOWASTE_ELI_NATIVE_PASS
+2535 frames at 30 FPS (movie length: 00:01:24:15), recorded in 00:03:35 (39% of real-time speed).
+CPU render time: 6.23 seconds (average: 2.46 ms/frame)
+GPU render time: 53.55 seconds (average: 21.13 ms/frame)
+Encoding time: 83.82 seconds (average: 33.06 ms/frame)
+
+Encoded MP4 verification
+{
+    "streams": [
+        {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1",
+            "duration": "84.500000",
+            "nb_frames": "2535"
+        }
+    ]
+}
+
+Independent native replay on the recorded functional revision
+Windows Godot 4.7.2 Forward+ D3D12, Intel Iris Xe, 1280x720.
+A separate detached QA worktree used the real station rays, E/Q, keyboard focus and a mouse click.
+QA94_RESULT PASS failures=0. Process exit 0, no detected engine or script errors.
+Exact six-credit purchase auto-equipped and left zero. The modal blocked the underlying Settings click.
+QA also verified out-of-range/occluded station rejection, paused payout, both grip contacts, blocked/clear drop, reset, and serial payouts.

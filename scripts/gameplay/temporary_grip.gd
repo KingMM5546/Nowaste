@@ -1,10 +1,13 @@
 extends Node3D
 ## Review glove with an authored grip origin. The final hand rig can supply the same socket.
 
+var cuff_color := Color("#d18646")
+
+
 func _ready() -> void:
     var rubber := _material(Color("#303b43"))
     var palm := _material(Color("#4d5960"))
-    var cuff := _material(Color("#d18646"))
+    var cuff := _material(cuff_color)
     _capsule(Vector3(0.31, -0.35, 0.22), Vector3(0.066, -0.074, 0.08), 0.054, rubber)
     _capsule(Vector3(0.14, -0.16, 0.128), Vector3(0.102, -0.113, 0.106), 0.055, cuff)
     _capsule(Vector3(0.074, -0.087, 0.071), Vector3(0.013, -0.020, 0.022), 0.047, palm)
