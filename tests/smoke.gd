@@ -2,7 +2,7 @@ extends SceneTree
 
 # Run after a fresh import:
 # godot --headless --path . --script res://tests/smoke.gd
-# Intentionally minimal: confirms the configured main scene can load and enter the tree.
+# Also verifies the opt-in recycling gameplay fixture in the engine.
 
 func _initialize() -> void:
     call_deferred("_run_smoke")
@@ -32,8 +32,14 @@ func _run_smoke() -> void:
         _fail("Main scene did not remain in the scene tree")
         return
 
-    print("NOWASTE_SMOKE_OK: main scene loaded and entered the tree")
     instance.queue_free()
+    await process_frame
+    var failures: PackedStringArray = await preload("res://tests/recycling_loop.gd").new().run(self)
+    if not failures.is_empty():
+        _fail("Recycling regression: " + "; ".join(failures))
+        return
+
+    print("NOWASTE_SMOKE_OK: main scene and recycling gameplay fixture")
     quit(0)
 
 

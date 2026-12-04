@@ -1,0 +1,73 @@
+[Dev] Issue #93 Windows verification
+Godot 4.7.2.stable.official.ed1daf0bf
+Recorded gameplay implementation 774aad325b477e89b35d4b3c60a789ee16859366
+
+Fresh headless import, main and recycling smoke, route/lighting suite, graphics
+godot --headless --path . --import
+godot --headless --path . --script res://tests/smoke.gd
+godot --headless --path . --script res://tests/blockout_routes.gd
+godot --headless --path . --script res://tests/graphics_settings.gd
+Fresh import exited 0 with no engine or script errors.
+Recycling fixture placed [0, 1, 2, 3, 4, 5]
+NOWASTE_RECYCLING_OK: six seeded assets reachable from the sidewalk, reach, occlusion, anchored carry, blocked/physical drop, empty/busy intake, three payouts, reset, no duplicate credits
+NOWASTE_SMOKE_OK: main scene and recycling gameplay fixture
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+
+Windows Forward+ movement, routes and jump
+godot --path . --resolution 1920x1080 --script res://tests/blockout_routes.gd
+godot --path . --resolution 1920x1080 --script res://tests/prototype_jump.gd
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12606, -0.119612, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_JUMP_ARC day: rise=0.628 m landing_tick=31
+NOWASTE_JUMP_ARC night: rise=0.629 m landing_tick=31
+NOWASTE_JUMP_MENU: cursor release, GUI Space, recapture, queued jump and paused landing checked
+NOWASTE_JUMP_PERIMETER NorthWestGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER SouthEastGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER EastYardWall: PASS advance=1.729 m lowest=-0.120 m airborne_contact=true grounded=true
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers
+PASS: fresh import, smoke, graphics, and native routes and jump on 774aad325b477e89b35d4b3c60a789ee16859366
+
+Windows Forward+ continuous input-driven gameplay
+godot --path . --resolution 1920x1080 --write-movie recycling.avi --fixed-fps 30 --script res://tests/recycling_native_review.gd
+Local viewport override used for 1920x1080. Movie timings include capture.
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+RECYCLING_NATIVE 4.7.2-stable (official) (1920, 1080) Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=2.30s PASS E picked up Food wrapper
+RECYCLING_INPUT t=4.13s PASS Q dropped the wrapper into normal physics
+RECYCLING_INPUT t=5.60s PASS E picked up Food wrapper
+RECYCLING_INPUT t=6.73s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=7.90s PASS E fed Food wrapper
+RECYCLING_INPUT t=10.15s PASS Food wrapper processed, wallet=1
+RECYCLING_INPUT t=11.32s PASS N switched to the real street night rig
+RECYCLING_INPUT t=12.82s PASS WASD reached sidewalk z=-23.20
+RECYCLING_INPUT t=14.45s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=15.95s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=17.12s PASS E fed Plastic bottle
+RECYCLING_INPUT t=19.37s PASS Plastic bottle processed, wallet=3
+RECYCLING_INPUT t=20.18s PASS WASD reached sidewalk z=-26.60
+RECYCLING_INPUT t=21.82s PASS E picked up Cardboard
+RECYCLING_INPUT t=22.63s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=23.80s PASS E fed Cardboard
+RECYCLING_INPUT t=26.05s PASS Cardboard processed, wallet=5
+RECYCLING_INPUT t=26.97s PASS empty intake attempt leaves wallet at 5
+RECYCLING_NATIVE_RESULT PASS
+810 frames at 30 FPS (movie length: 00:00:27:00), recorded in 00:01:33 (29% of real-time speed).
+CPU render time: 1.35 seconds (average: 1.66 ms/frame)
+GPU render time: 18.80 seconds (average: 23.21 ms/frame)
+Encoding time: 35.26 seconds (average: 43.53 ms/frame)
+
+Encoded proof probe
+width=1920
+height=1080
+r_frame_rate=30/1
+duration=27.000000
+nb_frames=810
