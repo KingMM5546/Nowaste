@@ -18,3 +18,4 @@ Protected branches not touched: `staging`, `main`
 **Important:** PR-check enforcement is separate from the unattended agent privilege boundary. Agents must never be given unrestricted credentials capable of promoting Staging or Production.
 
 CI trigger investigation: this branch was updated through the connected GitHub integration to check whether a pull_request synchronize event starts the required checks. No release branch is modified.
+
