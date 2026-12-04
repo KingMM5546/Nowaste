@@ -129,7 +129,7 @@ func _run() -> void:
         "first feed promotes the other item and has no early payout")
     _tap(KEY_E)
     await _wait(10)
-    _check(_loop.held == cardboard and _feedback().contains("busy"), "busy feed preserves the second item")
+    _check(_loop.held == cardboard and _processing("Scrap bracket"), "busy feed preserves the second item")
     await _wait(96)
     _check(_loop.credits == 6, "scrap settled at 6 credits")
     await _feed(cardboard)
@@ -138,6 +138,22 @@ func _run() -> void:
         "two distinct payouts finished the upgraded trip at 8 credits")
     print("ELI_FRAME final-wallet ", float(_ticks_elapsed) / 60.0)
     await _wait(26)
+    if "--all-litter" in OS.get_cmdline_user_args():
+        var can := _loop.spawned[3]
+        await _walk_to(0.0, true)
+        await _walk_point(Vector3(6.2, 0.0, 0.0), true)
+        await _walk_point(Vector3(6.2, 0.0, can.global_position.z), true)
+        await _pickup(can)
+        await _walk_point(Vector3(6.2, 0.0, 0.0), true)
+        await _walk_point(Vector3(-6.2, 0.0, 0.0), true)
+        await _walk_to(_intake.z, true)
+        await _feed(can)
+        _tap(KEY_E)
+        await _wait(7)
+        _check(_processing("Crushed can") and _loop.credits == 8, "sixth item preserves the active processing cue")
+        await _wait(104)
+        _check(_completed("+3 credits") and _loop.credits == 11 and _loop._paid_ids.size() == 6,
+            "all six original items paid once; 17 earned, 6 spent, 11 remaining")
     print("NOWASTE_ELI_NATIVE_", "FAIL" if _failed else "PASS")
     quit(1 if _failed else 0)
 

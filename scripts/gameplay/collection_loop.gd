@@ -36,6 +36,8 @@ const CATALOG := [
 @onready var _feedback: Label = $Hud/Feedback
 @onready var _held_label: Label = $Hud/Held
 @onready var _wallet_label: Label = $Hud/Wallet
+@onready var _reclaim_status: Label = $Hud/ReclaimStatus
+@onready var _payout: Label = $Hud/Payout
 @onready var _reticle: ColorRect = $Hud/Reticle
 
 var credits := 0
@@ -51,6 +53,7 @@ var _spare_socket: Node3D
 var _spare_grip: Node3D
 var _queued_key := KEY_NONE
 var _message_time := 0.0
+var _payout_animation: Tween
 var _order: PackedInt32Array
 var _next_slot := 0
 
@@ -60,7 +63,7 @@ func _ready() -> void:
     processor = Processor.new()
     processor.name = "ProcessingMouth"
     _intake.add_child.call_deferred(processor)
-    processor.started.connect(_processing_started)
+    processor.state_changed.connect(_reclaim_state_changed)
     processor.paid.connect(_credit_wallet)
     _socket = _make_socket("CollectionGripSocket", HOLD_POSE)
     _grip = Grip.new()
@@ -188,12 +191,13 @@ func _use(hit: Dictionary) -> void:
         target.used.emit()
         return
     if target == processor:
+        if processor.is_busy():
+            return
         if held == null:
-            _message("Hold a piece of litter to feed the intake")
+            if processor.state == Processor.State.READY:
+                _message("Hold a piece of litter to feed the intake")
         elif processor.accept(held):
             _release_primary()
-        else:
-            _message("RECLAIM-01 is busy. Keep holding the item")
         return
     if carry_count() == carry_capacity():
         _message("Hands full. Aim at the intake or press Q to drop")
@@ -263,10 +267,13 @@ func _update_hint(hit: Dictionary) -> void:
     if target is Station:
         _hint.text = "E  " + target.caption
     elif target == processor:
-        if processor.is_busy():
-            _hint.text = "RECLAIM-01  ·  Processing"
-        else:
-            _hint.text = "E  Feed RECLAIM-01" if held != null else "RECLAIM-01  ·  Hold litter to feed"
+        match processor.state:
+            Processor.State.READY:
+                _hint.text = "RECLAIM-01 ready  ·  E Feed" if held != null else "RECLAIM-01 ready  ·  Hold litter to feed"
+            Processor.State.PROCESSING:
+                _hint.text = ""
+            Processor.State.COMPLETED:
+                _hint.text = "E  Feed next item" if held != null else ""
     elif target is Litter and carry_count() < carry_capacity():
         _hint.text = "E  Pick up " + target.display_name
     else:
@@ -279,8 +286,16 @@ func _update_hint(hit: Dictionary) -> void:
         _held_label.text = ("Holding " + held.display_name + "  ·  Q Drop") if held != null else ""
 
 
-func _processing_started(item_name: String) -> void:
-    _message("RECLAIM-01 shredding " + item_name, Processor.PROCESS_SECONDS)
+func _reclaim_state_changed(state: Processor.State, item_name: String) -> void:
+    _reclaim_status.add_theme_color_override("font_color", Processor.STATUS_COLOR[state])
+    match state:
+        Processor.State.READY:
+            _reclaim_status.text = ""
+        Processor.State.PROCESSING:
+            _feedback.text = ""
+            _reclaim_status.text = "RECLAIM-01 shredding " + item_name
+        Processor.State.COMPLETED:
+            _reclaim_status.text = "RECLAIM-01  ·  Completed"
 
 
 func _credit_wallet(id: int, item_name: String, amount: int) -> void:
@@ -289,7 +304,22 @@ func _credit_wallet(id: int, item_name: String, amount: int) -> void:
     _paid_ids[id] = true
     credits += amount
     _update_wallet()
-    _message("+%s  ·  %s recycled" % [format_credits(amount), item_name], 3.5)
+    _show_payout(amount, item_name)
+
+
+func _show_payout(amount: int, item_name: String) -> void:
+    if _payout_animation != null:
+        _payout_animation.kill()
+    _payout.text = "+%s  ·  %s recycled" % [format_credits(amount), item_name]
+    _payout.pivot_offset = Vector2(_payout.size.x, _payout.size.y * 0.5)
+    _payout.scale = Vector2(0.92, 0.92)
+    _payout.modulate.a = 1.0
+    _payout.show()
+    _payout_animation = create_tween()
+    _payout_animation.tween_property(_payout, "scale", Vector2.ONE, 0.20).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+    _payout_animation.tween_interval(2.2)
+    _payout_animation.tween_property(_payout, "modulate:a", 0.0, 0.32)
+    _payout_animation.tween_callback(_payout.hide)
 
 
 func _update_wallet() -> void:
