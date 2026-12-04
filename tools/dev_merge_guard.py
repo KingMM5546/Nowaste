@@ -37,9 +37,13 @@ PROTECTED_EXACT = {
     "docs/BRANCH_PROTECTION.md",
     "docs/DEV_AUTOMERGE.md",
     "docs/ATTRIBUTION_POLICY.md",
+    "docs/STUDIO_ORCHESTRATION.md",
+    "tests/test_studio_plan.py",
     "tools/dev_merge_guard.py",
     "tools/promotion_policy.py",
     "tools/check_attribution.py",
+    "tools/studio_plan.py",
+    "tools/studio_plan_schema.py",
     ".github/CODEOWNERS",
 }
 PROTECTED_PREFIXES = (".github/workflows/",)
@@ -230,6 +234,7 @@ def self_test() -> int:
     reject(c={**comp, "behind_by": 1, "status": "diverged"})
     reject(files=[".github/workflows/fail.yml"])
     reject(files=["AGENTS.md"])
+    reject(files=["tools/studio_plan.py"])
     reject(runs={**good, "godot-validation.yml": []})
     reject(runs={**good, "promotion-policy.yml":
                  [{**run, "conclusion": "failure"}]})
