@@ -33,6 +33,9 @@ jobs:
       - name: Run studio dispatcher unit tests
         run: python3 -B -m unittest discover -s tests -p test_studio_plan.py -v
 
+      - name: Run studio pilot regression tests
+        run: python3 -B -m unittest discover -s tests -p test_studio_pilot.py -v
+
       - name: Audit model provenance and Blender script syntax
         shell: bash
         run: |
