@@ -1,13 +1,21 @@
 extends Area3D
 ## Attaches to the authored intake marker. Layer 4 is the ray-accessible mouth.
 
-signal started(item_name: String)
+enum State { READY, PROCESSING, COMPLETED }
+
+signal state_changed(state: State, item_name: String)
 signal paid(item_id: int, item_name: String, credits: int)
 
 const Litter := preload("res://scripts/gameplay/recyclable_litter.gd")
 const INTAKE_LAYER := 4
 const PROCESS_SECONDS := 1.65
+const COMPLETED_SECONDS := 2.20
+const STATUS_TEXT := ["READY", "PROCESSING", "COMPLETED"]
+const STATUS_COLOR := [Color("#ffe69a"), Color("#ffb56a"), Color("#9dffc9")]
 const TRAY_POSE := Vector3(0.0, 0.18, -0.16)
+var state := State.READY
+var _completion_remaining := 0.0
+var _readout: Label3D
 var _current: Litter
 var _pieces: Array[MeshInstance3D] = []
 var _elapsed := 0.0
@@ -18,6 +26,7 @@ func _ready() -> void:
     collision_layer = INTAKE_LAYER
     collision_mask = 0
     monitoring = false
+    _bind_readout()
     var hit := CollisionShape3D.new()
     var box := BoxShape3D.new()
     box.size = Vector3(1.12, 0.76, 0.055)
@@ -42,8 +51,37 @@ func _ready() -> void:
         _pieces.append(chip)
 
 
+func _bind_readout() -> void:
+    var terminal := get_parent().get_parent()
+    var model := terminal.get_node("Model")
+    var screen := model.find_child("ConsoleReadout", true, false) as MeshInstance3D
+    var static_legend := model.find_child("ReadyLegend", true, false) as MeshInstance3D
+    if screen == null or static_legend == null:
+        push_error("RECLAIM-01 needs the authored console glass and READY legend")
+        return
+    _readout = Label3D.new()
+    _readout.name = "LiveStatus"
+    _readout.position = Vector3(0.0, 0.0, 0.015)
+    _readout.font_size = 64
+    _readout.pixel_size = 0.00090
+    _readout.outline_size = 0
+    _readout.double_sided = false
+    # The live label occupies the original glass. The source asset remains intact.
+    screen.add_child(_readout)
+    static_legend.hide()
+    _show_state(State.READY)
+
+
+func _show_state(next: State, item_name := "") -> void:
+    state = next
+    if _readout != null:
+        _readout.text = STATUS_TEXT[state]
+        _readout.modulate = STATUS_COLOR[state]
+    state_changed.emit(state, item_name)
+
+
 func is_busy() -> bool:
-    return _current != null
+    return state == State.PROCESSING
 
 
 func accept(item: Litter) -> bool:
@@ -52,12 +90,16 @@ func accept(item: Litter) -> bool:
     _current = item
     _arrival = item.transform
     _elapsed = 0.0
-    started.emit(item.display_name)
+    _show_state(State.PROCESSING, item.display_name)
     return true
 
 
 func _physics_process(delta: float) -> void:
     if not is_busy():
+        if state == State.COMPLETED:
+            _completion_remaining -= delta
+            if _completion_remaining <= 0.0:
+                _show_state(State.READY)
         return
     _elapsed += delta
     var feed := clampf(_elapsed / 0.40, 0.0, 1.0)
@@ -83,4 +125,8 @@ func _physics_process(delta: float) -> void:
         var item := _current
         _current = null
         if item.finish_processing():
+            _completion_remaining = COMPLETED_SECONDS
+            _show_state(State.COMPLETED)
             paid.emit(item.item_id, item.display_name, item.credits)
+        else:
+            _show_state(State.READY)

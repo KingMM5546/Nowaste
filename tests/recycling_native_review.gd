@@ -3,6 +3,7 @@ extends SceneTree
 
 const Loop := preload("res://scripts/gameplay/collection_loop.gd")
 const Litter := preload("res://scripts/gameplay/recyclable_litter.gd")
+const Processor := preload("res://scripts/gameplay/reclaim_processor.gd")
 const Walker := preload("res://scripts/player/prototype_walker.gd")
 
 var _loop: Loop
@@ -57,22 +58,36 @@ func _run() -> void:
     await _pickup(wrapper)
     await _jump()
     await _walk_to(_intake.z, true)
+    await _aim_at(_intake)
+    _check(_readout() == "READY", "cabinet initially reads READY")
+    await _capture("day-ready")
 
     await _feed(wrapper)
+    for repeat in 2:
+        _tap(KEY_E)
+        await _wait(3)
+    _check(_loop.held == null and _loop.credits == 0 and _processing("Food wrapper"),
+        "repeat E with empty hands preserves the cabinet and shredding cue")
+    await _capture("day-processing-repeat")
     await _pickup(bottle, true)
     await _aim_at(_intake)
     _tap(KEY_E)
     await _wait(4)
-    _check(_loop.held == bottle and _loop.credits == 0 and _feedback().begins_with("RECLAIM-01 is busy"),
-        "busy intake rejected the bottle and kept it held")
+    _check(_loop.held == bottle and _loop.credits == 0 and _processing("Food wrapper"),
+        "repeat E with a second item keeps the shredding cue and bottle")
     await _wait(110)
-    _check(not is_instance_valid(wrapper) and _loop.credits == 1, "wrapper completion paid once")
+    _check(not is_instance_valid(wrapper) and _loop.credits == 1 and _completed("+1 credit"),
+        "wrapper completion shows its cabinet state and one-credit wallet flash")
+    await _capture("day-completed")
 
     _tap(KEY_N)
     await _wait(48)
     _check(bool(main.get_node("FirstStreet").get("night_mode")), "N switched the main street to its night rig")
     await _feed(bottle)
-    await _wait(32)
+    await _wait(22)
+    _tap(KEY_E)
+    await _wait(6)
+    _check(_processing("Plastic bottle") and _loop.credits == 1, "night processing stays readable after repeat E")
     await _capture("night-shredding")
     await _wait(100)
     _check(not is_instance_valid(bottle) and _loop.credits == 3, "bottle completion raised the wallet to 3")
@@ -83,7 +98,13 @@ func _run() -> void:
     await _feed(cardboard)
     await _wait(117)
     _check(not is_instance_valid(cardboard) and _loop.credits == 5, "cardboard completion raised the wallet to 5")
+    _check(_completed("+2 credits"), "night payout is distinct and matches the deposited item")
     await _capture("night-payout")
+    _tap(KEY_E)
+    await _wait(6)
+    _check(_completed("+2 credits"), "repeat input preserves completed feedback")
+    await _wait(ceili(Processor.COMPLETED_SECONDS * 60.0))
+    _check(_readout() == "READY", "cabinet returns to READY after completion")
     _tap(KEY_E)
     await _wait(45)
     _check(_loop.credits == 5 and _loop.held == null and not _loop.processor.is_busy()
@@ -169,6 +190,21 @@ func _capture(label: String) -> void:
     print("RECYCLING_SCREEN ", label)
     _tap(KEY_F12)
     await _wait(10)
+
+
+func _readout() -> String:
+    var model := _loop.processor.get_parent().get_parent().get_node("Model")
+    return (model.find_child("LiveStatus", true, false) as Label3D).text
+
+
+func _processing(item_name: String) -> bool:
+    return _readout() == "PROCESSING" \
+        and (_loop.get_node("Hud/ReclaimStatus") as Label).text == "RECLAIM-01 shredding " + item_name
+
+
+func _completed(reward: String) -> bool:
+    var payout := _loop.get_node("Hud/Payout") as Label
+    return _readout() == "COMPLETED" and payout.visible and payout.text.begins_with(reward + "  ·  ")
 
 
 func _feedback() -> String:

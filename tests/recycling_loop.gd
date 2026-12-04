@@ -32,7 +32,7 @@ func run(tree: SceneTree, main: Node3D) -> PackedStringArray:
     await _tree.process_frame
     await _verify_harness()
     if failures.is_empty():
-        print("NOWASTE_RECYCLING_OK: main and harness each have one loop, six reachable main placements, reach, occlusion, carry/drop, empty/busy intake, three payouts, and reset integrity")
+        print("NOWASTE_RECYCLING_OK: main and harness each have one loop, six reachable main placements, carry/drop, stable ready/processing/completed states, six unique payouts, and reset integrity")
     return failures
 
 
@@ -81,6 +81,7 @@ func _verify_harness() -> void:
 
 
 func _exercise() -> void:
+    _expect(_state_matches(Processor.State.READY), "main cabinet starts ready with only the live legend")
     for item in _loop.spawned:
         await _near(item)
         _eye.look_at(_item_point(item))
@@ -93,6 +94,7 @@ func _exercise() -> void:
     var second := _loop.spawned[1]
     var third := _loop.spawned[2]
     var amounts := [first.credits, second.credits, third.credits]
+    var names := [first.display_name, second.display_name, third.display_name]
 
     await _stand(Vector3(-6.2, 0.04, first.global_position.z + 2.95))
     var first_center := _item_point(first)
@@ -141,18 +143,28 @@ func _exercise() -> void:
         "deposited item processes before payout")
     if _loop.held != null or not _loop.processor.is_busy():
         return
+    for repeat in 3:
+        _use(intake_point)
+        await _ticks(2)
+    _expect(_processing(names[0]) and _loop.credits == 0,
+        "repeat E with empty hands leaves cabinet and HUD processing feedback intact")
     await _near(second)
     _use(_item_point(second))
     await _stand(Vector3(-6.2, 0.04, intake_point.z))
     _use(intake_point)
-    _expect(_loop.held == second and _feedback().begins_with("RECLAIM-01 is busy"),
+    _expect(_loop.held == second and _processing(names[0]),
         "busy intake retains the next held item")
     await _ticks(ceili(Processor.PROCESS_SECONDS * 60.0) + 5)
     _expect(not is_instance_valid(first) and _loop.credits == amounts[0], "one completion pays once and removes item")
+    _expect(_payout_matches(names[0], amounts[0]), "first completion updates cabinet, HUD and payout")
 
     _use(intake_point)
     await _ticks(ceili(Processor.PROCESS_SECONDS * 60.0) + 5)
-    _expect(not is_instance_valid(second) and _loop.credits == amounts[0] + amounts[1], "second item can process independently")
+    _expect(not is_instance_valid(second) and _loop.credits == amounts[0] + amounts[1], "next item can start during the completed display")
+    _use(intake_point)
+    _expect(_payout_matches(names[1], amounts[1]), "empty repeat preserves the completed readout and payout")
+    await _ticks(ceili(Processor.COMPLETED_SECONDS * 60.0))
+    _expect(_state_matches(Processor.State.READY), "completion times out to ready")
     _use(intake_point)
     _expect(_loop.held == null and _feedback() == "Hold a piece of litter to feed the intake", "empty intake has feedback")
     await _near(third)
@@ -162,6 +174,7 @@ func _exercise() -> void:
     await _ticks(ceili(Processor.PROCESS_SECONDS * 60.0) + 5)
     var total: int = amounts[0] + amounts[1] + amounts[2]
     _expect(not is_instance_valid(third) and _loop.credits == total, "third original asset completes the loop")
+    _expect(_payout_matches(names[2], amounts[2]), "third completion shows its own payout")
     for attempt in 3:
         _use(intake_point)
     var fourth := _loop.spawned[3]
@@ -177,6 +190,47 @@ func _exercise() -> void:
         "repeat inputs and player reset neither duplicate credits nor restore consumed items")
     _expect(_loop.held == fourth and _loop.spawned.filter(func(item: Variant) -> bool: return is_instance_valid(item)).size() == 3,
         "reset keeps the held item and the original number of remaining items")
+
+    for slot in range(3, 6):
+        var item := _loop.spawned[slot]
+        var item_id := item.item_id
+        var item_name := item.display_name
+        var amount := item.credits
+        if _loop.held != item:
+            await _near(item)
+            _use(_item_point(item))
+        await _stand(Vector3(-6.2, 0.04, intake_point.z))
+        _use(intake_point)
+        _use(intake_point)
+        _expect(_processing(item_name) and _loop.credits == total, item_name + " shows stable processing before payout")
+        await _ticks(ceili(Processor.PROCESS_SECONDS * 60.0) + 5)
+        total += amount
+        _expect(_payout_matches(item_name, amount), item_name + " receives its labeled payout")
+        _loop._credit_wallet(item_id, "duplicate", amount)
+        _expect(_loop.credits == total and _payout_matches(item_name, amount),
+            item_name + " pays once and ignores a repeated ledger event")
+    _expect(total == 17 and _loop._paid_ids.size() == 6 and _loop.spawned.filter(func(item: Variant) -> bool: return is_instance_valid(item)).is_empty(),
+        "all six originals consumed exactly once for 17 credits")
+
+
+func _state_matches(expected: Processor.State) -> bool:
+    var model := _loop.processor.get_parent().get_parent().get_node("Model")
+    var readout := model.find_child("LiveStatus", true, false) as Label3D
+    var old_legend := model.find_child("ReadyLegend", true, false) as MeshInstance3D
+    return _loop.processor.state == expected and readout != null and readout.text == Processor.STATUS_TEXT[expected] \
+        and readout.modulate == Processor.STATUS_COLOR[expected] and not old_legend.visible
+
+
+func _processing(item_name: String) -> bool:
+    return _state_matches(Processor.State.PROCESSING) \
+        and (_loop.get_node("Hud/ReclaimStatus") as Label).text == "RECLAIM-01 shredding " + item_name
+
+
+func _payout_matches(item_name: String, amount: int) -> bool:
+    var payout := _loop.get_node("Hud/Payout") as Label
+    return _state_matches(Processor.State.COMPLETED) and payout.visible \
+        and (_loop.get_node("Hud/ReclaimStatus") as Label).text == "RECLAIM-01  ·  Completed" \
+        and payout.text == "+%s  ·  %s recycled" % [Loop.format_credits(amount), item_name]
 
 
 func _near(item: Node3D) -> void:
