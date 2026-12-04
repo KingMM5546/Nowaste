@@ -43,11 +43,19 @@ func run(tree: SceneTree) -> PackedStringArray:
     _demo.queue_free()
     await _tree.process_frame
     if failures.is_empty():
-        print("NOWASTE_RECYCLING_OK: six seeded assets, reach, occlusion, anchored carry, blocked/physical drop, empty/busy intake, three payouts, reset, no duplicate credits")
+        print("NOWASTE_RECYCLING_OK: six seeded assets reachable from the sidewalk, reach, occlusion, anchored carry, blocked/physical drop, empty/busy intake, three payouts, reset, no duplicate credits")
     return failures
 
 
 func _exercise() -> void:
+    for item in _loop.spawned:
+        await _near(item)
+        _eye.look_at(_item_point(item))
+        _expect(_loop._aim(_loop.reach).get("collider") == item,
+            item.display_name + " is reachable from the west sidewalk")
+        _expect((_player.collision_mask & item.collision_layer) == 0,
+            item.display_name + " does not block the player's walking lane")
+
     var first := _loop.spawned[0]
     var second := _loop.spawned[1]
     var third := _loop.spawned[2]
