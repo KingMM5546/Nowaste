@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collection_loop.tscn" id="2_loop"]
+[ext_resource type="Script" path="res://scripts/gameplay/collection_playtest.gd" id="3_playtest"]
+
+[node name="CollectionPlaytest" type="Node3D"]
+script = ExtResource("3_playtest")
+
+[node name="Street" parent="." instance=ExtResource("1_main")]
+
+[node name="CollectionLoop" parent="." instance=ExtResource("2_loop")]
+player_path = NodePath("../Street/FirstStreet/Player")
+intake_path = NodePath("../Street/FirstStreet/Recycler/Reclaim01Terminal/IntakeThreshold")
+spawn_points = PackedVector3Array(-7.13, 0, -25.4, -7.12, 0, -23.2, -7.12, 0, -26.6, -7.10, 0, -30.9, -7.10, 0, -33.2, -7.07, 0, -35.0)
