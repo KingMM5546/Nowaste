@@ -1,4 +1,4 @@
-[gd_scene load_steps=85 format=3]
+[gd_scene load_steps=96 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/industrial_street_review.gd" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/player/prototype_walker.gd" id="2_player"]
@@ -7,6 +7,17 @@
 [ext_resource type="PackedScene" path="res://scenes/props/first_street/second_shift_storefront.tscn" id="4_second_shift"]
 [ext_resource type="PackedScene" path="res://scenes/props/first_street/notrash_intake_annex.tscn" id="5_intake_annex"]
 [ext_resource type="ArrayMesh" path="res://scenes/blocks/recycler_return_ramp.obj" id="6_recycler_return_ramp"]
+[ext_resource type="PackedScene" path="res://scenes/props/first_street/shift_zero_civic_details.tscn" id="7_day_details"]
+[ext_resource type="Environment" path="res://assets/materials/first_street/daylight_environment.tres" id="8_day_env"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_iron_cladding.tres" id="day_iron_cladding"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_teal_cladding.tres" id="day_teal_cladding"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_cement_cladding.tres" id="day_cement_cladding"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_concrete.tres" id="day_concrete"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_asphalt.tres" id="day_asphalt"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_glazing.tres" id="day_glazing"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_shutter.tres" id="day_shutter"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_seating.tres" id="day_seating"]
+[ext_resource type="Material" path="res://assets/materials/first_street/daylight_canopy.tres" id="day_canopy"]
 
 [sub_resource type="StandardMaterial3D" id="mat_road"]
 albedo_color = Color(0.14902, 0.18824, 0.22353, 1)
@@ -345,6 +356,18 @@ size = Vector3(8.17, 3.42, 0.47)
 
 [node name="FirstStreet" type="Node3D"]
 script = ExtResource("1_stage")
+daylight_environment = ExtResource("8_day_env")
+daylight_materials = {
+&"day_iron_cladding": ExtResource("day_iron_cladding"),
+&"day_teal_cladding": ExtResource("day_teal_cladding"),
+&"day_cement_cladding": ExtResource("day_cement_cladding"),
+&"day_concrete": ExtResource("day_concrete"),
+&"day_asphalt": ExtResource("day_asphalt"),
+&"day_glazing": ExtResource("day_glazing"),
+&"day_shutter": ExtResource("day_shutter"),
+&"day_seating": ExtResource("day_seating"),
+&"day_canopy": ExtResource("day_canopy")
+}
 
 [node name="Ground" type="Node3D" parent="."]
 
@@ -358,6 +381,8 @@ script = ExtResource("1_stage")
 
 [node name="Atmosphere" type="Node3D" parent="."]
 
+[node name="DaylightDressing" parent="." instance=ExtResource("7_day_details")]
+
 [node name="EarthBase" type="StaticBody3D" parent="Ground"]
 position = Vector3(0, -0.35, 0)
 
@@ -370,7 +395,7 @@ shape = SubResource("shape_box_2")
 [node name="AsphaltRoad" type="StaticBody3D" parent="Ground"]
 position = Vector3(0, -0.09, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground/AsphaltRoad"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground/AsphaltRoad" groups=["day_asphalt"]]
 mesh = SubResource("mesh_box_3")
 
 [node name="Collider" type="CollisionShape3D" parent="Ground/AsphaltRoad"]
@@ -379,7 +404,7 @@ shape = SubResource("shape_box_4")
 [node name="WestSidewalk" type="StaticBody3D" parent="Ground"]
 position = Vector3(-6.8, -0.09, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground/WestSidewalk"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground/WestSidewalk" groups=["day_concrete"]]
 mesh = SubResource("mesh_box_5")
 
 [node name="Collider" type="CollisionShape3D" parent="Ground/WestSidewalk"]
@@ -398,7 +423,7 @@ shape = SubResource("Shape_recycler_return_ramp")
 [node name="EastSidewalk" type="StaticBody3D" parent="Ground"]
 position = Vector3(6.8, -0.09, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground/EastSidewalk"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground/EastSidewalk" groups=["day_concrete"]]
 mesh = SubResource("mesh_box_5")
 
 [node name="Collider" type="CollisionShape3D" parent="Ground/EastSidewalk"]
@@ -553,7 +578,7 @@ mesh = SubResource("mesh_box_10")
 [node name="WestFactory_1" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-15, 6, -28)
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_1"]
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_1" groups=["day_iron_cladding"]]
 mesh = SubResource("mesh_box_11")
 
 [node name="Collider" type="CollisionShape3D" parent="Architecture/WestFactory_1"]
@@ -563,7 +588,7 @@ shape = SubResource("shape_box_12")
 position = Vector3(-15, 12.19, -28)
 mesh = SubResource("mesh_box_13")
 
-[node name="WestFactory_1_DoorPanel" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_DoorPanel" type="MeshInstance3D" parent="Architecture" groups=["day_shutter"]]
 position = Vector3(-9.69, 1.57, -24.8)
 mesh = SubResource("mesh_box_14")
 
@@ -585,7 +610,7 @@ modulate = Color(0.98, 0.81, 0.55, 1)
 outline_modulate = Color(0.02, 0.06, 0.08, 1)
 outline_size = 10
 
-[node name="WestFactory_1_Window_0_0" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, -35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -593,7 +618,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, -35.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_0_1" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, -30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -601,7 +626,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, -30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_0_2" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, -25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -609,7 +634,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, -25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_0_3" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, -20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -617,7 +642,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, -20.8)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_1_0" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, -35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -625,7 +650,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, -35.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_1_1" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, -30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -633,7 +658,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, -30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_1_2" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, -25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -641,7 +666,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, -25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_1_Window_1_3" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_1_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, -20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -660,7 +685,7 @@ mesh = SubResource("mesh_box_20")
 [node name="WestFactory_2" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-15, 6.9, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_2"]
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_2" groups=["day_teal_cladding"]]
 mesh = SubResource("mesh_box_21")
 
 [node name="Collider" type="CollisionShape3D" parent="Architecture/WestFactory_2"]
@@ -670,7 +695,7 @@ shape = SubResource("shape_box_22")
 position = Vector3(-15, 13.99, 0)
 mesh = SubResource("mesh_box_13")
 
-[node name="WestFactory_2_Window_0_0" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, -7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -678,7 +703,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, -7.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_0_1" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, -2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -686,7 +711,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, -2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_0_2" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, 2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -694,7 +719,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, 2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_0_3" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, 7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -702,7 +727,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, 7.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_1_0" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, -7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -710,7 +735,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, -7.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_1_1" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, -2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -718,7 +743,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, -2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_1_2" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, 2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -726,7 +751,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, 2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_2_Window_1_3" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_2_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, 7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -749,7 +774,7 @@ shape = SubResource("Shape_second_shift_frontage")
 [node name="WestFactory_3" type="StaticBody3D" parent="Architecture"]
 position = Vector3(-15, 5.9, 28)
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_3"]
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/WestFactory_3" groups=["day_cement_cladding"]]
 mesh = SubResource("mesh_box_23")
 
 [node name="Collider" type="CollisionShape3D" parent="Architecture/WestFactory_3"]
@@ -759,7 +784,7 @@ shape = SubResource("shape_box_24")
 position = Vector3(-15, 11.99, 28)
 mesh = SubResource("mesh_box_13")
 
-[node name="WestFactory_3_DoorPanel" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_DoorPanel" type="MeshInstance3D" parent="Architecture" groups=["day_shutter"]]
 position = Vector3(-9.69, 1.57, 31.2)
 mesh = SubResource("mesh_box_14")
 
@@ -781,7 +806,7 @@ modulate = Color(0.98, 0.81, 0.55, 1)
 outline_modulate = Color(0.02, 0.06, 0.08, 1)
 outline_size = 10
 
-[node name="WestFactory_3_Window_0_0" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, 20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -789,7 +814,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, 20.8)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_0_1" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, 25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -797,7 +822,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, 25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_0_2" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, 30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -805,7 +830,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, 30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_0_3" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 6.45, 35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -813,7 +838,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 5.42, 35.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_1_0" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, 20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -821,7 +846,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, 20.8)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_1_1" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, 25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -829,7 +854,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, 25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_1_2" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, 30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -837,7 +862,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(-9.665, 8.45, 30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="WestFactory_3_Window_1_3" type="MeshInstance3D" parent="Architecture"]
+[node name="WestFactory_3_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(-9.69, 9.48, 35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -856,7 +881,7 @@ mesh = SubResource("mesh_box_20")
 [node name="EastFactory_1" type="StaticBody3D" parent="Architecture"]
 position = Vector3(15, 6.9, -28)
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/EastFactory_1"]
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/EastFactory_1" groups=["day_teal_cladding"]]
 mesh = SubResource("mesh_box_21")
 
 [node name="Collider" type="CollisionShape3D" parent="Architecture/EastFactory_1"]
@@ -866,7 +891,7 @@ shape = SubResource("shape_box_22")
 position = Vector3(15, 13.99, -28)
 mesh = SubResource("mesh_box_13")
 
-[node name="EastFactory_1_DoorPanel" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_DoorPanel" type="MeshInstance3D" parent="Architecture" groups=["day_shutter"]]
 position = Vector3(9.69, 1.57, -24.8)
 mesh = SubResource("mesh_box_14")
 
@@ -888,7 +913,7 @@ modulate = Color(0.98, 0.81, 0.55, 1)
 outline_modulate = Color(0.02, 0.06, 0.08, 1)
 outline_size = 10
 
-[node name="EastFactory_1_Window_0_0" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, -35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -896,7 +921,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, -35.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_0_1" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, -30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -904,7 +929,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, -30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_0_2" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, -25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -912,7 +937,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, -25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_0_3" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, -20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -920,7 +945,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, -20.8)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_1_0" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, -35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -928,7 +953,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, -35.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_1_1" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, -30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -936,7 +961,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, -30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_1_2" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, -25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -944,7 +969,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, -25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_1_Window_1_3" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_1_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, -20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -963,7 +988,7 @@ mesh = SubResource("mesh_box_20")
 [node name="EastFactory_2" type="StaticBody3D" parent="Architecture"]
 position = Vector3(15, 5.9, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/EastFactory_2"]
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/EastFactory_2" groups=["day_cement_cladding"]]
 mesh = SubResource("mesh_box_23")
 
 [node name="Collider" type="CollisionShape3D" parent="Architecture/EastFactory_2"]
@@ -973,7 +998,7 @@ shape = SubResource("shape_box_24")
 position = Vector3(15, 11.99, 0)
 mesh = SubResource("mesh_box_13")
 
-[node name="EastFactory_2_Window_0_0" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.68, -7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -981,7 +1006,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.65, -7.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_0_1" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.68, -2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -989,7 +1014,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.65, -2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_0_2" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.68, 2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -997,7 +1022,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.65, 2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_0_3" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.68, 7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -1005,7 +1030,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.65, 7.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_1_0" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, -7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -1013,7 +1038,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, -7.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_1_1" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, -2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -1021,7 +1046,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, -2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_1_2" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, 2.5)
 mesh = SubResource("mesh_box_17")
 
@@ -1029,7 +1054,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, 2.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_2_Window_1_3" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_2_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, 7.2)
 mesh = SubResource("mesh_box_17")
 
@@ -1052,7 +1077,7 @@ shape = SubResource("Shape_intake_annex_frontage")
 [node name="EastFactory_3" type="StaticBody3D" parent="Architecture"]
 position = Vector3(15, 6, 28)
 
-[node name="Mesh" type="MeshInstance3D" parent="Architecture/EastFactory_3"]
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/EastFactory_3" groups=["day_iron_cladding"]]
 mesh = SubResource("mesh_box_11")
 
 [node name="Collider" type="CollisionShape3D" parent="Architecture/EastFactory_3"]
@@ -1062,7 +1087,7 @@ shape = SubResource("shape_box_12")
 position = Vector3(15, 12.19, 28)
 mesh = SubResource("mesh_box_13")
 
-[node name="EastFactory_3_DoorPanel" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_DoorPanel" type="MeshInstance3D" parent="Architecture" groups=["day_shutter"]]
 position = Vector3(9.69, 1.57, 31.2)
 mesh = SubResource("mesh_box_14")
 
@@ -1084,7 +1109,7 @@ modulate = Color(0.98, 0.81, 0.55, 1)
 outline_modulate = Color(0.02, 0.06, 0.08, 1)
 outline_size = 10
 
-[node name="EastFactory_3_Window_0_0" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_0_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, 20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -1092,7 +1117,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, 20.8)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_0_1" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_0_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, 25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -1100,7 +1125,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, 25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_0_2" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_0_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, 30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -1108,7 +1133,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, 30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_0_3" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_0_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 6.45, 35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -1116,7 +1141,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 5.42, 35.2)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_1_0" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_1_0" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, 20.8)
 mesh = SubResource("mesh_box_17")
 
@@ -1124,7 +1149,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, 20.8)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_1_1" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_1_1" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, 25.5)
 mesh = SubResource("mesh_box_17")
 
@@ -1132,7 +1157,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, 25.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_1_2" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_1_2" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, 30.5)
 mesh = SubResource("mesh_box_17")
 
@@ -1140,7 +1165,7 @@ mesh = SubResource("mesh_box_17")
 position = Vector3(9.665, 8.45, 30.5)
 mesh = SubResource("mesh_box_18")
 
-[node name="EastFactory_3_Window_1_3" type="MeshInstance3D" parent="Architecture"]
+[node name="EastFactory_3_Window_1_3" type="MeshInstance3D" parent="Architecture" groups=["day_glazing"]]
 position = Vector3(9.69, 9.48, 35.2)
 mesh = SubResource("mesh_box_17")
 
@@ -1174,15 +1199,15 @@ mesh = SubResource("mesh_cylinder_27")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/WestTree_1"]
 shape = SubResource("shape_cylinder_28")
 
-[node name="WestTree_1_CanopyA" type="MeshInstance3D" parent="Furniture"]
+[node name="WestTree_1_CanopyA" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(-8.18, 5.02, -10.5)
 mesh = SubResource("mesh_sphere_29")
 
-[node name="WestTree_1_CanopyB" type="MeshInstance3D" parent="Furniture"]
+[node name="WestTree_1_CanopyB" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(-8.8, 4.95, -11.06)
 mesh = SubResource("mesh_sphere_30")
 
-[node name="WestTree_1_CanopyC" type="MeshInstance3D" parent="Furniture"]
+[node name="WestTree_1_CanopyC" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(-7.65, 4.83, -9.92)
 mesh = SubResource("mesh_sphere_31")
 
@@ -1204,15 +1229,15 @@ mesh = SubResource("mesh_cylinder_27")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/WestTree_2"]
 shape = SubResource("shape_cylinder_28")
 
-[node name="WestTree_2_CanopyA" type="MeshInstance3D" parent="Furniture"]
+[node name="WestTree_2_CanopyA" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(-8.18, 5.02, 17.2)
 mesh = SubResource("mesh_sphere_29")
 
-[node name="WestTree_2_CanopyB" type="MeshInstance3D" parent="Furniture"]
+[node name="WestTree_2_CanopyB" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(-8.8, 4.95, 16.64)
 mesh = SubResource("mesh_sphere_30")
 
-[node name="WestTree_2_CanopyC" type="MeshInstance3D" parent="Furniture"]
+[node name="WestTree_2_CanopyC" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(-7.65, 4.83, 17.78)
 mesh = SubResource("mesh_sphere_31")
 
@@ -1234,15 +1259,15 @@ mesh = SubResource("mesh_cylinder_27")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/EastTree_1"]
 shape = SubResource("shape_cylinder_28")
 
-[node name="EastTree_1_CanopyA" type="MeshInstance3D" parent="Furniture"]
+[node name="EastTree_1_CanopyA" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(8.18, 5.02, -12)
 mesh = SubResource("mesh_sphere_29")
 
-[node name="EastTree_1_CanopyB" type="MeshInstance3D" parent="Furniture"]
+[node name="EastTree_1_CanopyB" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(7.56, 4.95, -12.56)
 mesh = SubResource("mesh_sphere_30")
 
-[node name="EastTree_1_CanopyC" type="MeshInstance3D" parent="Furniture"]
+[node name="EastTree_1_CanopyC" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(8.71, 4.83, -11.42)
 mesh = SubResource("mesh_sphere_31")
 
@@ -1264,15 +1289,15 @@ mesh = SubResource("mesh_cylinder_27")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/EastTree_2"]
 shape = SubResource("shape_cylinder_28")
 
-[node name="EastTree_2_CanopyA" type="MeshInstance3D" parent="Furniture"]
+[node name="EastTree_2_CanopyA" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(8.18, 5.02, 30)
 mesh = SubResource("mesh_sphere_29")
 
-[node name="EastTree_2_CanopyB" type="MeshInstance3D" parent="Furniture"]
+[node name="EastTree_2_CanopyB" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(7.56, 4.95, 29.44)
 mesh = SubResource("mesh_sphere_30")
 
-[node name="EastTree_2_CanopyC" type="MeshInstance3D" parent="Furniture"]
+[node name="EastTree_2_CanopyC" type="MeshInstance3D" parent="Furniture" groups=["day_canopy"]]
 position = Vector3(8.71, 4.83, 30.58)
 mesh = SubResource("mesh_sphere_31")
 
@@ -1435,11 +1460,11 @@ mesh = SubResource("mesh_box_36")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/EastBench_1"]
 shape = SubResource("shape_box_37")
 
-[node name="EastBench_1_Seat" type="MeshInstance3D" parent="Furniture"]
+[node name="EastBench_1_Seat" type="MeshInstance3D" parent="Furniture" groups=["day_seating"]]
 position = Vector3(7.79, 0.8, -22)
 mesh = SubResource("mesh_box_38")
 
-[node name="EastBench_1_Back" type="MeshInstance3D" parent="Furniture"]
+[node name="EastBench_1_Back" type="MeshInstance3D" parent="Furniture" groups=["day_seating"]]
 position = Vector3(8.24, 1.13, -22)
 mesh = SubResource("mesh_box_39")
 
@@ -1452,11 +1477,11 @@ mesh = SubResource("mesh_box_36")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/EastBench_2"]
 shape = SubResource("shape_box_37")
 
-[node name="EastBench_2_Seat" type="MeshInstance3D" parent="Furniture"]
+[node name="EastBench_2_Seat" type="MeshInstance3D" parent="Furniture" groups=["day_seating"]]
 position = Vector3(7.79, 0.8, 15.2)
 mesh = SubResource("mesh_box_38")
 
-[node name="EastBench_2_Back" type="MeshInstance3D" parent="Furniture"]
+[node name="EastBench_2_Back" type="MeshInstance3D" parent="Furniture" groups=["day_seating"]]
 position = Vector3(8.24, 1.13, 15.2)
 mesh = SubResource("mesh_box_39")
 
@@ -1469,11 +1494,11 @@ mesh = SubResource("mesh_box_36")
 [node name="Collider" type="CollisionShape3D" parent="Furniture/WestBench_1"]
 shape = SubResource("shape_box_37")
 
-[node name="WestBench_1_Seat" type="MeshInstance3D" parent="Furniture"]
+[node name="WestBench_1_Seat" type="MeshInstance3D" parent="Furniture" groups=["day_seating"]]
 position = Vector3(-7.79, 0.8, 5.5)
 mesh = SubResource("mesh_box_38")
 
-[node name="WestBench_1_Back" type="MeshInstance3D" parent="Furniture"]
+[node name="WestBench_1_Back" type="MeshInstance3D" parent="Furniture" groups=["day_seating"]]
 position = Vector3(-8.24, 1.13, 5.5)
 mesh = SubResource("mesh_box_39")
 
@@ -1735,6 +1760,9 @@ rotation = Vector3(-0.68, -0.82, -0.06)
 light_color = Color(1, 0.89, 0.69, 1)
 light_energy = 1.15
 shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.22
+directional_shadow_max_distance = 48.0
 
 [node name="Player" type="CharacterBody3D" parent="."]
 position = Vector3(-6.2, 0.03, 36)

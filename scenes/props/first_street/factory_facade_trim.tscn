@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="PressedSteel"]
+albedo_color = Color(0.226, 0.328, 0.351, 1)
+metallic = 0.28
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="GalvanizedEdge"]
+albedo_color = Color(0.381, 0.45, 0.456, 1)
+metallic = 0.28
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="ShadowLine"]
+albedo_color = Color(0.127, 0.217, 0.24, 1)
+metallic = 0.2
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="PressedPier"]
+size = Vector3(0.25, 10.23, 0.15)
+material = SubResource("PressedSteel")
+
+[sub_resource type="BoxMesh" id="PierSocket"]
+size = Vector3(0.39, 10.28, 0.075)
+material = SubResource("ShadowLine")
+
+[sub_resource type="BoxMesh" id="UpperSplice"]
+size = Vector3(0.24, 4.9, 0.15)
+material = SubResource("PressedSteel")
+
+[sub_resource type="BoxMesh" id="LongAngle"]
+size = Vector3(19.86, 0.21, 0.24)
+material = SubResource("PressedSteel")
+
+[sub_resource type="BoxMesh" id="FoldedAngleEdge"]
+size = Vector3(19.85, 0.052, 0.08)
+material = SubResource("GalvanizedEdge")
+
+[sub_resource type="BoxMesh" id="ParapetDatum"]
+size = Vector3(19.89, 0.18, 0.15)
+material = SubResource("PressedSteel")
+
+[node name="FactoryFacadeTrim" type="Node3D"]
+
+[node name="LeftSocket" type="MeshInstance3D" parent="."]
+position = Vector3(-9.82, 5.68, 0.014)
+cast_shadow = 0
+mesh = SubResource("PierSocket")
+
+[node name="LeftPier" type="MeshInstance3D" parent="."]
+position = Vector3(-9.82, 5.68, 0.068)
+mesh = SubResource("PressedPier")
+
+[node name="RightSocket" type="MeshInstance3D" parent="."]
+position = Vector3(9.82, 5.68, 0.014)
+cast_shadow = 0
+mesh = SubResource("PierSocket")
+
+[node name="RightPier" type="MeshInstance3D" parent="."]
+position = Vector3(9.82, 5.68, 0.068)
+mesh = SubResource("PressedPier")
+
+[node name="CenterUpperSplice" type="MeshInstance3D" parent="."]
+position = Vector3(0, 8.42, 0.068)
+mesh = SubResource("UpperSplice")
+
+[node name="ShopfrontAngle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.99, 0.042)
+mesh = SubResource("LongAngle")
+
+[node name="ShopfrontFlashing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.075, 0.155)
+cast_shadow = 0
+mesh = SubResource("FoldedAngleEdge")
+
+[node name="UpperAngle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 7.84, 0.042)
+mesh = SubResource("LongAngle")
+
+[node name="UpperFlashing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 7.925, 0.155)
+cast_shadow = 0
+mesh = SubResource("FoldedAngleEdge")
+
+[node name="ParapetDatum" type="MeshInstance3D" parent="."]
+position = Vector3(0, 10.81, 0.05)
+mesh = SubResource("ParapetDatum")

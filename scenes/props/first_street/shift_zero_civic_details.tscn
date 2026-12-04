@@ -1,0 +1,459 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/first_street/factory_facade_trim.tscn" id="1_trim"]
+
+[ext_resource type="Shader" path="res://assets/materials/first_street/daylight_fixture.gdshader" id="2_fixture"]
+
+[sub_resource type="StandardMaterial3D" id="PorcelainPetrol"]
+albedo_color = Color(0.126, 0.253, 0.283, 1)
+metallic = 0.12
+roughness = 0.69
+
+[sub_resource type="StandardMaterial3D" id="PowdercoatAmber"]
+albedo_color = Color(0.756, 0.397, 0.194, 1)
+metallic = 0.08
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="GalvanizedSteel"]
+albedo_color = Color(0.322, 0.405, 0.403, 1)
+metallic = 0.22
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="RoadStencil"]
+albedo_color = Color(0.487, 0.475, 0.388, 1)
+metallic = 0.0
+roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="CastIron"]
+shader = ExtResource("2_fixture")
+
+[sub_resource type="ShaderMaterial" id="TactilePaint"]
+shader = ExtResource("2_fixture")
+shader_parameter/tactile = true
+shader_parameter/top = Color(0.756, 0.397, 0.194, 1)
+shader_parameter/inset = Color(0.323, 0.229, 0.166, 1)
+
+[sub_resource type="BoxMesh" id="EnamelBackplate"]
+size = Vector3(2.3, 1.44, 0.055)
+material = SubResource("PorcelainPetrol")
+
+[sub_resource type="BoxMesh" id="RouteHeader"]
+size = Vector3(2.3, 0.31, 0.009)
+material = SubResource("PowdercoatAmber")
+
+[sub_resource type="BoxMesh" id="NoticeEdge"]
+size = Vector3(2.3, 0.055, 0.009)
+material = SubResource("GalvanizedSteel")
+
+[sub_resource type="BoxMesh" id="Fastener"]
+size = Vector3(0.043, 0.043, 0.011)
+material = SubResource("GalvanizedSteel")
+
+[sub_resource type="CylinderMesh" id="ManholeLid"]
+material = SubResource("CastIron")
+top_radius = 0.355
+bottom_radius = 0.355
+height = 0.012
+radial_segments = 28
+
+[sub_resource type="BoxMesh" id="CrossingSurface"]
+size = Vector3(0.45, 0.009, 2.3)
+material = SubResource("TactilePaint")
+
+[sub_resource type="BoxMesh" id="ServiceZoneStripe"]
+size = Vector3(3.72, 0.009, 0.09)
+material = SubResource("RoadStencil")
+
+[node name="ShiftZeroCivicDetails" type="Node3D"]
+
+[node name="WestFactory1Trim" instance=ExtResource("1_trim") parent="."]
+position = Vector3(-9.8, 0, -28)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="WestFactory2Trim" instance=ExtResource("1_trim") parent="."]
+position = Vector3(-9.8, 0, 0)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="WestFactory3Trim" instance=ExtResource("1_trim") parent="."]
+position = Vector3(-9.8, 0, 28)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="EastFactory1Trim" instance=ExtResource("1_trim") parent="."]
+position = Vector3(9.8, 0, -28)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="EastFactory2Trim" instance=ExtResource("1_trim") parent="."]
+position = Vector3(9.8, 0, 0)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="EastFactory3Trim" instance=ExtResource("1_trim") parent="."]
+position = Vector3(9.8, 0, 28)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="ShiftLineSouthbound" type="Node3D" parent="."]
+position = Vector3(-9.776, 1.8, 23.5)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="Backplate" type="MeshInstance3D" parent="ShiftLineSouthbound"]
+mesh = SubResource("EnamelBackplate")
+
+[node name="AmberHeader" type="MeshInstance3D" parent="ShiftLineSouthbound"]
+position = Vector3(0, 0.55, 0.032)
+mesh = SubResource("RouteHeader")
+
+[node name="GalvanizedEdge" type="MeshInstance3D" parent="ShiftLineSouthbound"]
+position = Vector3(0, -0.695, 0.032)
+mesh = SubResource("NoticeEdge")
+
+[node name="LeftFastener" type="MeshInstance3D" parent="ShiftLineSouthbound"]
+position = Vector3(-1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="RightFastener" type="MeshInstance3D" parent="ShiftLineSouthbound"]
+position = Vector3(1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="Agency" type="Label3D" parent="ShiftLineSouthbound"]
+position = Vector3(0, 0.551, 0.042)
+pixel_size = 0.0017
+modulate = Color(0.107, 0.211, 0.236, 1)
+text = "SHIFT LINE  /  01"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Destination" type="Label3D" parent="ShiftLineSouthbound"]
+position = Vector3(0, 0.045, 0.042)
+pixel_size = 0.00245
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "SOUTH GATE"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Notice" type="Label3D" parent="ShiftLineSouthbound"]
+position = Vector3(0, -0.396, 0.043)
+pixel_size = 0.00118
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "LAST SERVICE  23:40"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="ShiftLineCrossing" type="Node3D" parent="."]
+position = Vector3(9.776, 1.79, 5.60)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="Backplate" type="MeshInstance3D" parent="ShiftLineCrossing"]
+mesh = SubResource("EnamelBackplate")
+
+[node name="AmberHeader" type="MeshInstance3D" parent="ShiftLineCrossing"]
+position = Vector3(0, 0.55, 0.032)
+mesh = SubResource("RouteHeader")
+
+[node name="GalvanizedEdge" type="MeshInstance3D" parent="ShiftLineCrossing"]
+position = Vector3(0, -0.695, 0.032)
+mesh = SubResource("NoticeEdge")
+
+[node name="LeftFastener" type="MeshInstance3D" parent="ShiftLineCrossing"]
+position = Vector3(-1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="RightFastener" type="MeshInstance3D" parent="ShiftLineCrossing"]
+position = Vector3(1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="Agency" type="Label3D" parent="ShiftLineCrossing"]
+position = Vector3(0, 0.551, 0.042)
+pixel_size = 0.0017
+modulate = Color(0.107, 0.211, 0.236, 1)
+text = "SHIFT LINE  /  01"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Destination" type="Label3D" parent="ShiftLineCrossing"]
+position = Vector3(0, 0.045, 0.042)
+pixel_size = 0.00245
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "CROSSING"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Notice" type="Label3D" parent="ShiftLineCrossing"]
+position = Vector3(0, -0.396, 0.043)
+pixel_size = 0.00118
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "WAIT BEHIND THE KERB"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="RecoveryPointNotice" type="Node3D" parent="."]
+position = Vector3(-9.776, 1.79, -32.54)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="Backplate" type="MeshInstance3D" parent="RecoveryPointNotice"]
+mesh = SubResource("EnamelBackplate")
+
+[node name="AmberHeader" type="MeshInstance3D" parent="RecoveryPointNotice"]
+position = Vector3(0, 0.55, 0.032)
+mesh = SubResource("RouteHeader")
+
+[node name="GalvanizedEdge" type="MeshInstance3D" parent="RecoveryPointNotice"]
+position = Vector3(0, -0.695, 0.032)
+mesh = SubResource("NoticeEdge")
+
+[node name="LeftFastener" type="MeshInstance3D" parent="RecoveryPointNotice"]
+position = Vector3(-1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="RightFastener" type="MeshInstance3D" parent="RecoveryPointNotice"]
+position = Vector3(1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="Agency" type="Label3D" parent="RecoveryPointNotice"]
+position = Vector3(0, 0.551, 0.042)
+pixel_size = 0.0016691861929957167
+modulate = Color(0.107, 0.211, 0.236, 1)
+text = "CIVIC RECOVERY  /  03"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Destination" type="Label3D" parent="RecoveryPointNotice"]
+position = Vector3(0, 0.045, 0.042)
+pixel_size = 0.00245
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "SORT + RETURN"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Notice" type="Label3D" parent="RecoveryPointNotice"]
+position = Vector3(0, -0.396, 0.043)
+pixel_size = 0.00118
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "KEEP THE INTAKE CLEAR"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="SecondShiftBulletin" type="Node3D" parent="."]
+position = Vector3(-9.776, 2.14, 5.6)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="Backplate" type="MeshInstance3D" parent="SecondShiftBulletin"]
+mesh = SubResource("EnamelBackplate")
+
+[node name="AmberHeader" type="MeshInstance3D" parent="SecondShiftBulletin"]
+position = Vector3(0, 0.55, 0.032)
+mesh = SubResource("RouteHeader")
+
+[node name="GalvanizedEdge" type="MeshInstance3D" parent="SecondShiftBulletin"]
+position = Vector3(0, -0.695, 0.032)
+mesh = SubResource("NoticeEdge")
+
+[node name="LeftFastener" type="MeshInstance3D" parent="SecondShiftBulletin"]
+position = Vector3(-1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="RightFastener" type="MeshInstance3D" parent="SecondShiftBulletin"]
+position = Vector3(1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="Agency" type="Label3D" parent="SecondShiftBulletin"]
+position = Vector3(0, 0.551, 0.042)
+pixel_size = 0.0017
+modulate = Color(0.107, 0.211, 0.236, 1)
+text = "NEIGHBOURHOOD NOTICE"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Destination" type="Label3D" parent="SecondShiftBulletin"]
+position = Vector3(0, 0.045, 0.042)
+pixel_size = 0.00245
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "LOST PROPERTY"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Notice" type="Label3D" parent="SecondShiftBulletin"]
+position = Vector3(0, -0.396, 0.043)
+pixel_size = 0.00118
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "CLAIM BEFORE IT'S AUDITED"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="AlleyMaintenance" type="Node3D" parent="."]
+position = Vector3(17.45, 1.64, 10.525)
+rotation = Vector3(0, 0, 0)
+
+[node name="Backplate" type="MeshInstance3D" parent="AlleyMaintenance"]
+mesh = SubResource("EnamelBackplate")
+
+[node name="AmberHeader" type="MeshInstance3D" parent="AlleyMaintenance"]
+position = Vector3(0, 0.55, 0.032)
+mesh = SubResource("RouteHeader")
+
+[node name="GalvanizedEdge" type="MeshInstance3D" parent="AlleyMaintenance"]
+position = Vector3(0, -0.695, 0.032)
+mesh = SubResource("NoticeEdge")
+
+[node name="LeftFastener" type="MeshInstance3D" parent="AlleyMaintenance"]
+position = Vector3(-1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="RightFastener" type="MeshInstance3D" parent="AlleyMaintenance"]
+position = Vector3(1.04, -0.56, 0.034)
+mesh = SubResource("Fastener")
+
+[node name="Agency" type="Label3D" parent="AlleyMaintenance"]
+position = Vector3(0, 0.551, 0.042)
+pixel_size = 0.0015933140933140932
+modulate = Color(0.107, 0.211, 0.236, 1)
+text = "NOTRASH  /  FACILITIES"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Destination" type="Label3D" parent="AlleyMaintenance"]
+position = Vector3(0, 0.045, 0.042)
+pixel_size = 0.00245
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "SERVICE YARD"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="Notice" type="Label3D" parent="AlleyMaintenance"]
+position = Vector3(0, -0.396, 0.043)
+pixel_size = 0.00118
+modulate = Color(0.93, 0.87, 0.7, 1)
+text = "ALL DELAYS WILL BE INVOICED"
+font_size = 96
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0
+
+[node name="SouthWestInspection" type="MeshInstance3D" parent="."]
+position = Vector3(-6.95, 0.003, 29.2)
+rotation = Vector3(0, 0.41, 0)
+mesh = SubResource("ManholeLid")
+cast_shadow = 0
+
+[node name="CrossingInspection" type="MeshInstance3D" parent="."]
+position = Vector3(7.12, 0.003, 3.23)
+rotation = Vector3(0, 0.41, 0)
+mesh = SubResource("ManholeLid")
+cast_shadow = 0
+
+[node name="NorthWestInspection" type="MeshInstance3D" parent="."]
+position = Vector3(-7.0, 0.003, -22.8)
+rotation = Vector3(0, 0.41, 0)
+mesh = SubResource("ManholeLid")
+cast_shadow = 0
+
+[node name="NorthEastInspection" type="MeshInstance3D" parent="."]
+position = Vector3(7.13, 0.003, -24.5)
+rotation = Vector3(0, 0.41, 0)
+mesh = SubResource("ManholeLid")
+cast_shadow = 0
+
+[node name="WestCrossingBand" type="MeshInstance3D" parent="."]
+position = Vector3(-4.91, 0.003, 0)
+mesh = SubResource("CrossingSurface")
+cast_shadow = 0
+
+[node name="EastCrossingBand" type="MeshInstance3D" parent="."]
+position = Vector3(4.91, 0.003, 0)
+mesh = SubResource("CrossingSurface")
+cast_shadow = 0
+
+[node name="ServiceZoneSouth" type="MeshInstance3D" parent="."]
+position = Vector3(17.7, -0.094, 12.15)
+mesh = SubResource("ServiceZoneStripe")
+cast_shadow = 0
+
+[node name="ServiceZoneNorth" type="MeshInstance3D" parent="."]
+position = Vector3(17.7, -0.094, 15.72)
+mesh = SubResource("ServiceZoneStripe")
+cast_shadow = 0
+
+[node name="KeepClearStencil" type="Label3D" parent="."]
+position = Vector3(18.98, -0.083, 13.9)
+rotation = Vector3(-1.5707963267948966, -1.5707963267948966, 0)
+pixel_size = 0.0049
+modulate = Color(0.64, 0.6, 0.47, 1)
+text = "KEEP CLEAR"
+font_size = 64
+outline_size = 0
+shaded = true
+double_sided = false
+alpha_cut = 0
+texture_filter = 5
+visibility_range_end = 32.0

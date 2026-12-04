@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/first_street/daylight_surface.gdshader" id="1_surface"]
+[ext_resource type="Texture2D" path="res://assets/materials/first_street/daylight_wear.tres" id="2_wear"]
+
+[resource]
+shader = ExtResource("1_surface")
+shader_parameter/wear = ExtResource("2_wear")
+shader_parameter/surface = 6
+shader_parameter/finish = Color(0.621, 0.379, 0.202, 1)
+shader_parameter/seam_color = Color(0.347, 0.201, 0.121, 1)
