@@ -1,0 +1,97 @@
+[Dev] Issue #93 main-game verification
+Baseline 61e18afed1195a5e8f032550c10d3ede3e4e9e6e
+Recorded implementation b318b48a4f88b17a0b49a066ce04772a2d5947c2
+Godot Windows 4.7.2.stable.official.ed1daf0bf
+
+Independent Windows headless QA first implementation c78981893c5de2c034d11233dd3198776d0454e5
+godot --headless --path . --import
+godot --headless --path . --script res://tests/smoke.gd
+godot --headless --path . --script res://tests/city_landmark_routes.gd
+godot --headless --path . --script res://tests/first_street_daylight.gd
+Separate QA probe ran real Jolt geometry, the configured scene and the retained harness.
+Headless QA exercised E/Q interaction entry points using physics hits. Rendered Windows tests use normal keys.
+QA_RUN 01-fresh-import exit=0 detected_errors=0
+QA_RUN 02-independent-main-probe exit=0 detected_errors=0
+QA_RUN 03-smoke exit=0 detected_errors=0
+QA_RUN 04-city-landmark-routes exit=0 detected_errors=0
+QA_RUN 05-first-street-daylight exit=0 detected_errors=0
+QA93_LEDGER { 0: 1, 1: 2, 2: 2 } wallet=5 credits
+QA93_RESULT PASS failures=0
+NOWASTE_RECYCLING_OK: main and harness each have one loop, six reachable main placements, reach, occlusion, carry/drop, empty/busy intake, three payouts, and reset integrity
+NOWASTE_SMOKE_OK: configured main scene, recycling gameplay and the isolated harness
+CITY_ROUTE_OK: grounded hub routes and four stations in both phases; closed city perimeter; HQ ground, crown and collision; both native LOD transitions
+DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting switches cleanly
+
+Normal native launch and rehearsal on c789818 before the HUD-only adjustment
+godot --path . --resolution 1920x1080 --quit-after 120 --print-fps
+godot --path . --resolution 1920x1080 --print-fps --script res://tests/recycling_native_review.gd
+Runtime rehearsal printed 30 one-second samples, median 32 FPS, range 10–38 FPS. Includes menu and F12 pauses. Single-run observation.
+
+Native Windows movement on the recorded implementation
+godot --path . --resolution 1920x1080 --script res://tests/blockout_routes.gd
+godot --path . --resolution 1920x1080 --script res://tests/prototype_jump.gd
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_RECLAIM_OK: 123 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_PERIMETER north sidewalk: PASS stop=(-6.2, -0.019648, -43.04688) advance=4.05 lowest_y=-0.02 grounded=true contact=NorthWestGateWing
+NOWASTE_PERIMETER south sidewalk: PASS stop=(6.2, -0.019571, 43.04689) advance=3.55 lowest_y=-0.02 grounded=true contact=SouthEastGateWing
+NOWASTE_PERIMETER east service alley: PASS stop=(21.12606, -0.119612, 13.5) advance=14.93 lowest_y=-0.12 grounded=true contact=EastYardWall
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_JUMP_ARC day: rise=0.628 m landing_tick=31
+NOWASTE_JUMP_ARC night: rise=0.629 m landing_tick=31
+NOWASTE_JUMP_MENU: cursor release, GUI Space, recapture, queued jump and paused landing checked
+NOWASTE_JUMP_PERIMETER NorthWestGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER SouthEastGateWing: PASS advance=1.649 m lowest=-0.020 m airborne_contact=true grounded=true
+NOWASTE_JUMP_PERIMETER EastYardWall: PASS advance=1.729 m lowest=-0.120 m airborne_contact=true grounded=true
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers
+
+Native configured-main recording and actual F12 images
+godot --path . --resolution 1920x1080 --write-movie main.avi --fixed-fps 30 --script res://tests/recycling_native_review.gd
+The temporary capture viewport override was removed after Movie Maker closed.
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+RECYCLING_NATIVE res://scenes/main.tscn 4.7.2-stable (official) (1920, 1080) Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.80s PASS normal player spawn and empty wallet
+RECYCLING_INPUT t=1.47s PASS WASD reached sidewalk z=34.35
+RECYCLING_INPUT t=2.70s PASS E picked up Food wrapper
+RECYCLING_SCREEN day-grip
+NOWASTE_CAPTURE_SAVED: nowaste_day_20127.png
+RECYCLING_INPUT t=3.17s PASS F10 opened the graphics panel and paused movement
+RECYCLING_INPUT t=3.33s PASS E/Q did not interact through the graphics panel
+RECYCLING_INPUT t=3.50s PASS F10 closed the panel and returned mouse control
+RECYCLING_INPUT t=4.53s PASS Q dropped the wrapper into normal physics
+RECYCLING_INPUT t=5.62s PASS E picked up Food wrapper
+RECYCLING_INPUT t=6.65s PASS Space jumped and landed while carrying litter
+RECYCLING_INPUT t=15.78s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=16.60s PASS E fed Food wrapper
+RECYCLING_INPUT t=17.02s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=17.42s PASS busy intake rejected the bottle and kept it held
+RECYCLING_INPUT t=19.25s PASS wrapper completion paid once
+RECYCLING_INPUT t=20.05s PASS N switched the main street to its night rig
+RECYCLING_INPUT t=20.72s PASS E fed Plastic bottle
+RECYCLING_SCREEN night-shredding
+NOWASTE_CAPTURE_SAVED: nowaste_night_72033.png
+RECYCLING_INPUT t=23.08s PASS bottle completion raised the wallet to 3
+RECYCLING_INPUT t=23.57s PASS WASD reached sidewalk z=-29.70
+RECYCLING_INPUT t=24.80s PASS E picked up Cardboard
+RECYCLING_INPUT t=25.30s PASS WASD reached sidewalk z=-29.00
+RECYCLING_INPUT t=26.12s PASS E fed Cardboard
+RECYCLING_INPUT t=28.07s PASS cardboard completion raised the wallet to 5
+RECYCLING_SCREEN night-payout
+NOWASTE_CAPTURE_SAVED: nowaste_night_86147.png
+RECYCLING_INPUT t=28.98s PASS empty intake leaves the wallet at 5
+RECYCLING_INPUT t=29.73s PASS R returned to the normal spawn and preserved exactly three payouts
+RECYCLING_NATIVE_RESULT PASS
+893 frames at 30 FPS (movie length: 00:00:29:23), recorded in 00:01:29 (32% of real-time speed).
+CPU render time: 1.74 seconds (average: 1.95 ms/frame)
+GPU render time: 23.75 seconds (average: 26.59 ms/frame)
+Encoding time: 30.92 seconds (average: 34.63 ms/frame)
+
+Encoded proof probe
+width=1920
+height=1080
+r_frame_rate=30/1
+duration=29.766667
+nb_frames=893
