@@ -113,4 +113,21 @@ PHYSICAL_INPUT t=107.65s PASS no wallet change before the output clears the retu
 PHYSICAL_INPUT t=108.05s PASS physical return leads to wallet 8
 PHYSICAL_FRAME wallet-payout 108.05
 PHYSICAL_INPUT t=108.42s PASS paired trip settled two actual outputs once
+PHYSICAL_INPUT t=112.52s PASS walk to (-6.2, 0.0, 0.0) ended at (-6.199999, -0.019129, -0.100388)
+PHYSICAL_INPUT t=114.65s PASS walk to (6.2, 0.0, 0.0) ended at (6.159591, -0.019129, -0.000327)
+PHYSICAL_INPUT t=116.92s PASS walk to (6.2, 0.0, 13.4) ended at (6.199759, -0.019129, 13.31965)
+PHYSICAL_INPUT t=118.02s PASS picked up Crushed can
+PHYSICAL_INPUT t=120.18s PASS walk to (6.2, 0.0, 0.0) ended at (6.199998, -0.019129, 0.119656)
+PHYSICAL_INPUT t=122.32s PASS walk to (-6.2, 0.0, 0.0) ended at (-6.159481, -0.019129, 0.000391)
+PHYSICAL_INPUT t=126.75s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.199888, -0.019129, -28.91968)
+PHYSICAL_INPUT t=127.33s PASS hand reaches the intake before surrendering Crushed can
+PHYSICAL_INPUT t=127.73s PASS rollers accept Crushed can at hand contact
+PHYSICAL_INPUT t=128.02s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=129.33s PASS Crushed can remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=129.97s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.199996, -0.019129, -30.41969)
+PHYSICAL_INPUT t=131.07s PASS picked up Pressed brick
+PHYSICAL_INPUT t=132.05s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.199999, -0.019129, -27.16967)
+PHYSICAL_INPUT t=132.80s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=133.20s PASS physical return leads to wallet 11
+PHYSICAL_INPUT t=133.20s PASS all six original pieces returned once for 17 earned credits and six spent
 PHYSICAL_UPGRADE_NATIVE_PASS

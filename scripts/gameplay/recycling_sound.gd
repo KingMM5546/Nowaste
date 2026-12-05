@@ -13,6 +13,13 @@ var _streams := {}
 var _takes := {}
 
 
+func _exit_tree() -> void:
+    for emitter in get_children():
+        emitter.stop()
+        emitter.stream = null
+    _streams.clear()
+
+
 func play_cue(cue: StringName, position: Vector3, kind := "") -> void:
     if cue == "pickup" or cue == "drop":
         var key := kind + "/" + String(cue)

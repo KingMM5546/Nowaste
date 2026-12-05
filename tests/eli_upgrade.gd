@@ -16,6 +16,8 @@ func run(owner: SceneTree, scene: PackedScene) -> PackedStringArray:
         failures.append("upgrade test requires all six stock pieces")
     else:
         await _exercise()
+        if failures.is_empty():
+            await _check_audio_teardown()
     game.queue_free()
     await tree.process_frame
     if failures.is_empty():
@@ -99,6 +101,32 @@ func _exercise() -> void:
     await form(cardboard)
     await return_output(cardboard)
     expect(loop.credits == 4 and loop._paid_ids.size() == 4 and loop.carry_count() == 0, "two additional physical returns pay once each")
+
+
+func _check_audio_teardown() -> void:
+    var sound := loop._sound
+    sound.play_cue("roller_press_cycle", loop.processor.global_position)
+    sound.play_cue("wallet_credit", player.global_position)
+    await ticks(3)
+    var playing: Array[WeakRef] = []
+    for emitter in sound.get_children():
+        if emitter.has_stream_playback():
+            playing.append(weakref(emitter.get_stream_playback()))
+    expect(playing.size() >= 2, "teardown starts with both positional and wallet audio active")
+
+    sound.get_parent().remove_child(sound)
+    var emitter_released := func(emitter: Node) -> bool: return emitter.stream == null and not emitter.playing
+    expect(sound.get_children().all(emitter_released), "exiting scene stops and releases each recycling cue")
+    sound.free()
+
+    # AudioServer retires stopped streams when the mixer processes them.
+    var playback_alive := func(stream: WeakRef) -> bool: return stream.get_ref() != null
+    var deadline := Time.get_ticks_msec() + 1000
+    while playing.any(playback_alive) and Time.get_ticks_msec() < deadline:
+        await tree.process_frame
+    expect(not playing.any(playback_alive), "audio mixer releases the retired playbacks before exit")
+    if failures.is_empty():
+        print("NOWASTE_RECYCLING_AUDIO_TEARDOWN_OK: positional and wallet streams stopped and retired")
 
 
 func _station(path: NodePath) -> Vector3:
