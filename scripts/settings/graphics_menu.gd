@@ -2,6 +2,7 @@ extends CanvasLayer
 ## A native-resolution, keyboard-friendly overlay shared by gameplay and the preview.
 
 const Settings := preload("res://scripts/settings/graphics_settings.gd")
+const ShiftStyle := preload("res://scripts/ui/shift_style.gd")
 
 @export var mesh_detail_hint := "Adjusts distance-based detail on models with mesh LODs."
 
@@ -20,6 +21,7 @@ var _previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
+    $Overlay.theme = ShiftStyle.theme()
     for label: String in Settings.PRESET_NAMES:
         preset_picker.add_item(label)
     preset_picker.item_selected.connect(_select_preset)
