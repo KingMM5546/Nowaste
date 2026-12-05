@@ -1,0 +1,95 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/mara_shift_worker.glb" id="1_mara"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/soren_borough_clerk.glb" id="2_soren"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/iman_courier.glb" id="3_iman"]
+[ext_resource type="Script" path="res://scenes/qa/shift_zero_residents_review.gd" id="4_review"]
+
+[sub_resource type="Environment" id="Room"]
+background_mode = 1
+background_color = Color(0.159, 0.238, 0.260, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.63, 0.74, 0.83, 1)
+ambient_light_energy = 0.51
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.381, 0.44, 0.43, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="BlackSteel"]
+albedo_color = Color(0.141, 0.22, 0.24, 1)
+metallic = 0.41
+roughness = 0.73
+
+[sub_resource type="BoxMesh" id="Deck"]
+material = SubResource("Concrete")
+size = Vector3(12, 0.10, 10)
+
+[sub_resource type="BoxMesh" id="Back"]
+material = SubResource("BlackSteel")
+size = Vector3(12, 4, 0.27)
+
+[sub_resource type="BoxMesh" id="LeftWall"]
+material = SubResource("BlackSteel")
+size = Vector3(0.23, 4, 7)
+
+[node name="ShiftZeroResidentsReview" type="Node3D"]
+script = ExtResource("4_review")
+
+[node name="Room" type="WorldEnvironment" parent="."]
+environment = SubResource("Room")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("Deck")
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.49, -3.0)
+mesh = SubResource("Back")
+
+[node name="SideWall" type="MeshInstance3D" parent="."]
+position = Vector3(-4.2, 1.48, 0.0)
+mesh = SubResource("LeftWall")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.91, -0.52, 0.0)
+light_color = Color(1, 0.88, 0.74, 1)
+light_energy = 1.66
+shadow_enabled = true
+
+[node name="Rim" type="OmniLight3D" parent="."]
+position = Vector3(0.9, 2.97, -1.62)
+light_color = Color(0.55, 0.82, 1, 1)
+light_energy = 1.9
+omni_range = 7.9
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0.48, 1.46, 4.72)
+rotation = Vector3(-0.09, 0.093, 0)
+current = true
+fov = 37.0
+
+[node name="Residents" type="Node3D" parent="."]
+
+[node name="Mara" parent="Residents" instance=ExtResource("1_mara")]
+position = Vector3(-1.23, 0, 0)
+
+[node name="Soren" parent="Residents" instance=ExtResource("2_soren")]
+
+[node name="Iman" parent="Residents" instance=ExtResource("3_iman")]
+position = Vector3(1.23, 0, 0)
+
+[node name="Roster" type="Label" parent="."]
+offset_left = 57.0
+offset_top = 48.0
+theme_override_colors/font_color = Color(0.91, 0.86, 0.73, 1)
+theme_override_font_sizes/font_size = 27
+text = "SHIFT ZERO  /  RESIDENT MOTION REVIEW"
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 57.0
+offset_top = 91.0
+theme_override_colors/font_color = Color(0.79, 0.74, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = "SPACE  /  WALK"

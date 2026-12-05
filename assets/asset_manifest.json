@@ -119,7 +119,11 @@
       "source_blend": "assets/source/eli_operations_hub.blend",
       "export_glb": "assets/models/eli_operations_hub.glb",
       "godot_scene": "scenes/props/landmarks/eli_operations_hub.tscn",
-      "expected_meters": [14.4, 11.49, 6.52],
+      "expected_meters": [
+        14.4,
+        11.49,
+        6.52
+      ],
       "brief": "docs/ASSET_BRIEFS/ELI_AND_NOTRASH_LANDMARKS.md",
       "triangle_count": 53992,
       "lod": {
@@ -140,7 +144,11 @@
       "source_blend": "assets/source/notrash_headquarters.blend",
       "export_glb": "assets/models/notrash_headquarters.glb",
       "godot_scene": "scenes/props/landmarks/notrash_headquarters.tscn",
-      "expected_meters": [21.6, 15.857, 39.5],
+      "expected_meters": [
+        21.6,
+        15.857,
+        39.5
+      ],
       "brief": "docs/ASSET_BRIEFS/ELI_AND_NOTRASH_LANDMARKS.md",
       "triangle_count": 62144,
       "lod": {
@@ -264,6 +272,253 @@
       "brief": "docs/ASSET_REVIEWS/FIRST_LITTER_PACK/README.md",
       "triangle_count": 29392,
       "notes": "Original NoWaste model, graphics and packed material art under project terms. Godot +Z presentation and Y=0 rest origin. Godot automatic import LOD, native day/night and collision evidence in the review. No external assets."
+    },
+    {
+      "id": "shift_zero_annex_upper",
+      "display_name": "NoTrash claims annex upper stories",
+      "kind": "factory_shell",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/annex_upper.blend",
+      "export_glb": "assets/models/shift_zero/annex_upper.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        21.176,
+        13.215,
+        10.956
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 132328,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_baled_stock",
+      "display_name": "Sorted yard bale stock",
+      "kind": "yard_furnishings",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/baled_stock.blend",
+      "export_glb": "assets/models/shift_zero/baled_stock.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        3.38,
+        1.169,
+        1.128
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 42888,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_cast_bench",
+      "display_name": "Borough cast-timber bench",
+      "kind": "street_furnishings",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/cast_bench.blend",
+      "export_glb": "assets/models/shift_zero/cast_bench.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        1.9,
+        0.854,
+        0.513
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 2368,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_cast_street_lamp",
+      "display_name": "Borough cast street lamp",
+      "kind": "street_furnishings",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/cast_street_lamp.blend",
+      "export_glb": "assets/models/shift_zero/cast_street_lamp.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        0.36,
+        5.161,
+        1.36
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 980,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_hub_workshop_fitout",
+      "display_name": "Operations Hub workshop fitout",
+      "kind": "warehouse_fitout",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/hub_workshop_fitout.blend",
+      "export_glb": "assets/models/shift_zero/hub_workshop_fitout.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        13.62,
+        4.051,
+        9.32
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 101468,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_iman_courier",
+      "display_name": "Iman, bicycle courier",
+      "kind": "resident",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero_residents.py",
+      "source_blend": "assets/source/shift_zero/iman_courier.blend",
+      "export_glb": "assets/models/shift_zero/iman_courier.glb",
+      "godot_scene": "scenes/qa/shift_zero_residents_review.tscn",
+      "expected_meters": [
+        0.52,
+        1.664,
+        0.446
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 16444,
+      "notes": "Original rig, likeness and motion under NoWaste project terms. In-place Idle and Walk. Source-only resident review, no gameplay spawns."
+    },
+    {
+      "id": "shift_zero_mara_shift_worker",
+      "display_name": "Mara, shift fitter",
+      "kind": "resident",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero_residents.py",
+      "source_blend": "assets/source/shift_zero/mara_shift_worker.blend",
+      "export_glb": "assets/models/shift_zero/mara_shift_worker.glb",
+      "godot_scene": "scenes/qa/shift_zero_residents_review.tscn",
+      "expected_meters": [
+        0.549,
+        1.783,
+        0.288
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 15752,
+      "notes": "Original rig, likeness and motion under NoWaste project terms. In-place Idle and Walk. Source-only resident review, no gameplay spawns."
+    },
+    {
+      "id": "shift_zero_meter_exchange",
+      "display_name": "Borough Meter Exchange",
+      "kind": "factory_shell",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/meter_exchange.blend",
+      "export_glb": "assets/models/shift_zero/meter_exchange.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        21.176,
+        13.415,
+        10.956
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 141076,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_municipal_print",
+      "display_name": "Municipal Print Works",
+      "kind": "factory_shell",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/municipal_print.blend",
+      "export_glb": "assets/models/shift_zero/municipal_print.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        21.176,
+        15.215,
+        10.956
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 186342,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_recovery_works",
+      "display_name": "Shift Zero Recovery Works",
+      "kind": "factory_shell",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/recovery_works.blend",
+      "export_glb": "assets/models/shift_zero/recovery_works.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        21.176,
+        13.415,
+        12.676
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 145468,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_second_shift_upper",
+      "display_name": "Second Shift Co-operative lofts",
+      "kind": "factory_shell",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/second_shift_upper.blend",
+      "export_glb": "assets/models/shift_zero/second_shift_upper.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        21.176,
+        15.215,
+        10.956
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 138648,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
+    },
+    {
+      "id": "shift_zero_soren_borough_clerk",
+      "display_name": "Soren, print clerk",
+      "kind": "resident",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero_residents.py",
+      "source_blend": "assets/source/shift_zero/soren_borough_clerk.blend",
+      "export_glb": "assets/models/shift_zero/soren_borough_clerk.glb",
+      "godot_scene": "scenes/qa/shift_zero_residents_review.tscn",
+      "expected_meters": [
+        0.583,
+        1.844,
+        0.296
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 16112,
+      "notes": "Original rig, likeness and motion under NoWaste project terms. In-place Idle and Walk. Source-only resident review, no gameplay spawns."
+    },
+    {
+      "id": "shift_zero_street_pear",
+      "display_name": "Autumn street pear",
+      "kind": "street_tree",
+      "status": "in_review",
+      "origin": "original",
+      "generator": "tools/blender/build_shift_zero.py",
+      "source_blend": "assets/source/shift_zero/street_pear.blend",
+      "export_glb": "assets/models/shift_zero/street_pear.glb",
+      "godot_scene": "scenes/props/first_street/shift_zero_world_art.tscn",
+      "expected_meters": [
+        4.068,
+        5.801,
+        4.228
+      ],
+      "brief": "docs/ART_EVIDENCE/first-street-overhaul/README.md",
+      "triangle_count": 23288,
+      "notes": "Original Blender geometry, packed procedural textures and Bfont lettering under NoWaste project terms. Meter scale; Godot faces +Z. Static runtime uses grouped materials and Godot import LOD."
     }
   ]
 }
