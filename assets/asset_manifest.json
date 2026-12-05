@@ -264,6 +264,51 @@
       "brief": "docs/ASSET_REVIEWS/FIRST_LITTER_PACK/README.md",
       "triangle_count": 29392,
       "notes": "Original NoWaste model, graphics and packed material art under project terms. Godot +Z presentation and Y=0 rest origin. Godot automatic import LOD, native day/night and collision evidence in the review. No external assets."
+    },
+    {
+      "id": "eli_work_gloves",
+      "display_name": "Eli reinforced work gloves and sleeves",
+      "kind": "first_person_viewmodel",
+      "status": "in_review",
+      "origin": "original",
+      "license": "Original NoWaste work under project terms",
+      "generator": "tools/blender/build_physical_collection.py",
+      "source_blend": "assets/source/collection/eli_work_gloves.blend",
+      "export_glb": "assets/models/collection/eli_work_gloves.glb",
+      "godot_scene": "scenes/props/collection/physical_collection_kit.tscn",
+      "expected_meters": [0.86, 0.509, 0.527],
+      "brief": "docs/ASSET_BRIEFS/PHYSICAL_COLLECTION.md",
+      "notes": "Original skin, equipment markings, materials, rig and animation. The dimensions span both gloves in the idle pose, in Godot X/Y/Z. Use full detail near the camera and profile the skinned silhouette before authoring a lower-detail variant."
+    },
+    {
+      "id": "eli_carry_harness",
+      "display_name": "Eli H-02 Carry Harness",
+      "kind": "first_person_equipment",
+      "status": "in_review",
+      "origin": "original",
+      "license": "Original NoWaste work under project terms",
+      "generator": "tools/blender/build_physical_collection.py",
+      "source_blend": "assets/source/collection/eli_carry_harness.blend",
+      "export_glb": "assets/models/collection/eli_carry_harness.glb",
+      "godot_scene": "scenes/props/collection/physical_collection_kit.tscn",
+      "expected_meters": [0.261, 0.091, 0.202],
+      "brief": "docs/ASSET_BRIEFS/PHYSICAL_COLLECTION.md",
+      "notes": "Original rail cradle, retainer, materials, lettering, rig and animation. The stock purchase remains the two-slot harness. Near-camera geometry uses the authored model. A future world or rack version can use a separate distance variant."
+    },
+    {
+      "id": "eli_long_reach_grabber",
+      "display_name": "Eli R-01 Long-Reach Grabber prototype",
+      "kind": "first_person_equipment",
+      "status": "in_review",
+      "origin": "original",
+      "license": "Original NoWaste work under project terms",
+      "generator": "tools/blender/build_physical_collection.py",
+      "source_blend": "assets/source/collection/eli_long_reach_grabber.blend",
+      "export_glb": "assets/models/collection/eli_long_reach_grabber.glb",
+      "godot_scene": "scenes/props/collection/physical_collection_kit.tscn",
+      "expected_meters": [0.198, 0.079, 0.782],
+      "brief": "docs/ASSET_BRIEFS/PHYSICAL_COLLECTION.md",
+      "notes": "Original visual prototype with opposing jaws and separate trigger. The dimensions are at open-jaw rest. Near-camera geometry uses the authored model. Profile lower-detail variants if a world pickup is commissioned."
     }
   ]
 }
