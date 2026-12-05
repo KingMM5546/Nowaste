@@ -1,0 +1,153 @@
+[Dev] First-shift UI native review
+Tested feature revision: 928abe5d6098c72842ab21da1f911e6e1203d813
+Godot 4.7.2 Standard, Windows Forward+ D3D12, Intel Iris Xe; High preset
+Fresh project import: pass
+The uncut Movie Maker recording is 654 frames at 30 fps (21.8 seconds), 1152x648.
+The review sends regular game input while relocating between authored pads to shorten travel.
+
+FIRST_SHIFT_UI 4.7.2-stable (official) window=(1920, 1080) viewport=(1152.0, 648.0) GPU=Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.53s PASS normal play hides the review overlay
+RECYCLING_INPUT t=0.53s PASS the HUD starts with an empty wallet and one carry slot
+RECYCLING_INPUT t=1.27s PASS aiming at a live item reveals its contextual action
+RECYCLING_INPUT t=1.27s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=1.27s PASS saved 01-gameplay-prompt at (1920, 1080)
+RECYCLING_INPUT t=1.67s PASS pickup fills the starter slot
+RECYCLING_INPUT t=2.53s PASS E fed Food wrapper
+RECYCLING_INPUT t=2.53s PASS the current item has a visible processor cue before payout
+RECYCLING_INPUT t=4.33s PASS actual payout updates the wallet and receipt
+RECYCLING_INPUT t=4.33s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=4.33s PASS saved 02-recycling-payout at (1920, 1080)
+RECYCLING_INPUT t=5.93s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=5.93s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=5.93s PASS unaffordable bench shows price and disables purchase
+RECYCLING_INPUT t=5.93s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=5.93s PASS saved 03-equipment-unaffordable at (1920, 1080)
+RECYCLING_INPUT t=7.73s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=7.73s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=7.73s PASS the physical notebook opens to starter tools without a purchase control
+RECYCLING_INPUT t=7.73s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=7.73s PASS saved 04-notebook-starter at (1920, 1080)
+RECYCLING_INPUT t=9.82s PASS E picked up Scrap bracket
+RECYCLING_INPUT t=10.68s PASS E fed Scrap bracket
+RECYCLING_INPUT t=12.52s PASS the second genuine payout funds the original upgrade price
+RECYCLING_INPUT t=13.52s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=13.52s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=13.52s PASS the funded bench focuses the primary action
+RECYCLING_INPUT t=13.52s PASS purchase stays in the fixed footer
+RECYCLING_INPUT t=13.52s PASS Tab moves to the return action
+RECYCLING_INPUT t=13.52s PASS Tab returns to purchase
+RECYCLING_INPUT t=13.52s PASS F10 cannot open the graphics panel on top of the bench
+RECYCLING_INPUT t=13.52s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=13.52s PASS saved 05-equipment-ready at (1920, 1080)
+RECYCLING_INPUT t=14.72s PASS Enter purchases once, refreshes both surfaces and restores safe focus
+RECYCLING_INPUT t=14.72s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=14.72s PASS saved 06-equipment-installed at (1920, 1080)
+RECYCLING_INPUT t=16.70s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=16.70s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=16.70s PASS the notebook reflects the installed harness
+RECYCLING_INPUT t=16.70s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=16.70s PASS saved 07-notebook-upgraded at (1920, 1080)
+RECYCLING_INPUT t=18.03s PASS closing the notebook returns to captured gameplay
+RECYCLING_INPUT t=19.32s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=20.38s PASS two actual items fill the upgraded indicator
+RECYCLING_INPUT t=20.72s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=20.72s PASS saved 08-gameplay-harness at (1920, 1080)
+NOWASTE_FIRST_SHIFT_UI_PASS
+
+FIRST_SHIFT_UI 4.7.2-stable (official) window=(1280, 720) viewport=(1152.0, 648.0) GPU=Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.53s PASS normal play hides the review overlay
+RECYCLING_INPUT t=0.53s PASS the HUD starts with an empty wallet and one carry slot
+RECYCLING_INPUT t=1.27s PASS aiming at a live item reveals its contextual action
+RECYCLING_INPUT t=1.27s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=1.27s PASS saved 01-gameplay-prompt at (1280, 720)
+RECYCLING_INPUT t=1.67s PASS pickup fills the starter slot
+RECYCLING_INPUT t=2.53s PASS E fed Food wrapper
+RECYCLING_INPUT t=2.53s PASS the current item has a visible processor cue before payout
+RECYCLING_INPUT t=4.33s PASS actual payout updates the wallet and receipt
+RECYCLING_INPUT t=4.33s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=4.33s PASS saved 02-recycling-payout at (1280, 720)
+RECYCLING_INPUT t=5.93s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=5.93s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=5.93s PASS unaffordable bench shows price and disables purchase
+RECYCLING_INPUT t=5.93s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=5.93s PASS saved 03-equipment-unaffordable at (1280, 720)
+RECYCLING_INPUT t=7.73s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=7.73s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=7.73s PASS the physical notebook opens to starter tools without a purchase control
+RECYCLING_INPUT t=7.73s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=7.73s PASS saved 04-notebook-starter at (1280, 720)
+RECYCLING_INPUT t=9.82s PASS E picked up Scrap bracket
+RECYCLING_INPUT t=10.68s PASS E fed Scrap bracket
+RECYCLING_INPUT t=12.52s PASS the second genuine payout funds the original upgrade price
+RECYCLING_INPUT t=13.52s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=13.52s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=13.52s PASS the funded bench focuses the primary action
+RECYCLING_INPUT t=13.52s PASS purchase stays in the fixed footer
+RECYCLING_INPUT t=13.52s PASS Tab moves to the return action
+RECYCLING_INPUT t=13.52s PASS Tab returns to purchase
+RECYCLING_INPUT t=13.52s PASS F10 cannot open the graphics panel on top of the bench
+RECYCLING_INPUT t=13.52s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=13.52s PASS saved 05-equipment-ready at (1280, 720)
+RECYCLING_INPUT t=14.72s PASS Enter purchases once, refreshes both surfaces and restores safe focus
+RECYCLING_INPUT t=14.72s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=14.72s PASS saved 06-equipment-installed at (1280, 720)
+RECYCLING_INPUT t=16.70s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=16.70s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=16.70s PASS the notebook reflects the installed harness
+RECYCLING_INPUT t=16.70s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=16.70s PASS saved 07-notebook-upgraded at (1280, 720)
+RECYCLING_INPUT t=18.03s PASS closing the notebook returns to captured gameplay
+RECYCLING_INPUT t=19.32s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=20.38s PASS two actual items fill the upgraded indicator
+RECYCLING_INPUT t=20.72s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=20.72s PASS saved 08-gameplay-harness at (1280, 720)
+NOWASTE_FIRST_SHIFT_UI_PASS
+
+FIRST_SHIFT_UI 4.7.2-stable (official) window=(1024, 768) viewport=(1152.0, 864.0) GPU=Intel(R) Iris(R) Xe Graphics
+RECYCLING_INPUT t=0.53s PASS normal play hides the review overlay
+RECYCLING_INPUT t=0.53s PASS the HUD starts with an empty wallet and one carry slot
+RECYCLING_INPUT t=1.27s PASS aiming at a live item reveals its contextual action
+RECYCLING_INPUT t=1.27s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=1.27s PASS saved 01-gameplay-prompt at (1024, 768)
+RECYCLING_INPUT t=1.67s PASS pickup fills the starter slot
+RECYCLING_INPUT t=2.53s PASS E fed Food wrapper
+RECYCLING_INPUT t=2.53s PASS the current item has a visible processor cue before payout
+RECYCLING_INPUT t=4.33s PASS actual payout updates the wallet and receipt
+RECYCLING_INPUT t=4.33s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=4.33s PASS saved 02-recycling-payout at (1024, 768)
+RECYCLING_INPUT t=5.93s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=5.93s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=5.93s PASS unaffordable bench shows price and disables purchase
+RECYCLING_INPUT t=5.93s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=5.93s PASS saved 03-equipment-unaffordable at (1024, 768)
+RECYCLING_INPUT t=7.73s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=7.73s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=7.73s PASS the physical notebook opens to starter tools without a purchase control
+RECYCLING_INPUT t=7.73s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=7.73s PASS saved 04-notebook-starter at (1024, 768)
+RECYCLING_INPUT t=9.82s PASS E picked up Scrap bracket
+RECYCLING_INPUT t=10.68s PASS E fed Scrap bracket
+RECYCLING_INPUT t=12.52s PASS the second genuine payout funds the original upgrade price
+RECYCLING_INPUT t=13.52s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=13.52s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=13.52s PASS the funded bench focuses the primary action
+RECYCLING_INPUT t=13.52s PASS purchase stays in the fixed footer
+RECYCLING_INPUT t=13.52s PASS Tab moves to the return action
+RECYCLING_INPUT t=13.52s PASS Tab returns to purchase
+RECYCLING_INPUT t=13.52s PASS F10 cannot open the graphics panel on top of the bench
+RECYCLING_INPUT t=13.52s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=13.52s PASS saved 05-equipment-ready at (1024, 768)
+RECYCLING_INPUT t=14.72s PASS Enter purchases once, refreshes both surfaces and restores safe focus
+RECYCLING_INPUT t=14.72s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=14.72s PASS saved 06-equipment-installed at (1024, 768)
+RECYCLING_INPUT t=16.70s PASS E opens the authored hub station and switches to visible mouse
+RECYCLING_INPUT t=16.70s PASS the modal fits the logical viewport
+RECYCLING_INPUT t=16.70s PASS the notebook reflects the installed harness
+RECYCLING_INPUT t=16.70s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=16.70s PASS saved 07-notebook-upgraded at (1024, 768)
+RECYCLING_INPUT t=18.03s PASS closing the notebook returns to captured gameplay
+RECYCLING_INPUT t=19.32s PASS E picked up Plastic bottle
+RECYCLING_INPUT t=20.38s PASS two actual items fill the upgraded indicator
+RECYCLING_INPUT t=20.72s PASS captured the Godot framebuffer
+RECYCLING_INPUT t=20.72s PASS saved 08-gameplay-harness at (1024, 768)
+NOWASTE_FIRST_SHIFT_UI_PASS
