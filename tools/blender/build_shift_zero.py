@@ -320,7 +320,8 @@ def facade(label, name, small, height, masonry, base=0, service=False, alternate
             notice(-3.32, 1.51, "NEXT SHIFT")
             notice(3.33, 1.51, "PUNCH IN")
     else:
-        board(label,name,small,0,base+.64,10.4,-.311)
+        # The enamel fascia is 0.43 m proud of the masonry. Mount over its face.
+        board(label,name,small,0,base+.64,10.4,-.474)
     bpy.context.scene["scope"] = "21 m original lot frontage; north +Z presentation in Godot; no new room"
 
 
