@@ -12,7 +12,7 @@
 [node name="FirstStreet" parent="." instance=ExtResource("1_street")]
 
 [node name="GraphicsSettingsMenu" parent="." instance=ExtResource("2_graphics")]
-mesh_detail_hint = "Only affects models with mesh LODs. This street blockout has none."
+mesh_detail_hint = "Adjusts the detail of supported models as you move farther away."
 
 [node name="CollectionLoop" parent="." instance=ExtResource("3_collection")]
 player_path = NodePath("../FirstStreet/Player")
