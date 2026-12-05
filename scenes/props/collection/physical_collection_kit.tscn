@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/collection/physical_collection_kit.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/collection/eli_work_gloves.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/collection/eli_carry_harness.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/collection/eli_long_reach_grabber.glb" id="4"]
+
+[node name="PhysicalCollectionKit" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Hands" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.145, 0)
+
+[node name="Harness" parent="." instance=ExtResource("3")]
+position = Vector3(-0.252, -0.221, -0.467)
+rotation = Vector3(0.36, 0.13, -0.24)
+visible = false
+
+[node name="Grabber" parent="." instance=ExtResource("4")]
+visible = false
