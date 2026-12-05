@@ -3,6 +3,7 @@ extends Node3D
 
 enum PurchaseResult { EQUIPPED, INSUFFICIENT_CREDITS, ALREADY_EQUIPPED }
 
+const CollectionHud := preload("res://scripts/ui/collection_hud.gd")
 const Station := preload("res://scripts/gameplay/hub_station.gd")
 const HARNESS_COST := 6
 const Litter := preload("res://scripts/gameplay/recyclable_litter.gd")
@@ -41,13 +42,8 @@ const CATALOG := [
 @onready var _player := get_node(player_path) as CharacterBody3D
 @onready var _intake := get_node(intake_path) as Marker3D
 @onready var _eye := _player.get_node("Camera3D") as Camera3D
-@onready var _hint: Label = $Hud/Hint
-@onready var _feedback: Label = $Hud/Feedback
-@onready var _held_label: Label = $Hud/Held
-@onready var _wallet_label: Label = $Hud/Wallet
-@onready var _reclaim_status: Label = $Hud/ReclaimStatus
-@onready var _payout: Label = $Hud/Payout
-@onready var _reticle: ColorRect = $Hud/Reticle
+@onready var _hud: CollectionHud = $Hud
+
 
 var credits := 0
 var held: Litter
@@ -72,8 +68,6 @@ var _socket: Node3D
 var _spare_socket: Node3D
 var _cradle: Node3D
 var _queued_key := KEY_NONE
-var _message_time := 0.0
-var _payout_animation: Tween
 var _order: PackedInt32Array
 var _next_slot := 0
 
@@ -88,8 +82,9 @@ func _ready() -> void:
     _eye.add_child.call_deferred(_carry_view)
     _sound = Sound.new()
     add_child(_sound)
+    _hud.bind_player(_player)
     _install_stations.call_deferred()
-    _update_wallet()
+    _update_inventory()
     _message("Look at litter and press E to collect", 6.0)
 
 
@@ -139,10 +134,10 @@ func buy_carry_harness() -> PurchaseResult:
         return PurchaseResult.INSUFFICIENT_CREDITS
     credits -= HARNESS_COST
     carry_harness_equipped = true
-    _update_wallet()
+    _update_inventory()
     _carry_view.equip()
     _play_cue("harness_equip")
-    _message("Carry harness equipped  ·  2 items per trip", 4.0)
+    _message("Carry harness equipped  Â·  2 items per trip", 4.0)
     return PurchaseResult.EQUIPPED
 
 
@@ -181,10 +176,7 @@ func _physics_process(delta: float) -> void:
         _carry_view.align(_socket, _spare_socket, show_right, show_left,
             not show_left and spare == null and _action_support, _cradle)
     _update_hint(hit)
-    if _message_time > 0.0:
-        _message_time -= delta
-        if _message_time <= 0.0:
-            _feedback.text = ""
+    _update_inventory()
 
 
 static func spawn_order(seed_value: int, count: int) -> PackedInt32Array:
@@ -243,7 +235,7 @@ func _use(hit: Dictionary) -> void:
         _request_station(target)
         return
     if carry_count() == carry_capacity():
-        _message("Carry kit full  ·  Feed, return or drop an item")
+        _message("Carry kit full  Â·  Feed, return or drop an item")
     elif target is Litter and target.state == Litter.State.WORLD:
         _begin_hand_action(target, held != null)
     else:
@@ -438,33 +430,34 @@ func _position_grip(socket: Node3D, pose: Vector3) -> void:
 
 func _update_hint(hit: Dictionary) -> void:
     var target: Object = hit.get("collider")
-    _reticle.color = Color("#ffc377") if (target is Litter or target is Port or target is Station) else Color("#dde9ed")
     if target is Station:
-        _hint.text = "E  " + target.caption
+        var caption: String = target.caption
+        if "workbench" in caption.to_lower():
+            _hud.show_context("E", "Browse equipment", "Eli’s workbench")
+        else:
+            _hud.show_context("E", caption, "")
     elif target is Port:
-        _hint.text = target.prompt(_station_item(target))
-    elif target is Litter and carry_count() < carry_capacity():
-        _hint.text = "E  Pick up " + target.form_name()
+        var context := target.prompt(_station_item(target))
+        var heading := "RECLAIM-01" if target == processor else "Material return"
+        var actionable := context.begins_with("E  ")
+        _hud.show_context("E" if actionable else "", context.trim_prefix("E  "), heading if actionable else "")
+    elif target is Litter:
+        var available := carry_count() < carry_capacity()
+        _hud.show_context("E" if available else "", "Pick up" if available else "Hands full", target.form_name())
     else:
-        _hint.text = ""
-    if carry_harness_equipped:
-        _held_label.text = "Carry harness  ·  %d/%d" % [carry_count(), carry_capacity()]
-        if held != null:
-            _held_label.text += "  ·  Q Drop " + held.form_name()
-    else:
-        _held_label.text = ("Holding " + held.form_name() + "  ·  Q Drop") if held != null else ""
+        _hud.show_context("", "", "")
 
 
 func _reclaim_state_changed(state: Processor.State, item_name: String) -> void:
-    _reclaim_status.add_theme_color_override("font_color", Processor.STATUS_COLOR[state])
+    var color: Color = Processor.STATUS_COLOR[state]
     match state:
         Processor.State.READY:
-            _reclaim_status.text = ""
+            _hud.set_reclaim_status("", color)
         Processor.State.PROCESSING:
-            _feedback.text = ""
-            _reclaim_status.text = "RECLAIM-01 pressing " + item_name
+            _hud.show_feedback("", 0.0)
+            _hud.set_reclaim_status("RECLAIM-01 pressing " + item_name, color)
         Processor.State.COMPLETED:
-            _reclaim_status.text = "Pressed brick ready  ·  Collect it from the tray"
+            _hud.set_reclaim_status("Pressed brick ready  ·  Collect it from the tray", color)
 
 
 func _credit_wallet(item: Litter) -> void:
@@ -475,8 +468,8 @@ func _credit_wallet(item: Litter) -> void:
     _items_by_id.erase(item.item_id)
     _paid_ids[item.item_id] = true
     credits += item.credits
-    _update_wallet()
-    _show_payout(item.credits, item.display_name)
+    _update_inventory()
+    _hud.show_payout(format_credits(item.credits), item.display_name)
     _play_cue("wallet_credit")
 
 
@@ -510,28 +503,13 @@ func _play_cue(cue: StringName, item: Litter = null) -> void:
     _sound.play_cue(cue, origin, kind)
 
 
-func _show_payout(amount: int, item_name: String) -> void:
-    if _payout_animation != null:
-        _payout_animation.kill()
-    _payout.text = "+%s  ·  %s returned" % [format_credits(amount), item_name]
-    _payout.pivot_offset = Vector2(_payout.size.x, _payout.size.y * 0.5)
-    _payout.scale = Vector2(0.92, 0.92)
-    _payout.modulate.a = 1.0
-    _payout.show()
-    _payout_animation = create_tween()
-    _payout_animation.tween_property(_payout, "scale", Vector2.ONE, 0.20).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-    _payout_animation.tween_interval(2.2)
-    _payout_animation.tween_property(_payout, "modulate:a", 0.0, 0.32)
-    _payout_animation.tween_callback(_payout.hide)
-
-
-func _update_wallet() -> void:
-    _wallet_label.text = format_credits(credits)
+func _update_inventory() -> void:
+    var primary := held.form_name() if held != null else ""
+    _hud.set_inventory(credits, carry_count(), carry_capacity(), primary)
 
 
 static func format_credits(amount: int) -> String:
     return "%d %s" % [amount, "credit" if amount == 1 else "credits"]
 
 func _message(message: String, duration := 2.1) -> void:
-    _feedback.text = message
-    _message_time = duration
+    _hud.show_feedback(message, duration)

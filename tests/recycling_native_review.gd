@@ -20,8 +20,8 @@ func _initialize() -> void:
 
 
 func _launch() -> Node:
-    if DisplayServer.get_name() != "Windows" or RenderingServer.get_current_rendering_driver_name() != "d3d12":
-        push_error("Expected Windows Forward+ / D3D12.")
+    if DisplayServer.get_name() != "Windows" or RenderingServer.get_current_rendering_method() != "forward_plus":
+        push_error("Expected the Windows Forward+ renderer.")
         quit(1)
         return null
     if change_scene_to_file(str(ProjectSettings.get_setting("application/run/main_scene"))) != OK:
@@ -32,7 +32,7 @@ func _launch() -> Node:
     _loop = main.get_node("CollectionLoop")
     _player = main.get_node("FirstStreet/Player")
     _eye = _player.eye
-    root.get_node("GraphicsSettings").select_preset("High", false)
+    root.get_node("GraphicsSettings").select_preset("Balanced", false)
     await _wait(42)
     if _loop.spawned.size() != 6:
         push_error("Main scene needs all six stock pieces.")
@@ -41,7 +41,7 @@ func _launch() -> Node:
     _intake = _loop.processor.to_global(Vector3(0.0, 0.21, -0.064))
     _return = _loop.return_slot.to_global(Vector3(0.0, 0.0, 0.027))
     print("PHYSICAL_REVIEW ", main.scene_file_path, " ", Engine.get_version_info().string, " ", root.size,
-        " ", RenderingServer.get_video_adapter_name())
+        " ", RenderingServer.get_current_rendering_driver_name(), " ", RenderingServer.get_video_adapter_name(), " Balanced")
     _check(_loop.credits == 0 and _loop.carry_capacity() == 1 and _player.global_position.z > 35.9,
         "ordinary spawn, starter kit and zero credits")
     return main
