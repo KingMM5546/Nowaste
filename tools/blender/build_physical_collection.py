@@ -416,8 +416,8 @@ def hand_actions(rig):
                  pose((.002, .019, -.036), (7, 15, 0), (3, -6, 0), "wrap"), LEFT_LOW, LEFT_LOW),
         "Support": (7, 15, 21, 33, pose((-.063, .180, -.153), (-13, 34, 15), (11, 12, -15), "support"),
                     pose((-.005, -.025, -.086), (1, 32, 0), (8, 12, -15), "support"),
-                    pose((.082, .233, -.137), (-14, -29, -15), (9, -24, 9), "support"),
-                    pose((.074, .004, -.037), (1, -29, -3), (10, -21, 9), "support")),
+                    pose((.105, .242, -.137), (-14, -29, -15), (9, -24, 9), "support"),
+                    pose((.100, .013, -.037), (1, -29, -3), (10, -21, 9), "support")),
     }
     for style, (anticipation, contact, loaded, end, reach, carry, assist_reach, assist) in pick.items():
         clip("Pickup" + style, [
@@ -432,7 +432,7 @@ def hand_actions(rig):
 
         lower = pose((at[0] - .024, at[1] + .06, at[2] - .08), (arm[0] - 9, arm[1], 4), wrist, grip)
         if style == "Support":
-            place_assist = pose((.080, .050, -.095), (-9, -29, -3), (9, -21, 9), "support")
+            place_assist = pose((.104, .058, -.095), (-9, -29, -3), (9, -21, 9), "support")
         else:
             place_assist = LEFT_LOW
         release = 12 if style == "Support" else 8
@@ -443,7 +443,7 @@ def hand_actions(rig):
         ], (("DropRelease", release),))
 
         feed = pose((-.122, .215, -.010), (-1, arm[1], 18), (-9, wrist[1], wrist[2]), grip)
-        feed_assist = (pose((.116, .20, -.008), (-1, -28, -16), (8, -21, 12), "support")
+        feed_assist = (pose((.138, .209, -.008), (-1, -28, -16), (8, -21, 12), "support")
                        if style == "Support" else LEFT_LOW)
         offer = 14 if style == "Support" else 11
         release = offer + 4
@@ -655,9 +655,11 @@ def build(root, name, factory):
 
 
 if __name__ == "__main__":
+    factories = {"eli_work_gloves": glove_asset, "eli_carry_harness": harness_asset,
+                 "eli_long_reach_grabber": grabber_asset}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", type=Path, required=True)
+    parser.add_argument("--asset", choices=factories)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    for key, factory in (("eli_work_gloves", glove_asset), ("eli_carry_harness", harness_asset),
-                         ("eli_long_reach_grabber", grabber_asset)):
-        build(args.project_root.resolve(), key, factory)
+    for key in [args.asset] if args.asset else factories:
+        build(args.project_root.resolve(), key, factories[key])
