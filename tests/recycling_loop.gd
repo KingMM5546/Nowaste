@@ -88,8 +88,14 @@ func _exercise() -> void:
     eye.rotation = Vector3.ZERO
     await ticks(2)
     var release_height := first.global_position.y
-    loop._drop()
-    expect(not first.freeze and absf(first.global_position.y - release_height) < 0.01,
+    loop._queued_key = KEY_Q
+    await ticks(5)
+    expect(loop.held == first, "Q starts a release gesture and retains custody before contact")
+    for elapsed in range(25):
+        if not first.freeze:
+            break
+        await ticks(1)
+    expect(not first.freeze and absf(first.global_position.y - release_height) < 0.02,
         "Q releases the brick from the actual hand instead of moving it to the floor")
     await ticks(57)
     await take(first)

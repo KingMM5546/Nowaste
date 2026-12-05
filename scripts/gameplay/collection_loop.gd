@@ -437,7 +437,7 @@ func _update_hint(hit: Dictionary) -> void:
         else:
             _hud.show_context("E", caption, "")
     elif target is Port:
-        var context := target.prompt(_station_item(target))
+        var context: String = target.prompt(_station_item(target))
         var heading := "RECLAIM-01" if target == processor else "Material return"
         var actionable := context.begins_with("E  ")
         _hud.show_context("E" if actionable else "", context.trim_prefix("E  "), heading if actionable else "")
