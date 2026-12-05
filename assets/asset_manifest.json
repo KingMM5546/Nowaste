@@ -3,6 +3,24 @@
   "project": "NoWaste Reborn",
   "scene_geometry": [
     {
+      "path": "scenes/props/recycling/physical_recycler_ports.tscn",
+      "origin": "original",
+      "godot_scene": "scenes/main.tscn",
+      "notes": "Original NoWaste scene-native press chute, tray and separate material-return receptacle. Editable geometry and simplified colliders."
+    },
+    {
+      "path": "scenes/props/recycling/pressed_material.tscn",
+      "origin": "original",
+      "godot_scene": "scenes/main.tscn",
+      "notes": "Original reusable physically handled pressed-material brick and grip marker for the first-street press."
+    },
+    {
+      "path": "scenes/props/recycling/pressed_material_shell.obj",
+      "origin": "original",
+      "godot_scene": "scenes/props/recycling/pressed_material.tscn",
+      "notes": "Original editable bevel mesh for the pressed material."
+    },
+    {
       "path": "scenes/blocks/recycler_return_ramp.obj",
       "origin": "original",
       "godot_scene": "scenes/blocks/industrial_street.tscn",

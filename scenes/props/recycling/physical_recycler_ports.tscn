@@ -1,0 +1,463 @@
+[gd_scene load_steps=20 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Petroleum"]
+albedo_color = Color(0.044, 0.116, 0.145, 1.0)
+metallic = 0.48
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Oxide"]
+albedo_color = Color(0.13, 0.36, 0.385, 1.0)
+metallic = 0.32
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="TumbledSteel"]
+albedo_color = Color(0.38, 0.434, 0.447, 1.0)
+metallic = 0.68
+roughness = 0.37
+
+[sub_resource type="StandardMaterial3D" id="Amber"]
+albedo_color = Color(0.77, 0.42, 0.13, 1.0)
+metallic = 0.38
+roughness = 0.59
+
+[sub_resource type="StandardMaterial3D" id="Mint"]
+albedo_color = Color(0.43, 0.8, 0.63, 1.0)
+metallic = 0.12
+roughness = 0.51
+emission_enabled = true
+emission = Color(0.43, 0.8, 0.63, 1.0)
+emission_energy_multiplier = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Graphite"]
+albedo_color = Color(0.045, 0.055, 0.066, 1.0)
+metallic = 0.11
+roughness = 0.69
+
+[sub_resource type="StandardMaterial3D" id="WarmGray"]
+albedo_color = Color(0.54, 0.57, 0.53, 1.0)
+metallic = 0.34
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="UnitBox"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="UnitRivet"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxShape3D" id="ShapeOutputFloor"]
+size = Vector3(0.51, 0.05, 0.442)
+
+[sub_resource type="BoxShape3D" id="ShapeOutputLeft"]
+size = Vector3(0.033, 0.126, 0.407)
+
+[sub_resource type="BoxShape3D" id="ShapeOutputRight"]
+size = Vector3(0.033, 0.126, 0.407)
+
+[sub_resource type="BoxShape3D" id="ShapeOutputBack"]
+size = Vector3(0.44, 0.31, 0.083)
+
+[sub_resource type="BoxShape3D" id="ShapeReturnBase"]
+size = Vector3(0.57, 0.754, 0.461)
+
+[sub_resource type="BoxShape3D" id="ShapeReturnFloor"]
+size = Vector3(0.51, 0.028, 0.419)
+
+[sub_resource type="BoxShape3D" id="ShapeReturnLeft"]
+size = Vector3(0.058, 0.15, 0.355)
+
+[sub_resource type="BoxShape3D" id="ShapeReturnRight"]
+size = Vector3(0.058, 0.15, 0.355)
+
+[sub_resource type="BoxShape3D" id="ShapeReturnBack"]
+size = Vector3(0.48, 0.17, 0.05)
+
+[sub_resource type="BoxShape3D" id="ShapeReturnCap"]
+size = Vector3(0.55, 0.048, 0.37)
+
+[node name="PhysicalRecyclerPorts" type="Node3D"]
+
+[node name="OutputRest" type="Marker3D" parent="."]
+position = Vector3(1.48, 0.78, 0.67)
+
+[node name="OutputMouth" type="Marker3D" parent="."]
+position = Vector3(1.48, 0.96, 0.50)
+
+[node name="ReturnMouth" type="Marker3D" parent="."]
+position = Vector3(-1.88, 0.91, 0.83)
+
+[node name="ReturnSeat" type="Marker3D" parent="."]
+position = Vector3(-1.88, 0.84, 0.60)
+
+[node name="OutputTray" type="Node3D" parent="."]
+position = Vector3(1.48, 0.78, 0.65)
+
+[node name="CabinetMount" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.31, -0.12, -0.11)
+scale = Vector3(0.25, 0.32, 0.32)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="BoltOnBacking" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.24, 0.075, -0.19)
+scale = Vector3(0.235, 0.37, 0.09)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="Cradle" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, -0.045, 0.0)
+scale = Vector3(0.51, 0.084, 0.45)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="CatchFloor" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, -0.015, -0.012)
+scale = Vector3(0.446, 0.03, 0.378)
+mesh = SubResource("UnitBox")
+material_override = SubResource("WarmGray")
+
+[node name="FrontLip" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, 0.013, 0.206)
+scale = Vector3(0.51, 0.047, 0.04)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Amber")
+
+[node name="Flange1" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.241, 0.046, -0.008)
+scale = Vector3(0.028, 0.125, 0.407)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="SkidRail1" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.084, 0.003, -0.007)
+scale = Vector3(0.013, 0.006, 0.32)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="FrontBoltBed1" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.225, -0.035, 0.226)
+scale = Vector3(0.047, 0.045, 0.012)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="FrontBolt1" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.225, -0.035, 0.236)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.011, 0.009, 0.011)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="Flange2" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.241, 0.046, -0.008)
+scale = Vector3(0.028, 0.125, 0.407)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="SkidRail2" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.084, 0.003, -0.007)
+scale = Vector3(0.013, 0.006, 0.32)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="FrontBoltBed2" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.225, -0.035, 0.226)
+scale = Vector3(0.047, 0.045, 0.012)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="FrontBolt2" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.225, -0.035, 0.236)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.011, 0.009, 0.011)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="ChuteHood" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, 0.383, -0.181)
+scale = Vector3(0.44, 0.074, 0.25)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="ChuteBackplate" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, 0.17, -0.265)
+scale = Vector3(0.43, 0.36, 0.079)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="ChuteThroat" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, 0.173, -0.21)
+scale = Vector3(0.29, 0.149, 0.042)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Graphite")
+
+[node name="ChuteCheek1" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.173, 0.165, -0.166)
+scale = Vector3(0.052, 0.275, 0.106)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="HoodBolt1" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(-0.186, 0.385, -0.052)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.014, 0.009, 0.014)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="ChuteCheek2" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.173, 0.165, -0.166)
+scale = Vector3(0.052, 0.275, 0.106)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="HoodBolt2" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.186, 0.385, -0.052)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.014, 0.009, 0.014)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="OutputPlacard" type="MeshInstance3D" parent="OutputTray"]
+position = Vector3(0.0, 0.383, -0.048)
+scale = Vector3(0.32, 0.056, 0.012)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Graphite")
+
+[node name="OutputLegend" type="Label3D" parent="OutputTray"]
+position = Vector3(0.0, 0.383, -0.04)
+text = "OUTPUT"
+font_size = 48
+pixel_size = 0.00127
+outline_size = 0
+modulate = Color(0.92, 0.79, 0.53, 1.0)
+double_sided = false
+
+[node name="OutputGate" type="Node3D" parent="."]
+position = Vector3(1.48, 1.073, 0.551)
+
+[node name="GatePlate" type="MeshInstance3D" parent="OutputGate"]
+position = Vector3(0.0, -0.037, -0.044)
+scale = Vector3(0.284, 0.075, 0.024)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="GateSafetyStripe" type="MeshInstance3D" parent="OutputGate"]
+position = Vector3(0.0, -0.071, -0.031)
+scale = Vector3(0.267, 0.011, 0.005)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Amber")
+
+[node name="ReturnBin" type="Node3D" parent="."]
+position = Vector3(-1.88, 0.84, 0.64)
+
+[node name="Foot" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.806, -0.04)
+scale = Vector3(0.57, 0.06, 0.46)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Graphite")
+
+[node name="Plinth" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.767, -0.04)
+scale = Vector3(0.53, 0.028, 0.42)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="Body" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.436, -0.051)
+scale = Vector3(0.53, 0.643, 0.401)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="FrontEnamel" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.391, 0.156)
+scale = Vector3(0.481, 0.502, 0.033)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="SecurityPanel" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.41, 0.176)
+scale = Vector3(0.38, 0.28, 0.016)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="ServiceSeam" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.552, 0.187)
+scale = Vector3(0.32, 0.012, 0.006)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Graphite")
+
+[node name="BodyToSlotFlange" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.098, -0.019)
+scale = Vector3(0.578, 0.098, 0.444)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="ReturnShelf" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.025, -0.006)
+scale = Vector3(0.432, 0.05, 0.338)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="ShelfLip" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.031, 0.192)
+scale = Vector3(0.492, 0.069, 0.057)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Amber")
+
+[node name="SlotCavity" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, 0.073, -0.166)
+scale = Vector3(0.465, 0.161, 0.051)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Graphite")
+
+[node name="SlotHeader" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, 0.16, -0.004)
+scale = Vector3(0.55, 0.048, 0.372)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Petroleum")
+
+[node name="HeaderRidge" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, 0.19, -0.024)
+scale = Vector3(0.523, 0.014, 0.334)
+mesh = SubResource("UnitBox")
+material_override = SubResource("TumbledSteel")
+
+[node name="ReturnCheek1" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(-0.245, 0.065, -0.006)
+scale = Vector3(0.058, 0.151, 0.352)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="MintEdge1" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(-0.245, 0.066, 0.18)
+scale = Vector3(0.022, 0.105, 0.012)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Mint")
+
+[node name="ReturnBoltTop1" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(-0.23, 0.155, 0.189)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.009, 0.009, 0.009)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="FaceBoltTop1" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(-0.171, -0.297, 0.185)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.011, 0.009, 0.011)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="FaceBoltBottom1" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(-0.171, -0.523, 0.185)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.011, 0.009, 0.011)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="ReturnCheek2" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.245, 0.065, -0.006)
+scale = Vector3(0.058, 0.151, 0.352)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Oxide")
+
+[node name="MintEdge2" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.245, 0.066, 0.18)
+scale = Vector3(0.022, 0.105, 0.012)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Mint")
+
+[node name="ReturnBoltTop2" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.23, 0.155, 0.189)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.009, 0.009, 0.009)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="FaceBoltTop2" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.171, -0.297, 0.185)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.011, 0.009, 0.011)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="FaceBoltBottom2" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.171, -0.523, 0.185)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.011, 0.009, 0.011)
+mesh = SubResource("UnitRivet")
+material_override = SubResource("TumbledSteel")
+
+[node name="ReturnPlacard" type="MeshInstance3D" parent="ReturnBin"]
+position = Vector3(0.0, 0.155, 0.192)
+scale = Vector3(0.415, 0.038, 0.012)
+mesh = SubResource("UnitBox")
+material_override = SubResource("Graphite")
+
+[node name="ReturnLegend" type="Label3D" parent="ReturnBin"]
+position = Vector3(0.0, 0.154, 0.2)
+text = "CREDIT RETURN"
+font_size = 48
+pixel_size = 0.00094
+outline_size = 0
+modulate = Color(0.69, 0.98, 0.79, 1.0)
+double_sided = false
+
+[node name="ReturnPlaque" type="Label3D" parent="ReturnBin"]
+position = Vector3(0.0, -0.405, 0.197)
+text = "PRESSED MATERIAL"
+font_size = 48
+pixel_size = 0.00091
+outline_size = 0
+modulate = Color(0.7, 0.78, 0.76, 1.0)
+double_sided = false
+
+[node name="TrayCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="OutputFloor" type="CollisionShape3D" parent="TrayCollision"]
+position = Vector3(1.48, 0.755, 0.644)
+shape = SubResource("ShapeOutputFloor")
+
+[node name="OutputLeft" type="CollisionShape3D" parent="TrayCollision"]
+position = Vector3(1.237, 0.825, 0.641)
+shape = SubResource("ShapeOutputLeft")
+
+[node name="OutputRight" type="CollisionShape3D" parent="TrayCollision"]
+position = Vector3(1.723, 0.825, 0.641)
+shape = SubResource("ShapeOutputRight")
+
+[node name="OutputBack" type="CollisionShape3D" parent="TrayCollision"]
+position = Vector3(1.48, 0.91, 0.385)
+shape = SubResource("ShapeOutputBack")
+
+[node name="ReturnCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ReturnBase" type="CollisionShape3D" parent="ReturnCollision"]
+position = Vector3(-1.88, 0.377, 0.598)
+shape = SubResource("ShapeReturnBase")
+
+[node name="ReturnFloor" type="CollisionShape3D" parent="ReturnCollision"]
+position = Vector3(-1.88, 0.826, 0.651)
+shape = SubResource("ShapeReturnFloor")
+
+[node name="ReturnLeft" type="CollisionShape3D" parent="ReturnCollision"]
+position = Vector3(-2.125, 0.904, 0.635)
+shape = SubResource("ShapeReturnLeft")
+
+[node name="ReturnRight" type="CollisionShape3D" parent="ReturnCollision"]
+position = Vector3(-1.635, 0.904, 0.635)
+shape = SubResource("ShapeReturnRight")
+
+[node name="ReturnBack" type="CollisionShape3D" parent="ReturnCollision"]
+position = Vector3(-1.88, 0.91, 0.468)
+shape = SubResource("ShapeReturnBack")
+
+[node name="ReturnCap" type="CollisionShape3D" parent="ReturnCollision"]
+position = Vector3(-1.88, 1.004, 0.635)
+shape = SubResource("ShapeReturnCap")
