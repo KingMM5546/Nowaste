@@ -221,7 +221,7 @@ def party_wall_letters(name, small, sign, height, material):
     x=10.513*sign
     plaque_y=2.9
     plaque_z=min(height-2.35,7.1)
-    turn=-math.pi/2*sign
+    turn=math.pi/2*sign
     box("Borough corner enamel wall plaque",(x,plaque_y,plaque_z),
                (4.35,.11,1.83),"Foundry enamel",.031,turn)
     for dy in (-.72,.72):
