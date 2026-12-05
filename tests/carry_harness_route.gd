@@ -83,17 +83,28 @@ func _pickup(item: Litter) -> void:
             point = child.global_position
             break
     _use(point)
+    await _wait(30)
     _check(_loop.held == item or _loop.spare == item, "picked up " + item.display_name)
 
 
 func _feed(expected_balance: int) -> void:
     _use(_intake)
+    await _wait(22)
     _check(_loop.processor.is_busy(), "real intake accepted the held item")
-    for tick in 120:
-        if _loop.credits >= expected_balance:
+    for tick in 125:
+        if _loop.processor.output_item() != null:
             break
         await _wait(1)
-    _check(_loop.credits == expected_balance, "ledger reached %d credits" % expected_balance)
+    var output := _loop.processor.output_item()
+    if output == null:
+        _check(false, "press produced no output")
+        return
+    await _pickup(output)
+    await _walk(_loop.return_slot.global_position.z)
+    _use(_loop.return_slot.to_global(Vector3(0.0, 0.0, 0.027)))
+    await _wait(39)
+    _check(_loop.credits == expected_balance, "ledger reached %d credits only after return" % expected_balance)
+    await _walk(Depot.z)
 
 
 func _use(point: Vector3) -> void:
