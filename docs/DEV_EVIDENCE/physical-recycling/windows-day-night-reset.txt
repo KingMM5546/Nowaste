@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+Movie Maker mode enabled, recording movie in 1920×1080 @ 30 FPS...
+PHYSICAL_REVIEW res://scenes/main.tscn 4.7.2-stable (official) (1920, 1080) vulkan Intel(R) Iris(R) Xe Graphics Balanced
+PHYSICAL_INPUT t=0.70s PASS ordinary spawn, starter kit and zero credits
+PHYSICAL_INPUT t=1.35s PASS walk to (-6.2, 0.0, 34.35) ended at (-6.2, -0.019129, 34.41669)
+PHYSICAL_INPUT t=2.45s PASS picked up Food wrapper
+PHYSICAL_FRAME carrying-raw 2.45
+PHYSICAL_INPUT t=11.58s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.94347)
+PHYSICAL_FRAME raw-intake 12.0
+PHYSICAL_INPUT t=12.37s PASS hand reaches the intake before surrendering Food wrapper
+PHYSICAL_INPUT t=12.77s PASS rollers accept Food wrapper at hand contact
+PHYSICAL_INPUT t=13.05s PASS repeat input preserves the active press and balance
+PHYSICAL_FRAME rollers-pressing 13.05
+PHYSICAL_INPUT t=14.37s PASS Food wrapper remains the same identity as a physical brick with no payout
+PHYSICAL_FRAME output-tray 14.3666666666667
+PHYSICAL_INPUT t=15.32s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.2, -0.019129, -30.36014)
+PHYSICAL_INPUT t=16.42s PASS picked up Pressed brick
+PHYSICAL_FRAME carrying-brick 16.4166666666667
+PHYSICAL_INPUT t=17.68s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.2, -0.019129, -27.19345)
+PHYSICAL_FRAME return-slot 18.1
+PHYSICAL_INPUT t=18.70s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=19.10s PASS physical return leads to wallet 1
+PHYSICAL_FRAME wallet-payout 19.1
+PHYSICAL_INPUT t=19.93s PASS walk to (-6.2, 0.0, -27.9) ended at (-6.2, -0.019129, -27.86012)
+PHYSICAL_INPUT t=21.03s PASS picked up Plastic bottle
+PHYSICAL_INPUT t=21.52s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.94013)
+PHYSICAL_FRAME raw-intake 21.9333333333333
+PHYSICAL_INPUT t=22.30s PASS hand reaches the intake before surrendering Plastic bottle
+PHYSICAL_INPUT t=22.70s PASS rollers accept Plastic bottle at hand contact
+PHYSICAL_INPUT t=22.98s PASS repeat input preserves the active press and balance
+PHYSICAL_FRAME rollers-pressing 22.9833333333333
+PHYSICAL_INPUT t=24.30s PASS Plastic bottle remains the same identity as a physical brick with no payout
+PHYSICAL_FRAME output-tray 24.3
+PHYSICAL_INPUT t=25.27s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.2, -0.019129, -30.44014)
+PHYSICAL_INPUT t=26.37s PASS picked up Pressed brick
+PHYSICAL_FRAME carrying-brick 26.3666666666667
+PHYSICAL_INPUT t=27.65s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.2, -0.019129, -27.19012)
+PHYSICAL_FRAME return-slot 28.0666666666667
+PHYSICAL_INPUT t=28.67s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=29.07s PASS physical return leads to wallet 3
+PHYSICAL_FRAME wallet-payout 29.0666666666667
+PHYSICAL_INPUT t=29.93s PASS reset preserves the wallet and the two paid identities
+PHYSICAL_RECYCLING_NATIVE_PASS

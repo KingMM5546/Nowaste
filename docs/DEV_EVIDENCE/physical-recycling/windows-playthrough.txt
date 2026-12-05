@@ -1,0 +1,116 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+Movie Maker mode enabled, recording movie in 1920×1080 @ 30 FPS...
+PHYSICAL_REVIEW res://scenes/main.tscn 4.7.2-stable (official) (1920, 1080) vulkan Intel(R) Iris(R) Xe Graphics Balanced
+PHYSICAL_INPUT t=0.70s PASS ordinary spawn, starter kit and zero credits
+PHYSICAL_INPUT t=1.35s PASS walk to (-6.2, 0.0, 34.35) ended at (-6.2, -0.019129, 34.41669)
+PHYSICAL_INPUT t=2.45s PASS picked up Food wrapper
+PHYSICAL_FRAME carrying-raw 2.45
+PHYSICAL_INPUT t=11.58s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.94347)
+PHYSICAL_FRAME raw-intake 12.0
+PHYSICAL_INPUT t=12.37s PASS hand reaches the intake before surrendering Food wrapper
+PHYSICAL_INPUT t=12.77s PASS rollers accept Food wrapper at hand contact
+PHYSICAL_INPUT t=13.05s PASS repeat input preserves the active press and balance
+PHYSICAL_FRAME rollers-pressing 13.05
+PHYSICAL_INPUT t=14.37s PASS Food wrapper remains the same identity as a physical brick with no payout
+PHYSICAL_FRAME output-tray 14.3666666666667
+PHYSICAL_INPUT t=15.32s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.2, -0.019129, -30.36014)
+PHYSICAL_INPUT t=16.42s PASS picked up Pressed brick
+PHYSICAL_FRAME carrying-brick 16.4166666666667
+PHYSICAL_INPUT t=17.68s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.2, -0.019129, -27.19345)
+PHYSICAL_FRAME return-slot 18.1
+PHYSICAL_INPUT t=18.70s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=19.10s PASS physical return leads to wallet 1
+PHYSICAL_FRAME wallet-payout 19.1
+PHYSICAL_INPUT t=19.93s PASS walk to (-6.2, 0.0, -27.9) ended at (-6.2, -0.019129, -27.86012)
+PHYSICAL_INPUT t=21.03s PASS picked up Plastic bottle
+PHYSICAL_INPUT t=21.52s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.94013)
+PHYSICAL_INPUT t=22.10s PASS hand reaches the intake before surrendering Plastic bottle
+PHYSICAL_INPUT t=22.50s PASS rollers accept Plastic bottle at hand contact
+PHYSICAL_INPUT t=22.78s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=24.10s PASS Plastic bottle remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=24.73s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.2, -0.019129, -30.44014)
+PHYSICAL_INPUT t=25.83s PASS picked up Pressed brick
+PHYSICAL_INPUT t=26.82s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.2, -0.019129, -27.19012)
+PHYSICAL_INPUT t=27.57s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=27.97s PASS physical return leads to wallet 3
+PHYSICAL_INPUT t=32.63s PASS walk to (-6.2, 0.0, 4.08) ended at (-6.2, -0.019129, 4.009946)
+PHYSICAL_INPUT t=33.73s PASS picked up Refuse bag
+PHYSICAL_INPUT t=38.65s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.2, -0.019129, -28.99013)
+PHYSICAL_INPUT t=39.23s PASS hand reaches the intake before surrendering Refuse bag
+PHYSICAL_INPUT t=39.63s PASS rollers accept Refuse bag at hand contact
+PHYSICAL_INPUT t=39.92s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=41.23s PASS Refuse bag remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=41.85s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.2, -0.019129, -30.40681)
+PHYSICAL_INPUT t=42.95s PASS picked up Pressed brick
+PHYSICAL_INPUT t=43.93s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.2, -0.019129, -27.15678)
+PHYSICAL_INPUT t=44.68s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=45.08s PASS physical return leads to wallet 7
+PHYSICAL_INPUT t=52.62s PASS walk to (-6.2, 0.0, 24.75) ended at (-6.2, -0.019129, 24.68333)
+PHYSICAL_INPUT t=54.60s PASS walk to (-14.1, 0.054, 24.75) ended at (-14.0229, 0.034871, 24.74935)
+PHYSICAL_INPUT t=55.75s PASS walk to (-17.8, 0.054, 24.75) ended at (-17.68957, 0.034871, 24.74998)
+PHYSICAL_INPUT t=57.80s PASS walk to (-17.8, 0.054, 32.98) ended at (-17.79914, 0.034871, 32.91594)
+PHYSICAL_INPUT t=58.38s PASS walk to (-18.71, 0.054, 32.98) ended at (-18.63042, 0.034871, 32.9744)
+PHYSICAL_INPUT t=59.43s PASS the existing hub station opens with E
+PHYSICAL_INPUT t=59.43s PASS bench offers the six-credit equipment after actual returns
+PHYSICAL_FRAME bench-price 59.4333333333333
+PHYSICAL_INPUT t=60.40s PASS real purchase spends six and equips the two-slot harness
+PHYSICAL_FRAME harness-equipped 60.4
+PHYSICAL_INPUT t=60.53s PASS bench keeps the modal focus
+PHYSICAL_INPUT t=60.70s PASS Esc restores gameplay
+PHYSICAL_INPUT t=61.18s PASS walk to (-17.8, 0.054, 32.98) ended at (-17.88041, 0.034871, 32.97945)
+PHYSICAL_INPUT t=62.40s PASS walk to (-17.8, 0.054, 28.89) ended at (-17.80177, 0.034871, 28.9802)
+PHYSICAL_INPUT t=62.98s PASS walk to (-18.67, 0.054, 28.89) ended at (-18.63065, 0.034871, 28.89408)
+PHYSICAL_INPUT t=64.03s PASS the existing hub station opens with E
+PHYSICAL_INPUT t=64.03s PASS skills notebook shows the equipped kit
+PHYSICAL_FRAME skills-notebook 64.0333333333333
+PHYSICAL_INPUT t=65.02s PASS walk to (-17.8, 0.054, 28.89) ended at (-17.88065, 0.034871, 28.89039)
+PHYSICAL_INPUT t=66.25s PASS walk to (-17.8, 0.054, 24.75) ended at (-17.80113, 0.034871, 24.80787)
+PHYSICAL_INPUT t=67.38s PASS walk to (-14.1, 0.054, 24.75) ended at (-14.21822, 0.034871, 24.75185)
+PHYSICAL_INPUT t=69.38s PASS walk to (-6.2, 0.0, 24.75) ended at (-6.300896, -0.019129, 24.75003)
+PHYSICAL_INPUT t=73.23s PASS walk to (-6.2, 0.0, 0.0) ended at (-6.200123, -0.019129, 0.030244)
+PHYSICAL_INPUT t=75.37s PASS walk to (6.2, 0.0, 0.0) ended at (6.15986, -0.019129, 0.000098)
+PHYSICAL_INPUT t=78.63s PASS walk to (6.2, 0.0, -20.6) ended at (6.199844, -0.019129, -20.51984)
+PHYSICAL_INPUT t=79.73s PASS picked up Scrap bracket
+PHYSICAL_INPUT t=82.90s PASS walk to (6.2, 0.0, 0.0) ended at (6.199999, -0.019129, -0.119826)
+PHYSICAL_INPUT t=85.03s PASS walk to (-6.2, 0.0, 0.0) ended at (-6.159479, -0.019129, -0.000392)
+PHYSICAL_INPUT t=89.65s PASS walk to (-6.2, 0.0, -30.3) ended at (-6.19992, -0.019129, -30.24048)
+PHYSICAL_INPUT t=90.75s PASS picked up Cardboard
+PHYSICAL_INPUT t=90.75s PASS both raw items travel together on the harness
+PHYSICAL_FRAME dual-carry 91.0833333333333
+PHYSICAL_INPUT t=92.08s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.199997, -0.019129, -29.04047)
+PHYSICAL_FRAME raw-intake 92.5
+PHYSICAL_INPUT t=92.87s PASS hand reaches the intake before surrendering Scrap bracket
+PHYSICAL_INPUT t=93.27s PASS rollers accept Scrap bracket at hand contact
+PHYSICAL_INPUT t=93.55s PASS repeat input preserves the active press and balance
+PHYSICAL_FRAME rollers-pressing 93.55
+PHYSICAL_INPUT t=94.87s PASS Scrap bracket remains the same identity as a physical brick with no payout
+PHYSICAL_FRAME output-tray 94.8666666666667
+PHYSICAL_INPUT t=95.80s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.199999, -0.019129, -30.37381)
+PHYSICAL_INPUT t=96.90s PASS picked up Pressed brick
+PHYSICAL_FRAME carrying-brick 96.9
+PHYSICAL_INPUT t=98.17s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.199999, -0.019129, -27.20712)
+PHYSICAL_FRAME return-slot 98.5833333333333
+PHYSICAL_INPUT t=99.18s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=99.58s PASS physical return leads to wallet 6
+PHYSICAL_FRAME wallet-payout 99.5833333333333
+PHYSICAL_INPUT t=99.95s PASS return accepts the brick and preserves the other raw item
+PHYSICAL_INPUT t=100.52s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.199999, -0.019129, -28.88713)
+PHYSICAL_FRAME raw-intake 100.933333333333
+PHYSICAL_INPUT t=101.30s PASS hand reaches the intake before surrendering Cardboard
+PHYSICAL_INPUT t=101.70s PASS rollers accept Cardboard at hand contact
+PHYSICAL_INPUT t=101.98s PASS repeat input preserves the active press and balance
+PHYSICAL_FRAME rollers-pressing 101.983333333333
+PHYSICAL_INPUT t=103.30s PASS Cardboard remains the same identity as a physical brick with no payout
+PHYSICAL_FRAME output-tray 103.3
+PHYSICAL_INPUT t=104.27s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.199999, -0.019129, -30.38714)
+PHYSICAL_INPUT t=105.37s PASS picked up Pressed brick
+PHYSICAL_FRAME carrying-brick 105.366666666667
+PHYSICAL_INPUT t=106.63s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.199999, -0.019129, -27.22045)
+PHYSICAL_FRAME return-slot 107.05
+PHYSICAL_INPUT t=107.65s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=108.05s PASS physical return leads to wallet 8
+PHYSICAL_FRAME wallet-payout 108.05
+PHYSICAL_INPUT t=108.42s PASS paired trip settled two actual outputs once
+PHYSICAL_UPGRADE_NATIVE_PASS
