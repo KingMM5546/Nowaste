@@ -312,7 +312,8 @@ def facade(label, name, small, height, masonry, base=0, service=False, alternate
             portal(x, 3.63 if x==0 else 2.63, service and x==0)
         for x in (-9.08,9.08):
             drainpipe(x,height-.32)
-        board(label,name,small,0,3.91,9.6, -.345, "Foundry enamel" if service else "Petroleum iron")
+        board(label,name,small,0,3.705 if service else 3.91,9.6, -2.189 if service else -.345,
+              "Foundry enamel" if service else "Petroleum iron")
         if service:
             loading_canopy()
         else:
