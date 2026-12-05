@@ -187,16 +187,12 @@ func set_reclaim_status(message: String, color: Color) -> void:
     reclaim_status.add_theme_color_override("font_color", color)
     reclaim_status.visible = not message.is_empty()
     reclaim_status.reset_size()
-    # Completion and its receipt share a region. Only the receipt takes space.
-    if payout.visible and "Completed" in message:
-        reclaim_status.hide()
 
 
 func show_payout(value: String, item: String) -> void:
     if _payout_tween != null:
         _payout_tween.kill()
-    reclaim_status.hide()
-    payout.text = "+%s  ·  %s recycled" % [value, item]
+    payout.text = "+%s  ·  %s returned" % [value, item]
     payout.reset_size()
     payout.modulate.a = 0.0
     payout.show()

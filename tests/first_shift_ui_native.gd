@@ -13,8 +13,8 @@ var _output_dir := ""
 
 
 func _run() -> void:
-    if DisplayServer.get_name() != "Windows" or RenderingServer.get_current_rendering_driver_name() != "d3d12":
-        push_error("First-shift visual verification requires Windows Forward+ with D3D12.")
+    if DisplayServer.get_name() != "Windows" or RenderingServer.get_current_rendering_method() != "forward_plus":
+        push_error("First-shift visual verification requires the Windows Forward+ renderer.")
         quit(1)
         return
     for argument in OS.get_cmdline_user_args():
@@ -33,7 +33,7 @@ func _run() -> void:
     _eye = _player.eye
     _hub = current_scene.get_node("EliHubUpgrade")
     _hud = _loop.get_node("Hud")
-    root.get_node("GraphicsSettings").select_preset("High", false)
+    root.get_node("GraphicsSettings").select_preset("Balanced", false)
     await _wait(32)
     if _loop.spawned.size() != 6:
         push_error("The main scene could not load the six stock litter items.")
@@ -42,6 +42,7 @@ func _run() -> void:
     print("FIRST_SHIFT_UI ", Engine.get_version_info().string, " window=", root.size,
         " viewport=", root.get_visible_rect().size, " GPU=", RenderingServer.get_video_adapter_name())
     _intake = _loop.processor.to_global(Vector3(0.0, 0.21, -0.064))
+    _return = _loop.return_slot.to_global(Vector3(0.0, 0.0, 0.027))
     _check(not (current_scene.get_node("FirstStreet/ReviewHUD") as CanvasLayer).visible,
         "normal play hides the review overlay")
     _check(_hud.balance_value.text == "0" and _hud.carry_value.text == "0 / 1",
@@ -57,10 +58,13 @@ func _run() -> void:
     _tap(KEY_E)
     await _wait(24)
     _check(_loop.held == wrapper and _hud.carry_value.text == "1 / 1", "pickup fills the starter slot")
-    await _feed_from_pad(wrapper)
-    _check(_processing(wrapper.display_name), "the current item has a visible processor cue before payout")
-    await _wait(108)
-    _check(_completed("+1 credit") and _hud.balance_value.text == "1", "actual payout updates the wallet and receipt")
+    await _press_from_pad(wrapper)
+    _check(_hud.reclaim_status.visible and "Collect it from the tray" in _hud.reclaim_status.text
+        and _hud.balance_value.text == "0" and not _hud.payout.visible,
+        "completed processing prompts collection and shows no payout")
+    await _return_from_pad(wrapper, 1)
+    _check(_hud.payout.visible and "+1 credit" in _hud.payout.text
+        and _hud.balance_value.text == "1", "physical return updates the wallet and receipt")
     await _save("02-recycling-payout")
     await _wait(36)
 
@@ -83,8 +87,8 @@ func _run() -> void:
 
     await _stand_near(scrap)
     await _pickup(scrap)
-    await _feed_from_pad(scrap)
-    await _wait(110)
+    await _press_from_pad(scrap)
+    await _return_from_pad(scrap, Loop.HARNESS_COST)
     _check(_loop.credits == Loop.HARNESS_COST, "the second genuine payout funds the original upgrade price")
     await _open_pad(BENCH_PAD, _hub.bench_path)
     _check(buy.has_focus() and not buy.disabled, "the funded bench focuses the primary action")
@@ -147,9 +151,16 @@ func _item_point(item: Litter) -> Vector3:
     return item.global_position
 
 
-func _feed_from_pad(item: Litter) -> void:
+func _press_from_pad(item: Litter) -> void:
     await _stand(Vector3(-6.2, 0.04, _intake.z))
-    await _feed(item)
+    await _press(item)
+
+
+func _return_from_pad(item: Litter, expected: int) -> void:
+    await _stand_near(item)
+    await _pickup(item)
+    await _stand(Vector3(-6.2, 0.04, _return.z))
+    await _redeem(expected)
 
 
 func _open_pad(position: Vector3, path: NodePath) -> void:
