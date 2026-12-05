@@ -28,16 +28,19 @@ func _run() -> void:
 
     await physics_frame
     _sweep_sidewalks(street.get_world_3d().direct_space_state, player.get_rid(), "day")
+    _inspect_new_solids(street.get_world_3d().direct_space_state, player.get_rid(), "day")
     street.call("toggle_review_lighting")
-    _expect(not dressing.is_visible_in_tree() and walkway.material_override == null, "original finish restored at night")
-    _expect(sky.environment != day_environment and sky.environment.background_mode == Environment.BG_COLOR,
-            "night has its own original flat background environment")
-    _expect(is_equal_approx(sky.environment.fog_density, 0.009) and not sun.shadow_enabled,
-            "approved night fog and directional shadows")
+    _expect(not dressing.is_visible_in_tree() and walkway.material_override is ShaderMaterial and walkway.material_override != day_material,
+            "dedicated night finish replaces the day material")
+    _expect(sky.environment != day_environment and sky.environment.background_mode == Environment.BG_SKY,
+            "night uses its own cloud environment")
+    _expect(is_equal_approx(sky.environment.fog_density, 0.0076) and not sun.shadow_enabled,
+            "gentle night fog and no directional shadows")
     _expect(sun.rotation.is_equal_approx(Vector3(-0.68, -0.82, -0.06)), "approved blue fill direction")
 
     await physics_frame
     _sweep_sidewalks(street.get_world_3d().direct_space_state, player.get_rid(), "night")
+    _inspect_new_solids(street.get_world_3d().direct_space_state, player.get_rid(), "night")
     street.call("toggle_review_lighting")
     _expect(dressing.is_visible_in_tree() and walkway.material_override == day_material
             and sky.environment == day_environment and sun.rotation.is_equal_approx(day_rotation),
@@ -46,7 +49,7 @@ func _run() -> void:
     for message in failures:
         printerr("DAYLIGHT_ART_FAIL: ", message)
     if failures.is_empty():
-        print("DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting switches cleanly")
+        print("DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting and new solid contacts passed")
     quit(0 if failures.is_empty() else 1)
 
 func _sweep_sidewalks(space: PhysicsDirectSpaceState3D, player_rid: RID, phase: String) -> void:
@@ -69,6 +72,20 @@ func _sweep_sidewalks(space: PhysicsDirectSpaceState3D, player_rid: RID, phase: 
             var fractions := space.cast_motion(query)
             _expect(fractions.size() == 2 and is_equal_approx(fractions[0], 1.0),
                     "%s: clear sidewalk sweep at x=%.2f, got %s" % [phase, x, fractions])
+
+func _inspect_new_solids(space: PhysicsDirectSpaceState3D, player_rid: RID, phase: String) -> void:
+    var probes := {
+        "MaterialsStockCollision": [Vector3(-7.9, 0.57, -34.9), Vector3(-10.2, 0.57, -34.9)],
+        "WorkshopStockCollision": [Vector3(-18.6, 1.20, 25.36), Vector3(-20.7, 1.20, 25.36)],
+        "LoadingCanopyCollision": [Vector3(-8.7, 2.61, -30.55), Vector3(-8.7, 3.81, -30.55)],
+    }
+    for name: String in probes:
+        var points: Array = probes[name]
+        var ray := PhysicsRayQueryParameters3D.create(points[0], points[1], 0xFFFFFFFF, [player_rid])
+        var hit := space.intersect_ray(ray)
+        var body := hit.get("collider") as StaticBody3D
+        _expect(body != null and body.name == name, "%s: %s is physically supported and blocks contact" % [phase, name])
+
 
 func _expect(condition: bool, message: String) -> void:
     if not condition:

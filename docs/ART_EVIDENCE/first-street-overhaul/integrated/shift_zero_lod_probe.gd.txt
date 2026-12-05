@@ -1,0 +1,37 @@
+extends "res://tools/godot/city_shadow_review.gd"
+
+func _run() -> void:
+    if DisplayServer.get_name() != "Windows" or root.size != SIZE \
+            or RenderingServer.get_current_rendering_method() != "forward_plus":
+        quit(2)
+        return
+    var main := MAIN.instantiate()
+    root.add_child(main)
+    current_scene = main
+    street = main.get_node("FirstStreet")
+    var player := street.get_node("Player") as CharacterBody3D
+    player.set_physics_process(false)
+    player.set_process_unhandled_input(false)
+    eye = player.get_node("Camera3D")
+    graphics = root.get_node("GraphicsSettings")
+    graphics.call("select_preset", "High", false)
+    DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+    Engine.max_fps = 0
+    viewport_rid = root.get_viewport_rid()
+    RenderingServer.viewport_set_measure_render_time(viewport_rid, true)
+    var cheaper := false
+    for view: String in ["spawn", "crossing", "recycler-6m"]:
+        _pose(view)
+        var base := -1
+        for threshold: float in [1.0, 4.0]:
+            root.mesh_lod_threshold = threshold
+            await _warm()
+            var data := await _sample(420000)
+            if threshold == 1.0:
+                base = data.primitives
+            else:
+                cheaper = cheaper or data.primitives < base
+            print("SHIFT_ZERO_LOD ", JSON.stringify({"view":view,"threshold":threshold,
+                "scale":root.scaling_3d_scale,"primitives":data.primitives,"draws":data.draws}))
+    _check(cheaper, "a matched view used fewer visible primitives with the distance preference")
+    _finish()

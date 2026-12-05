@@ -1,6 +1,5 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=15 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/props/first_street/factory_facade_trim.tscn" id="1_trim"]
 
 [ext_resource type="Shader" path="res://assets/materials/first_street/daylight_fixture.gdshader" id="2_fixture"]
 
@@ -65,26 +64,6 @@ size = Vector3(3.72, 0.009, 0.09)
 material = SubResource("RoadStencil")
 
 [node name="ShiftZeroCivicDetails" type="Node3D"]
-
-[node name="WestFactory1Trim" instance=ExtResource("1_trim") parent="."]
-position = Vector3(-9.8, 0, -28)
-rotation = Vector3(0, 1.5707963267948966, 0)
-
-[node name="WestFactory2Trim" instance=ExtResource("1_trim") parent="."]
-position = Vector3(-9.8, 0, 0)
-rotation = Vector3(0, 1.5707963267948966, 0)
-
-[node name="EastFactory1Trim" instance=ExtResource("1_trim") parent="."]
-position = Vector3(9.8, 0, -28)
-rotation = Vector3(0, -1.5707963267948966, 0)
-
-[node name="EastFactory2Trim" instance=ExtResource("1_trim") parent="."]
-position = Vector3(9.8, 0, 0)
-rotation = Vector3(0, -1.5707963267948966, 0)
-
-[node name="EastFactory3Trim" instance=ExtResource("1_trim") parent="."]
-position = Vector3(9.8, 0, 28)
-rotation = Vector3(0, -1.5707963267948966, 0)
 
 [node name="ShiftLineSouthbound" type="Node3D" parent="."]
 position = Vector3(-13, 1.8, 35.026)
@@ -210,7 +189,7 @@ texture_filter = 5
 visibility_range_end = 32.0
 
 [node name="RecoveryPointNotice" type="Node3D" parent="."]
-position = Vector3(-9.776, 1.79, -32.54)
+position = Vector3(-9.69, 1.79, -24.59)
 rotation = Vector3(0, 1.5707963267948966, 0)
 
 [node name="Backplate" type="MeshInstance3D" parent="RecoveryPointNotice"]
@@ -272,7 +251,7 @@ texture_filter = 5
 visibility_range_end = 32.0
 
 [node name="SecondShiftBulletin" type="Node3D" parent="."]
-position = Vector3(-9.776, 2.14, 5.6)
+position = Vector3(-9.69, 2.14, 5.23)
 rotation = Vector3(0, 1.5707963267948966, 0)
 
 [node name="Backplate" type="MeshInstance3D" parent="SecondShiftBulletin"]
