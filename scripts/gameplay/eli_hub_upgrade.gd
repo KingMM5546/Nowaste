@@ -5,20 +5,16 @@ enum Page { BENCH, NOTEBOOK }
 
 const Loop := preload("res://scripts/gameplay/collection_loop.gd")
 const Station := preload("res://scripts/gameplay/hub_station.gd")
+const HubDisplay := preload("res://scripts/ui/eli_hub_display.gd")
 
 @export var collection_path: NodePath
 @export var bench_path: NodePath
 @export var notebook_path: NodePath
 
 @onready var _loop := get_node(collection_path) as Loop
-@onready var _overlay: Control = $Overlay
-@onready var _title: Label = %Title
-@onready var _kit: Label = %Kit
-@onready var _description: Label = %Description
-@onready var _wallet: Label = %Wallet
-@onready var _status: Label = %Status
-@onready var _buy: Button = %Buy
-@onready var _close: Button = %Close
+@onready var _overlay: HubDisplay = $Overlay
+@onready var _buy: Button = _overlay.buy
+@onready var _close: Button = _overlay.close
 
 var _page := Page.BENCH
 var _prior_pause := false
@@ -66,8 +62,9 @@ func _present(page: Page) -> void:
     _prior_mouse = Input.mouse_mode
     get_tree().paused = true
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-    _refresh()
     _overlay.show()
+    _overlay.present(_page == Page.BENCH)
+    _refresh()
     if _buy.visible and not _buy.disabled:
         _buy.grab_focus()
     else:
@@ -75,29 +72,8 @@ func _present(page: Page) -> void:
 
 
 func _refresh() -> void:
-    var equipped := _loop.carry_harness_equipped
-    var cost := Loop.HARNESS_COST
-    _wallet.text = "Wallet  ·  %s" % Loop.format_credits(_loop.credits)
-    if _page == Page.BENCH:
-        _title.text = "Eli’s upgrade bench"
-        _kit.text = "Carry harness"
-        _description.text = "Carry 2 pieces per trip. RECLAIM-01 still processes one piece at a time."
-        _buy.text = "Buy & equip  ·  %d credits" % cost
-        _buy.visible = not equipped
-        _buy.disabled = _loop.credits < cost or equipped
-        if equipped:
-            _status.text = "Equipped  ·  Carry capacity 2"
-        elif _buy.disabled:
-            _status.text = "Earn %d more to equip" % (cost - _loop.credits)
-        else:
-            _status.text = "Carry capacity  ·  1 → 2"
-    else:
-        _title.text = "Skills notebook"
-        _kit.text = "Carry harness equipped  ·  2 items" if equipped else "Starter gloves  ·  1 item"
-        _description.text = "Next milestone\nBring two pieces to RECLAIM-01 in one trip." if equipped else (
-            "Next milestone\nEarn %d recycling credits and equip the carry harness at the bench." % cost)
-        _status.text = ""
-        _buy.hide()
+    _overlay.show_inventory(_loop.credits, Loop.HARNESS_COST, _loop.carry_capacity(),
+        _loop.carry_harness_equipped, Loop.format_credits(Loop.HARNESS_COST))
 
 
 func _purchase() -> void:
