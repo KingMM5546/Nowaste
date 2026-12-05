@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ccce0tq83nusd"
+path="res://.godot/imported/pressed_material_shell.obj-c172f72be7fb095b9ad9f235b890a180.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pressed_material_shell.obj-c172f72be7fb095b9ad9f235b890a180.mesh"]
+
+source_file="res://scenes/props/recycling/pressed_material_shell.obj"
+dest_files=["res://.godot/imported/pressed_material_shell.obj-c172f72be7fb095b9ad9f235b890a180.mesh", "res://.godot/imported/pressed_material_shell.obj-c172f72be7fb095b9ad9f235b890a180.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

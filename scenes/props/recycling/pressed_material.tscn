@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/props/recycling/pressed_material_shell.obj" id="1_shell"]
+[ext_resource type="Shader" path="res://scenes/props/recycling/pressed_material.gdshader" id="2_surface"]
+
+[sub_resource type="ShaderMaterial" id="PackedStrata"]
+shader = ExtResource("2_surface")
+
+[node name="PressedMaterial" type="Node3D"]
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_shell")
+material_override = SubResource("PackedStrata")
+
+[node name="GripAnchor" type="Marker3D" parent="."]
+position = Vector3(0.075, 0.039, 0.041)
+rotation_degrees = Vector3(0, -20, 0)
