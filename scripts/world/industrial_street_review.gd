@@ -1,7 +1,7 @@
 extends Node3D
 ## The first blockout has explicit, review-only lighting states. No gameplay clock here.
 
-const DAY_SUN_ROTATION := Vector3(-0.50, 0.78, 0.0)
+const DAY_SUN_ROTATION := Vector3(-0.55, 0.79, 0.0)
 
 @export var daylight_environment: Environment
 @export var daylight_materials: Dictionary[StringName, Material]
@@ -38,19 +38,14 @@ func _apply_lighting() -> void:
 
     if night_mode:
         sky.environment = night_environment
-        night_environment.background_color = Color("#263E54")
-        night_environment.ambient_light_color = Color("#6686A1")
-        night_environment.ambient_light_energy = 0.53
-        night_environment.fog_light_color = Color("#364F62")
-        night_environment.fog_density = 0.009
         sun.rotation = night_sun_rotation
-        sun.light_energy = 0.12
+        sun.light_energy = 0.17
         sun.light_color = Color("#7299BD")
     else:
         sky.environment = daylight_environment
         sun.rotation = DAY_SUN_ROTATION
-        sun.light_energy = 1.29
-        sun.light_color = Color("#FFE0B7")
+        sun.light_energy = 1.51
+        sun.light_color = Color("#FFE1B9")
     # Ground-level cues come from bounded practicals at night. Keep the original
     # daylight shadows, and skip the large directional shadow pass for the blue fill.
     sun.shadow_enabled = day_directional_shadows and not night_mode

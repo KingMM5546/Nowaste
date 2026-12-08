@@ -1,0 +1,125 @@
+[validate]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_RECYCLING_OK: physical grip/feed/press/output/pickup/return, six unique settlements, reset and harness wiring
+NOWASTE_RECYCLING_AUDIO_TEARDOWN_OK: positional and wallet streams stopped and retired
+NOWASTE_ELI_UPGRADE_OK: earned bench purchase, notebook, two physical contacts, selective return and exact wallet
+NOWASTE_SMOKE_OK: configured main, recycling, harness and Eli upgrade
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_RECLAIM_OK: 122 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+PASS: Fresh import, main-scene smoke test, blockout routes and graphics settings.
+
+[daylight]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting and new solid contacts passed
+
+[routes]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+CITY_ROUTE_OK: grounded hub routes and four stations in both phases; closed city perimeter; HQ ground, crown and collision; both native LOD transitions
+
+[main-regression]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+PHYSICAL_INPUT t=0.53s PASS normal play hides the review overlay
+PHYSICAL_INPUT t=0.53s PASS the HUD starts with an empty wallet and one carry slot
+PHYSICAL_INPUT t=1.27s PASS aiming at a live item reveals its contextual action
+PHYSICAL_INPUT t=1.67s PASS pickup fills the starter slot
+PHYSICAL_INPUT t=2.37s PASS hand reaches the intake before surrendering Food wrapper
+PHYSICAL_INPUT t=2.77s PASS rollers accept Food wrapper at hand contact
+PHYSICAL_INPUT t=3.05s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=4.37s PASS Food wrapper remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=4.37s PASS completed processing prompts collection and shows no payout
+PHYSICAL_INPUT t=5.58s PASS picked up Pressed brick
+PHYSICAL_INPUT t=6.45s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=6.85s PASS physical return leads to wallet 1
+PHYSICAL_INPUT t=6.85s PASS physical return updates the wallet and receipt
+PHYSICAL_INPUT t=8.45s PASS E opens the authored hub station and switches to visible mouse
+PHYSICAL_INPUT t=8.45s PASS the modal fits the logical viewport
+PHYSICAL_INPUT t=8.45s PASS unaffordable bench shows price and disables purchase
+PHYSICAL_INPUT t=10.25s PASS E opens the authored hub station and switches to visible mouse
+PHYSICAL_INPUT t=10.25s PASS the modal fits the logical viewport
+PHYSICAL_INPUT t=10.25s PASS the physical notebook opens to starter tools without a purchase control
+PHYSICAL_INPUT t=12.27s PASS picked up Scrap bracket
+PHYSICAL_INPUT t=12.97s PASS hand reaches the intake before surrendering Scrap bracket
+PHYSICAL_INPUT t=13.37s PASS rollers accept Scrap bracket at hand contact
+PHYSICAL_INPUT t=13.65s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=14.97s PASS Scrap bracket remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=16.18s PASS picked up Pressed brick
+PHYSICAL_INPUT t=17.05s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=17.45s PASS physical return leads to wallet 6
+PHYSICAL_INPUT t=17.45s PASS the second genuine payout funds the original upgrade price
+PHYSICAL_INPUT t=18.45s PASS E opens the authored hub station and switches to visible mouse
+PHYSICAL_INPUT t=18.45s PASS the modal fits the logical viewport
+PHYSICAL_INPUT t=18.45s PASS the funded bench focuses the primary action
+PHYSICAL_INPUT t=18.45s PASS purchase stays in the fixed footer
+PHYSICAL_INPUT t=18.45s PASS Tab moves to the return action
+PHYSICAL_INPUT t=18.45s PASS Tab returns to purchase
+PHYSICAL_INPUT t=18.45s PASS F10 cannot open the graphics panel on top of the bench
+PHYSICAL_INPUT t=19.65s PASS Enter purchases once, refreshes both surfaces and restores safe focus
+PHYSICAL_INPUT t=21.63s PASS E opens the authored hub station and switches to visible mouse
+PHYSICAL_INPUT t=21.63s PASS the modal fits the logical viewport
+PHYSICAL_INPUT t=21.63s PASS the notebook reflects the installed harness
+PHYSICAL_INPUT t=22.97s PASS closing the notebook returns to captured gameplay
+PHYSICAL_INPUT t=24.18s PASS picked up Plastic bottle
+PHYSICAL_INPUT t=25.25s PASS two actual items fill the upgraded indicator
+NOWASTE_FIRST_SHIFT_UI_PASS
+
+[physical]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+PHYSICAL_INPUT t=0.70s PASS ordinary spawn, starter kit and zero credits
+PHYSICAL_INPUT t=1.35s PASS walk to (-6.2, 0.0, 34.35) ended at (-6.2, -0.019129, 34.41669)
+PHYSICAL_INPUT t=2.45s PASS picked up Food wrapper
+PHYSICAL_INPUT t=11.58s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.199999, -0.019129, -28.94347)
+PHYSICAL_INPUT t=12.37s PASS hand reaches the intake before surrendering Food wrapper
+PHYSICAL_INPUT t=12.77s PASS rollers accept Food wrapper at hand contact
+PHYSICAL_INPUT t=13.05s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=14.37s PASS Food wrapper remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=15.32s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.200078, -0.019129, -30.36014)
+PHYSICAL_INPUT t=16.42s PASS picked up Pressed brick
+PHYSICAL_INPUT t=17.68s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.200025, -0.019129, -27.19345)
+PHYSICAL_INPUT t=18.70s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=19.10s PASS physical return leads to wallet 1
+PHYSICAL_INPUT t=19.93s PASS walk to (-6.2, 0.0, -27.9) ended at (-6.200088, -0.019129, -27.86013)
+PHYSICAL_INPUT t=21.03s PASS picked up Plastic bottle
+PHYSICAL_INPUT t=21.52s PASS walk to (-6.2, 0.0, -29.0) ended at (-6.200102, -0.019129, -28.94012)
+PHYSICAL_INPUT t=22.30s PASS hand reaches the intake before surrendering Plastic bottle
+PHYSICAL_INPUT t=22.70s PASS rollers accept Plastic bottle at hand contact
+PHYSICAL_INPUT t=22.98s PASS repeat input preserves the active press and balance
+PHYSICAL_INPUT t=24.30s PASS Plastic bottle remains the same identity as a physical brick with no payout
+PHYSICAL_INPUT t=25.27s PASS walk to (-6.2, 0.0, -30.48) ended at (-6.200028, -0.019129, -30.44014)
+PHYSICAL_INPUT t=26.37s PASS picked up Pressed brick
+PHYSICAL_INPUT t=27.65s PASS walk to (-6.2, 0.0, -27.12) ended at (-6.200021, -0.019129, -27.19011)
+PHYSICAL_INPUT t=28.67s PASS no wallet change before the output clears the return slot
+PHYSICAL_INPUT t=29.07s PASS physical return leads to wallet 3
+PHYSICAL_INPUT t=29.93s PASS reset preserves the wallet and the two paid identities
+PHYSICAL_RECYCLING_NATIVE_PASS
+
+[jump]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers
+
+[city]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+LIGHTING_REVIEW_OK
+
+[street]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+LIGHTING_REVIEW_OK
+
+[residents]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+RESIDENT_RIG Mara bones=15 idle_s=3.23333334922791 walk_s=0.96666663885117
+RESIDENT_RIG Soren bones=15 idle_s=3.23333334922791 walk_s=1.03333330154419
+RESIDENT_RIG Iman bones=15 idle_s=3.23333334922791 walk_s=0.89999997615814
+RESIDENT_CAPTURE_OK

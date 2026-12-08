@@ -1,0 +1,228 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/recovery_works.glb" id="recovery_works"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/municipal_print.glb" id="municipal_print"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/meter_exchange.glb" id="meter_exchange"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/second_shift_upper.glb" id="second_shift_upper"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/annex_upper.glb" id="annex_upper"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/hub_workshop_fitout.glb" id="hub_workshop_fitout"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/baled_stock.glb" id="baled_stock"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/street_pear.glb" id="street_pear"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/cast_bench.glb" id="cast_bench"]
+[ext_resource type="PackedScene" path="res://assets/models/shift_zero/cast_street_lamp.glb" id="cast_street_lamp"]
+
+[sub_resource type="BoxShape3D" id="StockShape"]
+size = Vector3(1.02, 1, 3.38)
+
+[sub_resource type="BoxShape3D" id="RackShape"]
+size = Vector3(0.63, 1.94, 2.28)
+
+[sub_resource type="BoxShape3D" id="CanopyShape"]
+size = Vector3(2.16, 0.33, 8.62)
+
+[sub_resource type="BoxShape3D" id="DoorBump"]
+size = Vector3(0.38, 2.65, 2.82)
+
+[sub_resource type="StandardMaterial3D" id="DockConcreteMat"]
+albedo_color = Color(0.352, 0.368, 0.343, 1)
+roughness = 0.91
+
+[sub_resource type="BoxMesh" id="DockConcreteMesh"]
+material = SubResource("DockConcreteMat")
+size = Vector3(0.98, 0.125, 3.52)
+
+[sub_resource type="StandardMaterial3D" id="TapeMat"]
+albedo_color = Color(0.76, 0.51, 0.239, 1)
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="FloorGuideLong"]
+material = SubResource("TapeMat")
+size = Vector3(0.055, 0.002, 2.62)
+
+[sub_resource type="BoxMesh" id="FloorGuideEnd"]
+material = SubResource("TapeMat")
+size = Vector3(1.20, 0.002, 0.055)
+
+[node name="ShiftZeroWorldArt" type="Node3D"]
+
+[node name="RecoveryWorks" parent="." instance=ExtResource("recovery_works")]
+position = Vector3(-9.8, 0, -28)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="BoroughPrintWorks" parent="." instance=ExtResource("municipal_print")]
+position = Vector3(9.8, 0, -28)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="MeterExchange" parent="." instance=ExtResource("meter_exchange")]
+position = Vector3(9.8, 0, 28)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="SecondShiftUpper" parent="." instance=ExtResource("second_shift_upper")]
+position = Vector3(-9.8, 0, 0)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="ClaimsAnnexUpper" parent="." instance=ExtResource("annex_upper")]
+position = Vector3(9.8, 0, 0)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="StaffWorkshop" parent="." instance=ExtResource("hub_workshop_fitout")]
+position = Vector3(-16.1, 0, 28)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="SortedMaterials" parent="." instance=ExtResource("baled_stock")]
+position = Vector3(-9.42, 0.023, -34.9)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="WestTreeNorth" parent="." instance=ExtResource("street_pear")]
+position = Vector3(-8.18, 0, -10.5)
+rotation = Vector3(0, 0.22, 0)
+
+[node name="WestTreeSouth" parent="." instance=ExtResource("street_pear")]
+position = Vector3(-8.18, 0, 17.2)
+rotation = Vector3(0, 2, 0)
+
+[node name="EastTreeNorth" parent="." instance=ExtResource("street_pear")]
+position = Vector3(8.18, 0, -12)
+rotation = Vector3(0, 3.8, 0)
+
+[node name="EastTreeSouth" parent="." instance=ExtResource("street_pear")]
+position = Vector3(8.18, 0, 30)
+rotation = Vector3(0, 4.64, 0)
+
+[node name="EastFoundryBench" parent="." instance=ExtResource("cast_bench")]
+position = Vector3(7.87, 0, -22)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="EastDispatchBench" parent="." instance=ExtResource("cast_bench")]
+position = Vector3(7.87, 0, 15.2)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="WestCoopBench" parent="." instance=ExtResource("cast_bench")]
+position = Vector3(-7.87, 0, 5.5)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="WestLantern1" parent="." instance=ExtResource("cast_street_lamp")]
+position = Vector3(-8.1, 0, -38)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="WestLantern2" parent="." instance=ExtResource("cast_street_lamp")]
+position = Vector3(-8.1, 0, 2)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="WestLantern3" parent="." instance=ExtResource("cast_street_lamp")]
+position = Vector3(-8.1, 0, 36)
+rotation = Vector3(0, 1.570796327, 0)
+
+[node name="EastLantern1" parent="." instance=ExtResource("cast_street_lamp")]
+position = Vector3(8.1, 0, -38)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="EastLantern2" parent="." instance=ExtResource("cast_street_lamp")]
+position = Vector3(8.1, 0, 2)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="EastLantern3" parent="." instance=ExtResource("cast_street_lamp")]
+position = Vector3(8.1, 0, 36)
+rotation = Vector3(0, -1.570796327, 0)
+
+[node name="MaterialsStockCollision" type="StaticBody3D" parent="."]
+position = Vector3(-9.35, 0.575, -34.9)
+
+[node name="Collider" type="CollisionShape3D" parent="MaterialsStockCollision"]
+shape = SubResource("StockShape")
+
+[node name="WorkshopStockCollision" type="StaticBody3D" parent="."]
+position = Vector3(-20.14, 1.01, 25.36)
+
+[node name="Collider" type="CollisionShape3D" parent="WorkshopStockCollision"]
+shape = SubResource("RackShape")
+
+[node name="LoadingCanopyCollision" type="StaticBody3D" parent="."]
+position = Vector3(-8.71, 3.38, -28)
+
+[node name="Collider" type="CollisionShape3D" parent="LoadingCanopyCollision"]
+shape = SubResource("CanopyShape")
+
+[node name="RecoveryNorthDoor" type="StaticBody3D" parent="."]
+position = Vector3(-9.62, 1.33, -33.67)
+
+[node name="Collider" type="CollisionShape3D" parent="RecoveryNorthDoor"]
+shape = SubResource("DoorBump")
+
+[node name="RecoverySouthDoor" type="StaticBody3D" parent="."]
+position = Vector3(-9.62, 1.33, -22.33)
+
+[node name="Collider" type="CollisionShape3D" parent="RecoverySouthDoor"]
+shape = SubResource("DoorBump")
+
+[node name="DockCanopyWarm" type="OmniLight3D" parent="." groups=["night_lights"]]
+position = Vector3(-8.65, 3.04, -31.2)
+light_color = Color(1, 0.73, 0.47, 1)
+light_energy = 1.95
+omni_range = 6.0
+omni_attenuation = 1.36
+
+[node name="DockCanopyWarmSouth" type="OmniLight3D" parent="." groups=["night_lights"]]
+position = Vector3(-8.35, 3.02, -24.8)
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 1.73
+omni_range = 5.8
+omni_attenuation = 1.40
+
+[node name="BoroughWindowPractical" type="SpotLight3D" parent="." groups=["night_lights"]]
+position = Vector3(9.05, 3.23, -28)
+rotation = Vector3(-0.98, -1.570796327, 0)
+light_color = Color(0.84, 0.92, 1, 1)
+light_energy = 1.22
+spot_range = 7.2
+spot_angle = 46.0
+
+[node name="WorkshopRackLight" type="SpotLight3D" parent="."]
+position = Vector3(-18.85, 3.53, 25.35)
+rotation = Vector3(-1.02, 1.570796327, 0)
+light_color = Color(1, 0.84, 0.62, 1)
+light_energy = 2.15
+spot_range = 6.3
+spot_angle = 43.0
+
+[node name="WorkshopAisleLight" type="OmniLight3D" parent="."]
+position = Vector3(-16.40, 3.48, 29.85)
+light_color = Color(0.78, 0.90, 1, 1)
+light_energy = 1.85
+omni_range = 7.55
+omni_attenuation = 1.30
+
+[node name="DockPlinth" type="MeshInstance3D" parent="."]
+position = Vector3(-9.39, -0.040, -34.9)
+mesh = SubResource("DockConcreteMesh")
+
+[node name="WarehouseKeepClearGuide" type="MeshInstance3D" parent="."]
+position = Vector3(-19.05, 0.057, 25.38)
+cast_shadow = 0
+mesh = SubResource("FloorGuideLong")
+
+[node name="WarehouseKeepClearSouth" type="MeshInstance3D" parent="."]
+position = Vector3(-19.63, 0.057, 26.69)
+cast_shadow = 0
+mesh = SubResource("FloorGuideEnd")
+
+[node name="WarehouseKeepClearNorth" type="MeshInstance3D" parent="."]
+position = Vector3(-19.63, 0.057, 24.07)
+cast_shadow = 0
+mesh = SubResource("FloorGuideEnd")
+
+[node name="MeterDispatchPractical" type="SpotLight3D" parent="." groups=["night_lights"]]
+position = Vector3(9.23, 3.17, 27.95)
+rotation = Vector3(-0.91, -1.570796327, 0)
+light_color = Color(1, 0.76, 0.48, 1)
+light_energy = 2.0
+spot_range = 8.2
+spot_angle = 45.0
+
+[node name="CoopWallPractical" type="SpotLight3D" parent="." groups=["night_lights"]]
+position = Vector3(-9.45, 4.37, 10.65)
+rotation = Vector3(-0.84, -2.65, 0)
+light_color = Color(0.92, 0.73, 0.46, 1)
+light_energy = 2.20
+spot_range = 6.80
+spot_angle = 45.0
