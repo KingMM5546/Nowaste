@@ -1,6 +1,6 @@
 # [Art] First Street visual overhaul
 
-[Current Dev comparison with the physical recycler installed](integrated/README.md)
+[Current Dev comparison with the physical recycler installed](integrated/README.md) · [Crossing sign QA correction](integrated/README.md#crossing-plaque-qa-fix)
 
 The playable boundary, road, crossing, recycler, and Operations Hub interactions retain their integrated layout. This pass makes the street read as a working borough. Repeated brick piers, cast stone belts, steel factory sash and foundry enamel connect five old shells. The buildings differentiate by material, light, service entrances, and the stories on their signs. The Second Shift and NoTrash shopfronts remain at grade, beneath new upper stories.
 

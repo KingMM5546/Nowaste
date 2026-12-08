@@ -1,0 +1,51 @@
+[import]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[validate]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_RECYCLING_OK: physical grip/feed/press/output/pickup/return, six unique settlements, reset and harness wiring
+NOWASTE_RECYCLING_AUDIO_TEARDOWN_OK: positional and wallet streams stopped and retired
+NOWASTE_ELI_UPGRADE_OK: earned bench purchase, notebook, two physical contacts, selective return and exact wallet
+NOWASTE_SMOKE_OK: configured main, recycling, harness and Eli upgrade
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_RECLAIM_OK: 122 visible meshes fit the street envelope; intake faces +X; approach hits at (-7.675, 1.25, -29.0)
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_LOCOMOTION_OK: curbs, shallow approach, solid obstacles, floor support and camera
+NOWASTE_CURB_OK: closed the recycler loop and crossed the curb in both directions using WASD
+NOWASTE_BLOCKOUT_OK: routes clear; ground and furniture collidable; lighting toggles; three escape routes contained
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+NOWASTE_GRAPHICS_OK: presets, config recovery, Custom, missing LOD, and menu
+PASS: Fresh import, main-scene smoke test, blockout routes and graphics settings.
+
+[street]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+SHIFT_ZERO_ART_RUN 6f943de47daf01d098afb32a408d07fdade70f8f Intel(R) Iris(R) Xe Graphics (1920, 1080)
+SHIFT_ZERO_ART_CAPTURE after-day-east-pavement.png
+SHIFT_ZERO_ART_CAPTURE after-day-receiving-yard.png
+SHIFT_ZERO_ART_CAPTURE after-day-annex-and-crossing.png
+SHIFT_ZERO_ART_CAPTURE after-day-second-shift.png
+SHIFT_ZERO_ART_CAPTURE after-night-east-pavement.png
+SHIFT_ZERO_ART_CAPTURE after-night-receiving-yard.png
+SHIFT_ZERO_ART_CAPTURE after-night-annex-and-crossing.png
+SHIFT_ZERO_ART_CAPTURE after-night-second-shift.png
+LIGHTING_REVIEW_OK
+
+[daylight]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+DAYLIGHT_ART_OK: 2.04 m swept sidewalk width per side in both phases; lighting and new solid contacts passed
+
+[routes]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+CITY_ROUTE_OK: grounded hub routes and four stations in both phases; closed city perimeter; HQ ground, crown and collision; both native LOD transitions
+
+[physical]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+PHYSICAL_RECYCLING_NATIVE_PASS
+
+[jump]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+NOWASTE_JUMP_OK: day/night jump, controls, graphics menu, small step and all three blockers

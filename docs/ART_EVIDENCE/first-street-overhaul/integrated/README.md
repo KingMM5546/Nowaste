@@ -50,3 +50,16 @@ High daylight has a measurable cost on this Iris Xe device. The repeat High recy
 With the same High render scale and both scenes at 1920 × 1080, changing only the mesh LOD threshold from 1 to 4 reduced visible primitives at spawn from 333,795 to 230,066, at the crossing from 154,226 to 100,226, and at the recycler from 97,122 to 78,778. Draw counts stayed at 482, 152 and 212 respectively. [Native LOD telemetry](lod.log)
 
 For these integrated runs use the parent report's Windows render arguments with the driver set to vulkan. Run the repeat and LOD probes from local .gd copies so they stay out of gameplay. The repeat takes before|after, an output directory, and the exact revision after the -- separator. The LOD probe takes no user arguments. [Repeat driver](shift_zero_timing_repeat.gd.txt) · [LOD probe](shift_zero_lod_probe.gd.txt)
+
+## Crossing plaque QA fix
+
+Independent QA observed the NoTrash Claims Annex letters obscured at player height. The same rail clipped the Second Shift Co-operative plaque. The rail projects 0.43 m in Blender; each plaque assembly now sits 0.163 m farther forward on its face. The storefronts, rail geometry, lamps, and original floor-level collision keep their positions.
+
+These matched 1080p frames use the same production camera and Vulkan renderer. Clipped frames are from the integrated Art measurement SHA listed above. Corrected frames are from 6f943de47daf01d098afb32a408d07fdade70f8f.
+
+| Sign | Day clipped | Day fixed | Night clipped | Night fixed |
+| --- | --- | --- | --- | --- |
+| NoTrash Claims Annex | [clipped](crossing-signs/clipped-day-annex-and-crossing.png) | [fixed](crossing-signs/fixed-day-annex-and-crossing.png) | [clipped](crossing-signs/clipped-night-annex-and-crossing.png) | [fixed](crossing-signs/fixed-night-annex-and-crossing.png) |
+| Second Shift Co-operative | [clipped](crossing-signs/clipped-day-second-shift.png) | [fixed](crossing-signs/fixed-day-second-shift.png) | [clipped](crossing-signs/clipped-night-second-shift.png) | [fixed](crossing-signs/fixed-night-second-shift.png) |
+
+[Native validation on the crossing correction](crossing-signs/native-checks.log)
